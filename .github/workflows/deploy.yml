@@ -60,6 +60,14 @@ jobs:
           unzip -oq lesen-schreiben-audio.zip -d public/audio
           expected_audio=$((expected_audio + 78))
           expected_total=$((expected_total + 78))
+          printf '%s  %s\n' 'a158fb65bac81c1a84903ce390be4eafcd9951c3d16942ad20eef88884bbbb9f' ui-sounds.zip | sha256sum --check -
+          unzip -oq ui-sounds.zip -d public
+          printf '%s  %s\n' '5ae45cd19166bbd156c01430242a4f14cf6b6c6e98155c9513ad7d181f197141' public/audio/ui/tap.mp3 | sha256sum --check -
+          printf '%s  %s\n' '1f1fc7ce10f62c7e8ab389eb8182d24ec9d61702ab3e439020c935fd71e08703' public/audio/ui/correct.mp3 | sha256sum --check -
+          printf '%s  %s\n' '105c9f56a27638af50dcf2c65257da05e6026fdbf1fada275aafbd69e452fad3' public/audio/ui/wrong.mp3 | sha256sum --check -
+          printf '%s  %s\n' '83b68226e979faf13d14fa69f3b5bdecf8a14e8ec3f5df189b5094ff498258aa' public/audio/ui/complete.mp3 | sha256sum --check -
+          expected_audio=$((expected_audio + 4))
+          expected_total=$((expected_total + 4))
           printf '%s  %s\n' 'f6ff53dac8d5f35237004ddad5c35ddae7ca06db2d0fc1fbcf9d7c69c1e2e794' section-assets.zip | sha256sum --check -
           mkdir -p /tmp/section-assets
           unzip -q section-assets.zip -d /tmp/section-assets
