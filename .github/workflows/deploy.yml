@@ -90,7 +90,6 @@ jobs:
           test "$(unzip -Z1 wzd-audio-horen-3d87c0df.zip | grep -Ec '^horen/[^/]+\.mp3$')" -eq 266
           if unzip -Z1 wzd-audio-horen-3d87c0df.zip | grep -qvE '^horen/($|[^/]+\.mp3$)'; then echo 'Unexpected Hören audio path'; exit 1; fi
           unzip -oq wzd-audio-horen-3d87c0df.zip -d public
-          expected_audio=$((expected_audio + 266))
           expected_total=$((expected_total + 266))
           printf '%s  %s\n' 'f6ff53dac8d5f35237004ddad5c35ddae7ca06db2d0fc1fbcf9d7c69c1e2e794' section-assets.zip | sha256sum --check -
           mkdir -p /tmp/section-assets
