@@ -443,7 +443,7 @@ function clearSes(){try{localStorage.removeItem(SES)}catch(e){}}
 /* ================= screen ================= */
 var V=function(){return document.getElementById('view')};
 var SRC={plan:'من الخطة',sentence:'جملة يومية',lesson:'من الدرس'};
-var ASK={mc_de_ar:'اختر المعنى الصح',mc_ar_de:'اختر الألماني الصح',article:'اختار الأداة الصح',fill:'كمّل الفراغ بالألماني',listen:'اسمع واكتب بالألماني',scramble:'رتّب الكلمات'};
+var ASK={mc_de_ar:'اختر المعنى الصحيح',mc_ar_de:'اختر الكلمة الألمانية الصحيحة',article:'اختر أداة التعريف الصحيحة',fill:'أكمل الفراغ بالألمانية',listen:'استمع واكتب بالألمانية',scramble:'رتّب الكلمات'};
 
 function style(){
   if(document.getElementById('wzd-style'))return;
@@ -507,7 +507,7 @@ function promptHTML(c){
     h+='<div class="wzd-de'+sent+'">'+art(c.prompt)+'</div>';
     h+='<div class="wzd-hint">'+esc(c.hint)+'</div>';
   }else if(c.kind==='listen'){
-    h+='<button class="wzd-bigplay" id="wzd-play">▶ اسمع تاني</button>';
+    h+='<button class="wzd-bigplay" id="wzd-play">▶ استمع مرة أخرى</button>';
     h+='<div class="wzd-hint" style="text-align:center">'+esc(c.hint)+'</div>';
   }else if(c.kind==='scramble'){
     h+='<div class="wzd-ar">'+esc(c.prompt)+'</div>';
@@ -523,7 +523,7 @@ function answerHTML(c){
       h+='<button class="wzd-opt'+deCls+'" data-i="'+i+'">'+art(c.opts[i])+'</button>';
     }
   }else if(c.kind==='fill'||c.kind==='listen'){
-    h+='<input class="wzd-in" id="wzd-in" dir="ltr" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتب بالألماني…">';
+    h+='<input class="wzd-in" id="wzd-in" dir="ltr" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتب بالألمانية…">';
     h+='<button class="wzd-next" id="wzd-check" style="margin-top:10px">تحقق</button>';
   }else if(c.kind==='scramble'){
     h+='<div class="wzd-chips" id="wzd-ans"></div>';
@@ -545,7 +545,7 @@ function render(s){
   h+='<div class="wzd-src">'+(SRC[c.src]||'')+(c.day?' · يوم '+c.day:'')+'<span class="wzd-kind">'+esc(ASK[c.kind]||'')+'</span></div>';
   h+=promptHTML(c);
   if(c.kind!=='scramble')h+='<div class="wzd-ask">'+esc(ASK[c.kind]||'')+'</div>';
-  else h+='<div class="wzd-ask">دوس على الكلمات بالترتيب</div>';
+  else h+='<div class="wzd-ask">اضغط على الكلمات بالترتيب</div>';
   h+='<div id="wzd-answer">'+answerHTML(c)+'</div>';
   h+='<div class="wzd-fb" id="wzd-fb"></div>';
   h+='<button class="wzd-next" id="wzd-next" style="display:none">التالي</button>';
@@ -593,10 +593,10 @@ function gradeCard(s,c,ok){
   saveSes(s);
   var fb=document.getElementById('wzd-fb');
   fb.className='wzd-fb '+(ok?'wzd-good':'wzd-bad');
-  fb.textContent=ok?'صح ✓':('غلط — الصح: '+(c.kind==='mc_ar_de'?c.answer:c.answer));
+  fb.textContent=ok?'صحيح ✓':('خطأ — الصحيح: '+(c.kind==='mc_ar_de'?c.answer:c.answer));
   var nx=document.getElementById('wzd-next');
   nx.style.display='block';
-  nx.textContent=(s.i>=s.q.length)?'خلص':(s.i>=s.total?'راجع اللي غلطت فيه':'التالي');
+  nx.textContent=(s.i>=s.q.length)?'إنهاء':(s.i>=s.total?'راجع ما أخطأت فيه':'التالي');
   nx.onclick=function(){if(s.i>=s.q.length)finish(s);else render(s)};
   return ok;
 }
@@ -654,16 +654,16 @@ function finish(s){
   if(finishHook){var fn=finishHook;finishHook=null;try{fn({right:s.right,wrong:s.wrong,total:total,pct:pct,day:s.day})}catch(e){}return}
   var wrong=[];
   Object.keys(s.wrongIds).forEach(function(id){var r=WZD_SRS.get(id);if(r)wrong.push(r)});
-  var h='<div class="wzd-card"><div class="wzd-dim">خلصت التمرين</div>'+
+  var h='<div class="wzd-card"><div class="wzd-dim">أنهيت التمرين</div>'+
     '<div class="wzd-big" dir="ltr">'+s.right+' / '+total+'</div>'+
-    '<div class="wzd-dim">'+s.right+' صح · '+s.wrong+' غلط</div>'+
+    '<div class="wzd-dim">'+s.right+' صحيحة · '+s.wrong+' خاطئة</div>'+
     '<div class="wzd-dim">النتيجة '+pct+'٪</div>';
   if(wrong.length){
-    h+='<div class="wzd-dim" style="margin:14px 0 4px">كلمات غلطت فيها</div>';
+    h+='<div class="wzd-dim" style="margin:14px 0 4px">كلمات أخطأت فيها</div>';
     wrong.slice(0,10).forEach(function(r){
       h+='<div class="wzd-row"><span class="wzd-de" style="font-size:1rem;margin:0;flex:1;text-align:left">'+art(r.de)+'</span><span class="wzd-dim" style="flex:1;text-align:right">'+esc(r.ar)+'</span></div>';
     });
-    if(wrong.length>10)h+='<div class="wzd-dim" style="margin-top:6px">و '+(wrong.length-10)+' كلمة كمان</div>';
+    if(wrong.length>10)h+='<div class="wzd-dim" style="margin-top:6px">و '+(wrong.length-10)+' كلمة أخرى</div>';
   }
   h+='<button class="wzd-next" id="wzd-say" style="margin-top:16px;background:#121214;color:var(--sun);border:2px solid #d9b46a66">تدريب النطق — 5 جمل</button>'+
      '<button class="wzd-next" id="wzd-again" style="margin-top:10px">تمرين جديد</button>'+
@@ -689,18 +689,18 @@ function readAloud(s){
   function paint(){
     var v=V();
     if(n>=list.length){
-      v.innerHTML='<div class="wzd-card"><div class="wzd-dim">خلصت الترديد</div><div class="wzd-big">5 / 5</div><div class="wzd-dim">اسمع الجملة، كررها بصوت عالي، وبعدين كمّل.</div><button class="wzd-next" id="wzd-home" style="margin-top:14px">الرئيسية</button></div>';
+      v.innerHTML='<div class="wzd-card"><div class="wzd-dim">أنهيت الترديد</div><div class="wzd-big">5 / 5</div><div class="wzd-dim">استمع إلى الجملة، وكررها بصوت عالٍ، ثم تابع.</div><button class="wzd-next" id="wzd-home" style="margin-top:14px">الرئيسية</button></div>';
       document.getElementById('wzd-home').onclick=goHome;
       return;
     }
     var it=list[n];
     v.innerHTML='<div class="wzd-h"><button class="wzd-x" id="wzd-x">✕</button><div class="wzd-p"><i style="width:'+Math.round(n/list.length*100)+'%"></i></div><div class="wzd-n" dir="ltr">'+(n+1)+' / '+list.length+'</div></div>'+
-      '<div class="wzd-card"><div class="wzd-src">ترديد · اسمع وكرر</div>'+
-      '<button class="wzd-bigplay" id="wzd-play">▶ اسمع الجملة</button>'+
+      '<div class="wzd-card"><div class="wzd-src">ترديد · استمع وكرر</div>'+
+      '<button class="wzd-bigplay" id="wzd-play">▶ استمع إلى الجملة</button>'+
       '<div class="wzd-de wzd-sent" style="margin-top:10px">'+art(it.de)+'</div>'+
       '<div class="wzd-dim">'+esc(it.ar)+'</div>'+
-      '<button class="wzd-next" id="wzd-said" style="margin-top:16px">كررتها بصوت عالي ✓</button>'+
-      '<div class="wzd-dim" style="margin-top:8px;text-align:center">مفيش تقييم للنطق هنا — اسمع وكرر، والتقييم مع أحمد في الشات.</div></div>';
+      '<button class="wzd-next" id="wzd-said" style="margin-top:16px">كررتها بصوت عالٍ ✓</button>'+
+      '<div class="wzd-dim" style="margin-top:8px;text-align:center">لا يوجد تقييم للنطق هنا — استمع وكرر، والتقييم مع أحمد في المحادثة.</div></div>';
     document.getElementById('wzd-x').onclick=goHome;
     document.getElementById('wzd-play').onclick=function(){play(it.audio,document.getElementById('wzd-play'))};
     document.getElementById('wzd-said').onclick=function(){n++;paint()};
@@ -729,7 +729,7 @@ function play(file,el){
   if(!file)return;
   try{if(_a){_a.pause();_a.currentTime=0}}catch(e){}
   var a=new Audio(file);_a=a;
-  a.onerror=function(){if(el){var o=el.textContent;el.textContent='الصوت مش موجود';setTimeout(function(){el.textContent=o},1100)}};
+  a.onerror=function(){if(el){var o=el.textContent;el.textContent='الصوت غير متوفر';setTimeout(function(){el.textContent=o},1100)}};
   try{a.play()}catch(e){}
 }
 
@@ -739,7 +739,7 @@ function open(dayNum){
   if(!s||!s.q||!s.q.length){
     style();
     var v=V();
-    if(v)v.innerHTML='<div class="wzd-card"><b>مفيش كلمات للتمرين دلوقتي</b><div class="wzd-dim" style="margin-top:6px">افتح درس أو يوم من الخطة الأول.</div><button class="wzd-next" id="wzd-home" style="margin-top:12px">الرئيسية</button></div>';
+    if(v)v.innerHTML='<div class="wzd-card"><b>لا توجد كلمات للتمرين الآن</b><div class="wzd-dim" style="margin-top:6px">افتح درسًا أو يومًا من الخطة أولًا.</div><button class="wzd-next" id="wzd-home" style="margin-top:12px">الرئيسية</button></div>';
     var b=document.getElementById('wzd-home');if(b)b.onclick=goHome;
     return;
   }
@@ -866,10 +866,10 @@ function lessonsFor(n){
 function S(){return window.WZD_SRS}
 var _a=null;
 function play(file,el){
-  if(!file){if(el)el.textContent='الصوت مش موجود';return}
+  if(!file){if(el)el.textContent='الصوت غير متوفر';return}
   try{if(_a){_a.pause();_a.currentTime=0}}catch(e){}
   var a=new Audio(file);_a=a;
-  a.onerror=function(){if(el){var o=el.textContent;el.textContent='الصوت مش موجود';setTimeout(function(){el.textContent=o},1200)}};
+  a.onerror=function(){if(el){var o=el.textContent;el.textContent='الصوت غير متوفر';setTimeout(function(){el.textContent=o},1200)}};
   try{a.play()}catch(e){}
 }
 function style(){
@@ -905,11 +905,13 @@ function style(){
   '.lsn-pill{display:inline-block;font-size:.72rem;border:1px solid #d9b46a66;color:var(--sun);border-radius:8px;padding:1px 8px;margin-inline-start:6px}';
   document.head.appendChild(s);
 }
+var CAP={1:'في نهاية الدرس تستطيع أن تعرّف بنفسك وتسأل شخصًا عن حاله.'};
 function head(n,i,parts){
   var d=dayObj(n)||{};
   var st=S().getDay(n);
   var h='<h2>يوم '+n+' · '+esc(d.wd||'')+' '+esc(d.date||'')+' ديسمبر</h2>';
   h+='<div class="dim" style="margin-top:-6px">'+esc(d.title||'')+'</div>';
+  if(i===0&&CAP[n])h+='<div class="card" style="margin-top:8px;border-color:#d9b46a66"><div class="dim">ما ستقدر عليه بعد الدرس</div><div class="lsn-rule" style="margin-top:2px">'+esc(CAP[n])+'</div></div>';
   if(d.wl)h+='<div style="margin-top:6px"><span class="lsn-pill">'+esc(d.wl)+'</span></div>';
   h+='<div class="lsn-parts">';
   parts.forEach(function(p,k){
@@ -924,44 +926,75 @@ function navFooter(n,i,parts,extra){
   var h='<div style="margin-top:14px">';
   if(extra)h+=extra;
   h+='<div class="grid"><button id="lsn-prev"'+(i===0?' style="opacity:.4"':'')+'>السابق</button>';
-  h+='<button class="main" id="lsn-next">'+(i>=parts.length-1?'خلصت اليوم':'التالي')+'</button></div></div>';
+  h+='<button class="main" id="lsn-next">'+(i>=parts.length-1?'أنهيت اليوم':'التالي')+'</button></div></div>';
   return h;
 }
 
 /* ---------- 1. input ---------- */
-function partInput(n,ls){
+var LISTEN_HINT='استمع أولًا: شخصان يتعارفان. انتبه إلى من يتحدث، وإلى ما يقول كل واحد منهما عن نفسه.';
+function blockDialogue(ls,pre){
   var h='';
-  ls.forEach(function(L){
+  ls.forEach(function(L,li){
     var ser=(window.SERIES||{})[L];
     var info=(window.LESSON_INFO||{})[L]||{};
     h+='<div class="card"><div class="dim">الدرس '+L+(info.t?' · '+esc(info.t):'')+'</div>';
+    if(pre&&li===0)h+='<div class="lsn-rule" style="margin:8px 0;padding-inline-start:9px;border-inline-start:3px solid var(--sun)">'+esc(pre)+'</div>';
     if(ser&&ser.lines&&ser.lines.length){
       h+='<div style="margin:4px 0 8px"><b>'+esc(ser.title||'')+'</b> <span class="lsn-pill">حلقة</span></div>';
       ser.lines.forEach(function(ln,k){
         h+='<div class="lsn-line"><button class="lsn-play" data-a="nicos/'+esc(ln.a)+'.mp3">▶</button><div class="b"><div class="de">'+art(ln.de)+'</div><div class="lsn-ar">'+esc(ln.ar||'')+'</div></div></div>';
       });
     }else{
-      h+='<div style="margin:4px 0 8px"><b>حوار سماع</b> <span class="lsn-pill">بدل الحلقة</span></div>';
+      h+='<div style="margin:4px 0 8px"><b>حوار استماع</b> <span class="lsn-pill">بدلًا من الحلقة</span></div>';
       var l3=(window.LS3||[])[L-1];
       if(l3&&l3.lines){
         l3.lines.forEach(function(ln){
           h+='<div class="lsn-line"><button class="lsn-play" data-a="lsit/'+esc(ln.f)+'.mp3">▶</button><div class="b"><div class="de">'+art(ln.de)+'</div></div></div>';
         });
-      }else h+='<div class="dim">مفيش حوار للدرس ده.</div>';
-    }
-    var rd=(window.READ||{})[L];
-    if(rd&&rd.t){
-      h+='<div style="margin-top:12px"><b>نص قصير</b> <span class="lsn-pill">اقرأ</span></div>';
-      rd.t.forEach(function(x){h+='<div class="de" style="margin-top:4px">'+art(x)+'</div>'});
-      h+='<button class="mini" id="lsn-tr-'+L+'" style="margin-top:8px">شوف الترجمة</button>';
-      h+='<div id="lsn-trx-'+L+'" class="dim" style="display:none;margin-top:6px">'+(rd.ar||[]).map(esc).join('<br>')+'</div>';
-      if(rd.q&&rd.q.length){
-        h+='<div class="dim" style="margin:12px 0 4px">أسئلة على النص</div>';
-        rd.q.forEach(function(x,k){h+=qBlock(x.q,x.o,x.a,'','r'+L+'_'+k)});
-      }
+      }else h+='<div class="dim">لا يوجد حوار لهذا الدرس.</div>';
     }
     h+='</div>';
   });
+  return h;
+}
+function blockRead(ls){
+  var h='';
+  ls.forEach(function(L){
+    var rd=(window.READ||{})[L];
+    if(!rd||!rd.t)return;
+    h+='<div class="card"><div class="dim">الدرس '+L+'</div>';
+    h+='<div style="margin-top:4px"><b>نص قصير</b> <span class="lsn-pill">اقرأ</span></div>';
+    rd.t.forEach(function(x){h+='<div class="de" style="margin-top:4px">'+art(x)+'</div>'});
+    h+='<button class="mini" id="lsn-tr-'+L+'" style="margin-top:8px">اعرض الترجمة</button>';
+    h+='<div id="lsn-trx-'+L+'" class="dim" style="display:none;margin-top:6px">'+(rd.ar||[]).map(esc).join('<br>')+'</div>';
+    if(rd.q&&rd.q.length){
+      h+='<div class="dim" style="margin:12px 0 4px">أسئلة على النص</div>';
+      rd.q.forEach(function(x,k){h+=qBlock(x.q,x.o,x.a,'','r'+L+'_'+k)});
+    }
+    h+='</div>';
+  });
+  return h;
+}
+function blockHq(n,ls){
+  var h='';
+  ls.forEach(function(L){
+    var sk=(window.SKILLS||{})[L]||{};
+    if(!sk.hq||!sk.hq.length)return;
+    h+='<div class="card"><div class="dim">الدرس '+L+' · أسئلة الفهم بعد الاستماع</div>';
+    sk.hq.forEach(function(x,k){h+=qBlock(x.q,x.o,x.a,x.why,'h'+L+'_'+k)});
+    h+='</div>';
+  });
+  return h;
+}
+function partInput(n,ls){return blockDialogue(ls)+blockRead(ls)}
+function partListen(n,ls){return blockDialogue(ls,LISTEN_HINT)+blockHq(n,ls)}
+function partReadWrite(n,ls){return blockRead(ls)+partProduction(n,ls)}
+function partWordPractice(n,ls){
+  var c=(S().counts?S().counts():null)||{};
+  var h='<div class="card"><div class="dim">تمرين الكلمات</div>';
+  h+='<div class="lsn-rule" style="margin:8px 0">عشرون سؤالًا على كلمات اليوم: من الألمانية إلى العربية، ومن العربية إلى الألمانية، مع ترتيب الجمل.</div>';
+  if(c&&c.total)h+='<div class="dim" style="margin-bottom:8px">'+esc(String(c.due||0))+' كلمة مستحقة اليوم · '+esc(String(c.total||0))+' كلمة في مخزونك.</div>';
+  h+='<button class="main" id="lsn-srs" style="margin-top:6px">ابدأ تمرين الكلمات (20 سؤالًا)</button></div>';
   return h;
 }
 function wireQuestions(){
@@ -998,11 +1031,11 @@ function qBlock(q,opts,a,why,id){
   return h;
 }
 function partComp(n,ls){
-  var h='<div class="dim" style="margin-bottom:8px">جاوب بالألماني — لو احتجت معنى السؤال، الشرح العربي بيظهر بعد الإجابة.</div>';
+  var h='<div class="dim" style="margin-bottom:8px">أجب بالألمانية — إن احتجت معنى السؤال، يظهر الشرح العربي بعد الإجابة.</div>';
   ls.forEach(function(L){
     var sk=(window.SKILLS||{})[L]||{}, rd=(window.READ||{})[L];
     if(sk.hq&&sk.hq.length){
-      h+='<div class="dim" style="margin:10px 0 4px">الدرس '+L+' · فهم السماع</div>';
+      h+='<div class="dim" style="margin:10px 0 4px">الدرس '+L+' · فهم الاستماع</div>';
       sk.hq.forEach(function(x,k){h+=qBlock(x.q,x.o,x.a,x.why,'h'+L+'_'+k)});
     }
     if(rd&&rd.q&&rd.q.length){
@@ -1037,7 +1070,7 @@ function partVocab(n){
   var h='<div class="card"><div class="dim">كلمات اليوم · '+esc(d.wl||'')+'</div>';
   h+='<div class="bar" style="height:8px;margin:8px 0 4px"><i id="lsn-vbar" style="width:'+Math.round(Math.min(done,need)/need*100)+'%"></i></div>';
   h+='<div class="dim" id="lsn-vc">'+done+' من '+need+' كلمة معلّمة</div>';
-  h+='<div class="dim" style="margin-top:8px">دوس ▶ تسمع الكلمة، وعلّم عليها لما تحس إنك حفظتها.</div></div>';
+  h+='<div class="dim" style="margin-top:8px">اضغط ▶ لسماع الكلمة، وعلّم عليها عندما تشعر أنك حفظتها.</div></div>';
   h+='<div class="card" style="padding:10px 14px">';
   ws.forEach(function(w,i){
     var on=!!st.t[i];
@@ -1115,7 +1148,7 @@ function partGrammar(n,ls){
       try{h+='<div class="card"><div class="dim">الدرس '+L+'</div>'+window.GRAMMAR_VIEW.render(L)+'</div>';h+=videoBlock(L);return}catch(e){}
     }
     h+='<div class="card"><div class="dim">الدرس '+L+'</div>';
-    if(!g){h+='<div class="dim">مفيش قاعدة للدرس ده.</div></div>';return}
+    if(!g){h+='<div class="dim">لا توجد قاعدة لهذا الدرس.</div></div>';return}
     h+='<h2 style="margin:4px 0 2px">'+esc(g.de)+'</h2><div class="dim">'+esc(g.t||'')+'</div>';
     h+='<div class="lsn-rule" style="margin-top:8px">'+esc(g.rule||'')+'</div>';
     var headRow=[].concat(g.head||[]), rows=[].concat(g.rows||[]);
@@ -1130,7 +1163,7 @@ function partGrammar(n,ls){
     }
     var warns=[].concat(g.warn||[]).filter(Boolean);
     if(warns.length){
-      h+='<div class="dim" style="margin-top:10px">خد بالك</div>';
+      h+='<div class="dim" style="margin-top:10px">تنبيه</div>';
       warns.forEach(function(w){h+='<div class="lsn-rule" style="color:#ffb3c1">'+esc(w)+'</div>'});
     }
     if(g.ref)h+='<div class="dim" style="margin-top:8px">مرجع: '+esc(g.ref)+'</div>';
@@ -1162,18 +1195,18 @@ function wireVideos(ls){
 
 /* ---------- 5. controlled practice ---------- */
 function partPractice(n,ls){
-  var h='<div class="dim" style="margin-bottom:8px">تمارين القاعدة، وبعدها تمارين المراجعة بالكلمات.</div>';
+  var h='<div class="dim" style="margin-bottom:8px">تمارين القاعدة، ثم تمارين المراجعة بالكلمات.</div>';
   ls.forEach(function(L){
     var dr=(window.DRILL||{})[L]||[];
     if(!dr.length)return;
-    h+='<div class="dim" style="margin:10px 0 4px">الدرس '+L+' · حل واشرح</div>';
+    h+='<div class="dim" style="margin:10px 0 4px">الدرس '+L+' · حلّ واشرح</div>';
     dr.forEach(function(x,k){
       h+='<div class="card" data-d="'+L+'_'+k+'" data-a="'+x.a+'"><div class="lsn-q">'+art(x.q)+'</div>';
       x.o.forEach(function(o,j){h+='<button class="lsn-opt" data-k="'+j+'">'+art(o)+'</button>'});
       h+='<div class="lsn-why">'+esc(x.why||'')+'</div></div>';
     });
   });
-  h+='<button class="main" id="lsn-srs" style="margin-top:6px">افتح تمارين الكلمات (20 سؤال)</button>';
+  if(n!==1)h+='<button class="main" id="lsn-srs" style="margin-top:6px">افتح تمارين الكلمات (20 سؤالًا)</button>';
   return h;
 }
 function wirePractice(n){
@@ -1196,17 +1229,17 @@ function wirePractice(n){
 
 /* ---------- 6. production ---------- */
 function partProduction(n,ls){
-  var h='<div class="dim" style="margin-bottom:8px">اكتب بالألماني، وبعدين انسخ اللي كتبته وابعته في الشات عشان أحمد يصححه.</div>';
+  var h='<div class="dim" style="margin-bottom:8px">اكتب بالألمانية، ثم انسخ ما كتبته وأرسله في المحادثة ليصححه أحمد.</div>';
   ls.forEach(function(L){
     var l3=(window.L3||{})[L]||{}, sk=(window.SKILLS||{})[L]||{};
     h+='<div class="card"><div class="dim">الدرس '+L+'</div>';
     if(l3.w)h+='<div class="lsn-rule" style="margin:4px 0 8px">'+esc(l3.w)+'</div>';
     if(sk.w2&&sk.w2.task)h+='<div class="dim" style="margin-bottom:8px">مهمة إضافية: '+esc(sk.w2.task)+'</div>';
-    h+='<textarea class="lsn-ta" id="lsn-ta-'+L+'" placeholder="اكتب هنا بالألماني…"></textarea>';
+    h+='<textarea class="lsn-ta" id="lsn-ta-'+L+'" placeholder="اكتب هنا بالألمانية…"></textarea>';
     h+='<button class="lsn-copy" data-l="'+L+'">انسخ إجابتي</button>';
-    h+='<div class="dim" id="lsn-cp-'+L+'" style="margin-top:6px;text-align:center">هتلصقها في الشات وأحمد يصححها لك.</div>';
+    h+='<div class="dim" id="lsn-cp-'+L+'" style="margin-top:6px;text-align:center">ستلصقها في المحادثة ويصححها لك أحمد.</div>';
     if(sk.w2&&sk.w2.de&&sk.w2.de.length){
-      h+='<button class="mini" id="lsn-m-'+L+'" style="margin-top:10px">شوف نموذج إجابة</button>';
+      h+='<button class="mini" id="lsn-m-'+L+'" style="margin-top:10px">اعرض نموذج إجابة</button>';
       h+='<div id="lsn-mx-'+L+'" class="dim" style="display:none;margin-top:6px"><div class="de" style="line-height:1.9">'+sk.w2.de.map(art).join('<br>')+'</div><div style="margin-top:6px">'+(sk.w2.ar||[]).map(esc).join('<br>')+'</div></div>';
     }
     h+='</div>';
@@ -1222,12 +1255,12 @@ function wireProduction(n,ls){
     b.onclick=function(){
       var L=b.dataset.l, ta=document.getElementById('lsn-ta-'+L), msg=document.getElementById('lsn-cp-'+L);
       var text=(ta&&ta.value||'').trim();
-      if(!text){if(msg)msg.textContent='اكتب إجابتك الأول.';return}
+      if(!text){if(msg)msg.textContent='اكتب إجابتك أولًا.';return}
       var done=false;
-      function ok(){if(done)return;done=true;if(msg)msg.textContent='اتنسخت ✓ الصقها في الشات وأحمد يصححها.'}
+      function ok(){if(done)return;done=true;if(msg)msg.textContent='نُسخت ✓ الصقها في المحادثة ويصححها أحمد.'}
       function fb(){
         if(done)return;
-        try{ta.select();document.execCommand('copy');ok()}catch(e){done=true;if(msg)msg.textContent='حدد النص وانسخه يدوي.'}
+        try{ta.select();document.execCommand('copy');ok()}catch(e){done=true;if(msg)msg.textContent='حدد النص وانسخه يدويًا.'}
       }
       if(navigator.clipboard&&navigator.clipboard.writeText){
         try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
@@ -1241,9 +1274,9 @@ function wireProduction(n,ls){
 function partCheck(n){
   var st=S().getDay(n);
   var h='<div class="card"><div class="dim">اختبار اليوم</div>';
-  h+='<div class="lsn-rule" style="margin:6px 0">20 سؤال مختلط على كلمات النهاردة والمراجعة. لازم 80٪ أو أكتر عشان اليوم يتحسب خلص.</div>';
+  h+='<div class="lsn-rule" style="margin:6px 0">20 سؤالًا متنوعًا على كلمات اليوم والمراجعة. تحتاج 80٪ أو أكثر ليُحتسب اليوم منتهيًا.</div>';
   if(st.check&&st.check.pct!=null){
-    h+='<div class="dim">آخر محاولة: '+st.check.pct+'٪ '+(st.check.passed?'· ناجح ✓':'· لسه محتاج 80٪')+'</div>';
+    h+='<div class="dim">آخر محاولة: '+st.check.pct+'٪ '+(st.check.passed?'· ناجح ✓':'· ما زلت تحتاج 80٪')+'</div>';
   }
   h+='<button class="main" id="lsn-check" style="margin-top:12px">ابدأ اختبار اليوم</button></div>';
   return h;
@@ -1258,8 +1291,8 @@ function wireCheck(n){
       v.innerHTML='<div class="card" style="text-align:center"><div class="dim">اختبار يوم '+n+'</div>'+
         '<div style="font-size:2.4rem;font-weight:700;direction:ltr">'+res.right+' / '+res.total+'</div>'+
         '<div class="dim">'+res.pct+'٪</div>'+
-        '<div style="margin-top:10px;font-size:1.05rem;color:'+(pass?'var(--das)':'var(--die)')+'">'+(pass?'نجحت — اليوم خلص ✓':'لسه محتاج 80٪ — حاول تاني')+'</div>'+
-        '<button class="main" id="lsn-again" style="margin-top:16px">'+(pass?'راجع التمرين':'حاول تاني')+'</button>'+
+        '<div style="margin-top:10px;font-size:1.05rem;color:'+(pass?'var(--das)':'var(--die)')+'">'+(pass?'نجحت — انتهى اليوم ✓':'تحتاج 80٪ — حاول مرة أخرى')+'</div>'+
+        '<button class="main" id="lsn-again" style="margin-top:16px">'+(pass?'راجع التمرين':'حاول مرة أخرى')+'</button>'+
         '<button id="lsn-back" style="width:100%;margin-top:10px;padding:12px;border-radius:14px">رجوع للدرس</button></div>';
       document.getElementById('lsn-again').onclick=function(){open(n)};
       document.getElementById('lsn-back').onclick=function(){open(n)};
@@ -1269,19 +1302,19 @@ function wireCheck(n){
 
 /* ---------- 6. Sprechen ---------- */
 function partSprechen(n,ls){
-  var h='<div class="dim" style="margin-bottom:8px">اسمعلها وكررها بصوت عالي. مفيش تقييم للنطق — سجّل نفسك على تليفونك لو حبيت.</div>';
+  var h='<div class="dim" style="margin-bottom:8px">استمع إليها وكررها بصوت عالٍ. لا يوجد تقييم للنطق — سجّل نفسك على هاتفك إن أردت.</div>';
   ls.forEach(function(L){
     var l3=(window.L3||{})[L]||{}, sk=(window.SKILLS||{})[L]||{};
     h+='<div class="card"><div class="dim">الدرس '+L+'</div>';
     if(l3.s)h+='<div class="lsn-rule" style="margin:4px 0 10px">'+esc(l3.s)+'</div>';
     if(l3.sit&&l3.sit.keys&&l3.sit.keys.length){
-      h+='<div class="dim" style="margin-bottom:4px">نماذج اسمعها وكررها</div>';
+      h+='<div class="dim" style="margin-bottom:4px">نماذج استمع إليها وكررها</div>';
       l3.sit.keys.forEach(function(k){
         h+='<div class="lsn-line"><button class="lsn-play" data-a="lsit/'+esc(k.f)+'.mp3">▶</button><div class="b"><div class="de">'+art(k.de)+'</div><div class="lsn-ar">'+esc(k.ar||'')+'</div></div></div>';
       });
     }
     if(sk.sp&&sk.sp.length){
-      h+='<div class="dim" style="margin:12px 0 4px">جمل قولها بنفسك</div>';
+      h+='<div class="dim" style="margin:12px 0 4px">جمل تقولها بنفسك</div>';
       sk.sp.forEach(function(x){
         h+='<div class="lsn-line"><div class="b"><div class="de">'+art(x.de)+'</div><div class="lsn-ar">'+esc(x.ar||'')+'</div></div></div>';
       });
@@ -1296,12 +1329,12 @@ function wireSprechen(){
 
 /* ---------- 7. Hören ---------- */
 function partHoren(n,ls){
-  var h='<div class="dim" style="margin-bottom:8px">اسمع الحوار تاني، وبعدين جاوب. دي أسئلة الاستماع على نفس الحوار اللي سمعته في أول الدرس.</div>';
+  var h='<div class="dim" style="margin-bottom:8px">استمع إلى الحوار مرة أخرى، ثم أجب. هذه أسئلة الاستماع على الحوار نفسه الذي سمعته في أول الدرس.</div>';
   ls.forEach(function(L){
     var l3=(window.LS3||[])[L-1], sk=(window.SKILLS||{})[L]||{};
     h+='<div class="card"><div class="dim">الدرس '+L+(l3&&l3.lab?' · '+esc(l3.lab):'')+'</div>';
     if(l3&&l3.lines){
-      h+='<button class="lsn-copy" id="lsn-all-'+L+'" style="margin:8px 0">▶ اسمع الحوار كله</button>';
+      h+='<button class="lsn-copy" id="lsn-all-'+L+'" style="margin:8px 0">▶ استمع إلى الحوار كاملًا</button>';
       l3.lines.forEach(function(ln){
         h+='<div class="lsn-line"><button class="lsn-play" data-a="lsit/'+esc(ln.f)+'.mp3">▶</button><div class="b"><div class="de">'+art(ln.de)+'</div></div></div>';
       });
@@ -1309,7 +1342,7 @@ function partHoren(n,ls){
     if(sk.hq&&sk.hq.length){
       h+='<div class="dim" style="margin:12px 0 4px">أسئلة الاستماع</div>';
       sk.hq.forEach(function(x,k){h+=qBlock(x.q,x.o,x.a,x.why,'h'+L+'_'+k)});
-    }else h+='<div class="dim">مفيش أسئلة استماع للدرس ده.</div>';
+    }else h+='<div class="dim">لا توجد أسئلة استماع لهذا الدرس.</div>';
     h+='</div>';
   });
   return h;
@@ -1338,7 +1371,7 @@ function wireHoren(n,ls){
 function partRevDue(n){
   var c=S().counts();
   var h='<div class="card"><div class="dim">مراجعة المستحق</div>';
-  h+='<div class="lsn-rule" style="margin:6px 0">عندك '+c.due+' كلمة مستنية المراجعة، و'+c.seen+' كلمة دخلت المراجعة من '+c.total+'.</div>';
+  h+='<div class="lsn-rule" style="margin:6px 0">لديك '+c.due+' كلمة تنتظر المراجعة، و'+c.seen+' كلمة دخلت المراجعة من '+c.total+'.</div>';
   h+='<button class="main" id="lsn-rev-open" style="margin-top:8px">ابدأ مراجعة المستحق</button></div>';
   return h;
 }
@@ -1350,10 +1383,10 @@ function partRevWrong(n){
   var all=S().all(), rows=[];
   for(var k in all){var r=all[k];if(r&&r.bad)rows.push(r)}
   rows.sort(function(a,b){return (b.bad||0)-(a.bad||0)});
-  var h='<div class="card"><div class="dim">أكتر الكلمات اللي بتغلط فيها</div>';
-  if(!rows.length)h+='<div class="lsn-rule" style="margin-top:6px">مفيش غلطات متسجلة لحد دلوقتي.</div>';
+  var h='<div class="card"><div class="dim">الكلمات التي تخطئ فيها أكثر</div>';
+  if(!rows.length)h+='<div class="lsn-rule" style="margin-top:6px">لا توجد أخطاء مسجلة حتى الآن.</div>';
   rows.slice(0,15).forEach(function(r){
-    h+='<div class="lsn-w"><div style="flex:1;min-width:0"><div class="de">'+esc(r.de)+'</div><div class="dim">'+esc(r.ar)+'</div></div><span class="dim">'+r.bad+' غلط</span></div>';
+    h+='<div class="lsn-w"><div style="flex:1;min-width:0"><div class="de">'+esc(r.de)+'</div><div class="dim">'+esc(r.ar)+'</div></div><span class="dim">'+r.bad+' خطأ</span></div>';
   });
   h+='</div>';
   return h;
@@ -1375,10 +1408,20 @@ var TEACH=[
 ];
 var REVIEW=[
   {id:'due',t:'مراجعة المستحق',render:partRevDue,wire:wireRevDue},
-  {id:'wrong',t:'الغلطات',render:partRevWrong,wire:null},
+  {id:'wrong',t:'الأخطاء',render:partRevWrong,wire:null},
   {id:'check',t:'اختبار مختلط',render:partRevMix,wire:wireCheck}
 ];
-function partsFor(n){return n<=10?TEACH:REVIEW}
+var TEACH1=[
+  {id:'input',t:'استماع أولًا',render:partListen,wire:wireInput},
+  {id:'vocab',t:'كلمات الدرس',render:partVocab,wire:wireVocab},
+  {id:'grammar',t:'القاعدة والفيديو',render:partGrammar,wire:function(n,ls){if(window.GRAMMAR_VIEW&&typeof window.GRAMMAR_VIEW.wire==='function'){try{window.GRAMMAR_VIEW.wire()}catch(e){}}wireVideos(ls||[])}},
+  {id:'practice',t:'جمل من القاعدة',render:partPractice,wire:wirePractice},
+  {id:'sprechen',t:'قلّها بصوت عالٍ',render:partSprechen,wire:wireSprechen},
+  {id:'production',t:'اقرأ واكتب',render:partReadWrite,wire:function(n,ls){wireInput(n,ls);wireProduction(n,ls)}},
+  {id:'srs',t:'تمرين الكلمات',render:partWordPractice,wire:wirePractice},
+  {id:'check',t:'مراجعة واختبار اليوم',render:partCheck,wire:wireCheck}
+];
+function partsFor(n){if(n===1)return TEACH1;return n<=10?TEACH:REVIEW}
 var cur={n:1,i:0};
 
 function render(){
@@ -1401,8 +1444,8 @@ function render(){
     if(i<parts.length-1){cur.i=i+1;render()}
     else{
       var st2=S().getDay(n);
-      v.innerHTML='<div class="card"><div class="dim">يوم '+n+'</div><h2>'+(st2.done?'اليوم خلص ✓':'خلصت أجزاء اليوم')+'</h2>'+
-        '<div class="dim" style="margin-top:6px">'+(st2.done?'الاختبار عدّى 80٪، اليوم محسوب.':'الاختبار لسه — لازم 80٪ عشان اليوم يتحسب.')+'</div>'+
+      v.innerHTML='<div class="card"><div class="dim">يوم '+n+'</div><h2>'+(st2.done?'انتهى اليوم ✓':'أنهيت أجزاء اليوم')+'</h2>'+
+        '<div class="dim" style="margin-top:6px">'+(st2.done?'الاختبار تجاوز 80٪، واليوم محتسب.':'الاختبار لم يتم بعد — تحتاج 80٪ ليُحتسب اليوم.')+'</div>'+
         '<button class="main" id="lsn-done-home" style="margin-top:14px">الرئيسية</button></div>';
       document.getElementById('lsn-done-home').onclick=function(){
         var b=document.querySelector('nav button[data-t=home]');if(b)b.click();
@@ -1412,7 +1455,7 @@ function render(){
 }
 function open(n){
   cur={n:n||1,i:0};
-  if(!dayObj(cur.n)){var v=V();if(v)v.innerHTML='<div class="card">اليوم ده مش موجود.</div>';return}
+  if(!dayObj(cur.n)){var v=V();if(v)v.innerHTML='<div class="card">هذا اليوم غير موجود.</div>';return}
   render();
 }
 window.LESSON={open:open,parts:function(n){return partsFor(n||1).map(function(p){return p.id})},teaching:function(n){return (n||1)<=10}};
