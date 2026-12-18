@@ -30,7 +30,11 @@ jobs:
           test -f public/index.html
           test -f public/netzwerk-data.js
           test -f public/netzwerk-grammar.js
-          grep -q "const CACHE='wzd-new-20261218-0958'" public/sw.js
+          cp plan-data.js public/plan-data.js
+          cp sw.js public/sw.js
+          printf '%s  %s\n' '07f186a6f95940c55c0d900596759f1c4fcf7cf5113490a82ea7e51305cf993e' public/plan-data.js | sha256sum --check -
+          printf '%s  %s\n' '7469ebce3de51534286cff4a0d81099bca64158b3dad061e9bb4a1c4aec0a28c' public/sw.js | sha256sum --check -
+          grep -q "const CACHE='wzd-new-20261218-1018'" public/sw.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
