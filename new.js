@@ -1112,3 +1112,28 @@ else if(sc==='lesson')lesson(+P.get('n')||1,+P.get('i')||0);
 else if(T[sc])T[sc]();
 else home();
 })();
+
+/* nav active state: survives view renders and any script that rebuilds the nav */
+(function(){
+  var cur='home';
+  function mark(t){
+    if(t)cur=t;
+    Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){
+      if(b.dataset&&b.dataset.t===cur)b.setAttribute('aria-current','true');
+      else b.removeAttribute('aria-current');
+    });
+  }
+  window.NAVMARK=mark;
+  window.addEventListener('click',function(e){
+    var n=e.target;
+    while(n&&n!==document){if(n.tagName==='BUTTON'&&n.parentNode&&n.parentNode.tagName==='NAV'&&n.dataset&&n.dataset.t){mark(n.dataset.t);return}n=n.parentNode}
+  },true);
+  if(window.MutationObserver){
+    var q=false;
+    new MutationObserver(function(){
+      if(q)return;q=true;
+      setTimeout(function(){q=false;mark(cur)},60);
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  mark(cur);
+})();
