@@ -1113,27 +1113,92 @@ else if(T[sc])T[sc]();
 else home();
 })();
 
-/* nav active state: survives view renders and any script that rebuilds the nav */
+/* ---- section bar v2: four primary tabs + المزيد sheet ---- */
 (function(){
+  var bar=document.querySelector('nav');
+  if(!bar||bar.dataset.v2)return;
+  bar.dataset.v2='1';
+  var S='xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true"';
+  var ICON={
+    home:'<path d="M3.2 10.4 10 4l6.8 6.4"/><path d="M5.4 9.6V16h9.2V9.6"/>',
+    plan:'<rect x="3.4" y="4.8" width="13.2" height="11.4" rx="2.4"/><path d="M3.4 8.4h13.2M6.9 3.2v3.2M13.1 3.2v3.2"/>',
+    list:'<path d="M4 5.2c0-1.1.7-1.7 1.9-1.7H9v11.3H5.9c-1.2 0-1.9.6-1.9 1.7z"/><path d="M16 5.2c0-1.1-.7-1.7-1.9-1.7H11v11.3h3.1c1.2 0 1.9.6 1.9 1.7z"/>',
+    daily:'<path d="M3.6 5.6h12.8v7.1H9.3L6 15.4v-2.7H3.6z"/>',
+    oral:'<rect x="7.8" y="3.4" width="4.4" height="8" rx="2.2"/><path d="M5.4 9.9a4.6 4.6 0 0 0 9.2 0M10 14.5V16.8"/>',
+    horen:'<path d="M3.6 13.2v-3a6.4 6.4 0 0 1 12.8 0v3"/><rect x="2.8" y="12.4" width="3.2" height="5" rx="1.6"/><rect x="14" y="12.4" width="3.2" height="5" rx="1.6"/>',
+    write:'<path d="M3.8 16.2l1-3.6L13 4.4l2.6 2.6-8.2 8.2z"/>',
+    sounds:'<path d="M4 8.4h2.6L10.2 5.8v8.4L6.6 11.6H4z"/><path d="M12.6 8.2a3.2 3.2 0 0 1 0 3.6"/>',
+    gram:'<path d="M7.2 4.2H5.4v11.6h1.8M12.8 4.2h1.8v11.6h-1.8"/>',
+    more:'<circle cx="6.2" cy="6.4" r="1.5"/><circle cx="13.8" cy="6.4" r="1.5"/><circle cx="6.2" cy="13.6" r="1.5"/><circle cx="13.8" cy="13.6" r="1.5"/>'
+  };
+  var PRIMARY=['home','plan','list','oral'];
+  var HIDDEN=['daily','horen','write','sounds','gram'];
+  var svg=function(k){return '<svg '+S+'>'+ICON[k]+'</svg>'};
+  var label=function(b){return (b.textContent||'').replace(/\s+/g,' ').trim()};
+
+  // primary tabs: icon above label
+  Array.prototype.forEach.call(bar.querySelectorAll('button[data-t]'),function(b){
+    var t=b.dataset.t;
+    if(PRIMARY.indexOf(t)>=0){
+      var tx=label(b);
+      b.innerHTML=svg(t)+'<span>'+tx+'</span>';
+    }else if(HIDDEN.indexOf(t)>=0){
+      b.classList.add('hidden-tab');
+    }
+  });
+
+  // المزيد button
+  var more=document.createElement('button');
+  more.type='button';more.dataset.t='more';
+  more.innerHTML=svg('more')+'<span>المزيد</span>';
+  bar.appendChild(more);
+
+  // sheet
+  var sh=document.createElement('div');
+  sh.id='wzdmore';
+  sh.innerHTML='<div class="bd"></div><div class="pn" role="dialog" aria-label="كل الأقسام"><h4>كل الأقسام</h4><div class="gr"></div></div>';
+  document.body.appendChild(sh);
+  var grid=sh.querySelector('.gr');
+  var rows=[];
+  HIDDEN.forEach(function(t){
+    var src=bar.querySelector('button[data-t="'+t+'"]');
+    if(!src)return;
+    var r=document.createElement('button');
+    r.type='button';r.className='it';r.dataset.for=t;
+    r.innerHTML=svg(t)+'<span>'+label(src)+'</span>';
+    r.onclick=function(){close();try{src.click()}catch(e){}};
+    grid.appendChild(r);rows.push(r);
+  });
+  function open(){sh.classList.add('open')}
+  function close(){sh.classList.remove('open')}
+  more.onclick=function(e){e.preventDefault();sh.classList.contains('open')?close():open()};
+  sh.querySelector('.bd').onclick=close;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  // active state
   var cur='home';
   function mark(t){
-    if(t)cur=t;
-    Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){
-      if(b.dataset&&b.dataset.t===cur)b.setAttribute('aria-current','true');
-      else b.removeAttribute('aria-current');
+    if(t&&t!=='more')cur=t;
+    var target=(PRIMARY.indexOf(cur)>=0)?cur:'more';
+    Array.prototype.forEach.call(bar.querySelectorAll('button[data-t]'),function(b){
+      if(b.dataset.t===target)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
     });
+    rows.forEach(function(r){if(r.dataset.for===cur)r.classList.add('on');else r.classList.remove('on')});
   }
   window.NAVMARK=mark;
   window.addEventListener('click',function(e){
     var n=e.target;
-    while(n&&n!==document){if(n.tagName==='BUTTON'&&n.parentNode&&n.parentNode.tagName==='NAV'&&n.dataset&&n.dataset.t){mark(n.dataset.t);return}n=n.parentNode}
+    while(n&&n!==document){
+      if(n.tagName==='BUTTON'&&n.dataset&&n.dataset.t){mark(n.dataset.t);return}
+      n=n.parentNode;
+    }
   },true);
   if(window.MutationObserver){
     var q=false;
     new MutationObserver(function(){
       if(q)return;q=true;
-      setTimeout(function(){q=false;mark(cur)},60);
+      setTimeout(function(){q=false;mark()},60);
     }).observe(document.body,{childList:true,subtree:true});
   }
-  mark(cur);
+  mark('home');
 })();
