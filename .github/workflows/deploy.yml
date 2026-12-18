@@ -21,6 +21,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Apply content overlay
+        shell: bash
+        run: unzip -oq content-fusha.zip -d .
+
       - name: Require service worker cache bump for app script changes
         if: github.event_name == 'push'
         shell: bash
