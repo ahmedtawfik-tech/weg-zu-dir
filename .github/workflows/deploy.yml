@@ -116,6 +116,12 @@ jobs:
           unzip -oq wzd-audio-a2-batch4-overlay.zip -d public
           expected_audio=$((expected_audio + 97))
           expected_total=$((expected_total + 97))
+          printf '%s  %s\n' '148765a0cb0a220b6508810c99957a62a4b331cfe76344636753c083897a555c' wzd-audio-b1-batch1.zip | sha256sum --check -
+          test "$(unzip -Z1 wzd-audio-b1-batch1.zip | wc -l)" -eq 90
+          if unzip -Z1 wzd-audio-b1-batch1.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected B1 word audio path'; exit 1; fi
+          unzip -oq wzd-audio-b1-batch1.zip -d public/audio
+          expected_audio=$((expected_audio + 90))
+          expected_total=$((expected_total + 90))
           printf '%s  %s\n' 'f6ff53dac8d5f35237004ddad5c35ddae7ca06db2d0fc1fbcf9d7c69c1e2e794' section-assets.zip | sha256sum --check -
           mkdir -p /tmp/section-assets
           unzip -q section-assets.zip -d /tmp/section-assets
