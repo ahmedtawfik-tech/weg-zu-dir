@@ -47,8 +47,6 @@ jobs:
           test -f public/netzwerk-grammar.js
           cp plan-data.js public/plan-data.js
           cp series.js public/series.js
-          cp daily-data.js public/daily-data.js
-          cp ex-data.js public/ex-data.js
           cp engine.js public/engine.js
           cp grammar-deep.js public/grammar-deep.js
           cp drills.js public/drills.js
