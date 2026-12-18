@@ -130,7 +130,7 @@ jobs:
           cp /tmp/section-assets/lesen.js public/lesen.js
           expected_total=$((expected_total + 19))
           printf '%s  %s\n' '07f186a6f95940c55c0d900596759f1c4fcf7cf5113490a82ea7e51305cf993e' public/plan-data.js | sha256sum --check -
-          printf '%s  %s\n' '8dca760100f3e13c9622d52a3da34491e311293a2aa507ebffed72e57a04ebc2' public/engine.js | sha256sum --check -
+          printf '%s  %s\n' '0fb880609ef2c6edf12df31a2eab76a37dbbd832cfaeca452dad8b92cd871fe6' public/engine.js | sha256sum --check -
           printf '%s  %s\n' '51e9a46cdb1e1c73312d23fabc0905235c2e6efe49eabc97cba9ba2f87e213c2' public/new.js | sha256sum --check -
           printf '%s  %s\n' 'bab6408711ca9f471b1af414bd71217751975bd77a1323ed08e249ac1ff58521' public/new.css | sha256sum --check -
           printf '%s  %s\n' '244117a69c9b918fe2e9af4cfb4bec0e416f7feeb1a30b73da63c55cf6fbda67' public/video/grammar-01.mp4 | sha256sum --check -
