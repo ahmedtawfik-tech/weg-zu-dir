@@ -13,8 +13,8 @@
     /* ---------- الدرس 28: الصفة بعد ein/eine (الخلط) ---------- */
     { id: 28, path: ['tables', 0, 'head', 4], from: 'جمع', to: 'جمع (keine/meine)' },
     { id: 28, path: ['tables', 0, 'note'],
-      from: 'الفكرة: الصفة بتشيل العلامة اللي الـArtikel مش شايلها',
-      to: 'الفكرة: الصفة بتشيل العلامة اللي الـArtikel مش شايلها. في الجمع مفيش «ein»، فبنستخدم keine/meine، والصفة بتاخد -en: keine guten Leute' },
+      from: 'الفكرة: الصفة تحمل العلامة الذي الـArtikel لا تحملها',
+      to: 'الفكرة: الصفة تحمل العلامة الذي الـArtikel لا تحملها. في الجمع لا يوجد «ein»، فنستخدم keine/meine، والصفة تأخذ -en: keine guten Leute' },
     { id: 28, path: ['tables', 0, 'rows', 0, 4], from: 'gute Leute', to: 'keine guten Leute' },
     { id: 28, path: ['tables', 0, 'rows', 1, 4], from: 'gute Leute', to: 'keine guten Leute' },
     { id: 28, path: ['tables', 0, 'rows', 2, 4], from: 'guten Leuten', to: 'keinen guten Leuten' },
@@ -23,7 +23,7 @@
       to: 'Das Wetter ist besser werden.' },
     { id: 28, path: ['mistakes', 3, 'why'],
       from: '«بيتحسن» = wird + صفة. ist besser = «أحسن» حالة ثابتة.',
-      to: '«بيتحسن» = wird + صفة. ist besser = «أحسن» حالة ثابتة. أما «Das Wetter ist besser geworden» فدي Perfekt من werden وهي جملة صحيحة مش غلط.' },
+      to: '«بيتحسن» = wird + صفة. ist besser = «أحسن» حالة ثابتة. أما «Das Wetter ist besser geworden» فدي Perfekt من werden وهي جملة صحيحة ليست خطأ.' },
 
     /* ---------- الدرس 35: الصفة بعد der/die/das (الضعيف) ---------- */
     { id: 35, path: ['mistakes', 0, 'wrong'],
@@ -35,8 +35,8 @@
       to: 'Ich komme ohne ein Termin.' },
     { id: 35, path: ['mistakes', 3, 'right'], from: 'Ich komme ohne Termin', to: 'Ich komme ohne einen Termin.' },
     { id: 35, path: ['mistakes', 3, 'why'],
-      from: 'ohne + Akkusativ، ولو الاسم عام من غير Artikel بيفضل Akkusativ من غير Artikel.',
-      to: 'ohne + Akkusativ: ein بيتحول einen. و«ohne Termin» من غير أداة برضه صح، بس مع ein لازم einen.' },
+      from: 'ohne + Akkusativ، ولو الاسم عام بلا Artikel يبقى Akkusativ بلا Artikel.',
+      to: 'ohne + Akkusativ: ein يتحول إلى einen. و«ohne Termin» بلا أداة أيضًا صحيح، لكن مع ein لازم einen.' },
     { id: 35, path: ['mistakes', 4, 'wrong'],
       from: 'Kannst du mir helfen? (مباشر شوية) / Könnten Sie mir helfen?', to: 'Könnte Sie mir helfen?' },
     { id: 35, path: ['mistakes', 4, 'right'], from: 'Könnten Sie mir helfen?', to: 'Könnten Sie mir helfen.' },
@@ -48,7 +48,7 @@
       from: 'Die Stadt, wo ich geboren bin.', to: 'Die Stadt, was ich geboren bin.' },
     { id: 41, path: ['mistakes', 4, 'why'],
       from: 'wo مقبولة في الكلام، لكن الكتابة الرسمية تفضّل in der.',
-      to: 'المكان بياخد wo مش was. وفي الكتابة الرسمية الأفضل «in der».' },
+      to: 'المكان يأخذ wo ليس was. وفي الكتابة الرسمية الأفضل «in der».' },
 
     /* ---------- الدرس 43: المقارنة قبل الاسم ---------- */
     { id: 43, path: ['mistakes', 2, 'wrong'],
@@ -66,11 +66,11 @@
   /* الدرس 31 في lessons12.js: قاعدته كانت بتقول إن المفرد كله -e، ودي غلط في الـAkkusativ المذكر */
   var L3_EDITS = [
     { path: ['31', 'g', 'rule'],
-      from: 'بعد der/die/das الصفة بتاخد -e في المفرد (der gute Wein، die schöne Stadt، das neue Hotel)، و-en في الجمع والـDativ: die guten Weine، mit dem neuen Auto.',
-      to: 'بعد der/die/das الصفة بتاخد -e في الـNominativ للمفرد التلاتة (der gute Wein، die schöne Stadt، das neue Hotel)، وفي الـAkkusativ للمؤنث والمحايد (die schöne Stadt، das neue Hotel). وبتاخد -en في الـAkkusativ المذكر (den guten Wein)، وفي الـDativ والـGenitiv كلهم، وفي الجمع: die guten Weine، mit dem neuen Auto، des guten Weines.' },
+      from: 'بعد der/die/das الصفة تأخذ -e في المفرد (der gute Wein، die schöne Stadt، das neue Hotel)، و-en في الجمع والـDativ: die guten Weine، mit dem neuen Auto.',
+      to: 'بعد der/die/das الصفة تأخذ -e في الـNominativ للمفرد التلاتة (der gute Wein، die schöne Stadt، das neue Hotel)، وفي الـAkkusativ للمؤنث والمحايد (die schöne Stadt، das neue Hotel). وبتاخد -en في الـAkkusativ المذكر (den guten Wein)، وفي الـDativ والـGenitiv كلهم، وفي الجمع: die guten Weine، mit dem neuen Auto، des guten Weines.' },
     { path: ['31', 'g', 'warn'],
-      from: 'الصفة بتاخد نهايتها من الأداة: المفرد → -e، والجمع والـDativ → -en. الصفة دايماً بين الأداة والاسم.',
-      to: 'الصفة بتاخد نهايتها من الأداة اللي قبلها، مش من الاسم: -e مع der/die/das في الـNominativ المفرد، ومع die/das في الـAkkusativ. و-en مع den وdem وdes، ومع der في الـDativ والـGenitiv، ومع die في الجمع. يعني أي أداة فيها Dativ أو جمع، الصفة وراها -en. والصفة دايماً بين الأداة والاسم.' }
+      from: 'الصفة تأخذ نهايتها من الأداة: المفرد → -e، والجمع والـDativ → -en. الصفة دائمًا بين الأداة والاسم.',
+      to: 'الصفة تأخذ نهايتها من الأداة التي قبلها، ليس من الاسم: -e مع der/die/das في الـNominativ المفرد، ومع die/das في الـAkkusativ. و-en مع den وdem وdes، ومع der في الـDativ والـGenitiv، ومع die في الجمع. يعني أي أداة فيها Dativ أو جمع، الصفة وراها -en. والصفة دائمًا بين الأداة والاسم.' }
   ];
 
   function get(o, p) { for (var i = 0; i < p.length; i++) { if (o === null || o === undefined) return null; o = o[p[i]]; } return o; }
