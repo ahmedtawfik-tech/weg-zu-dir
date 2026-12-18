@@ -308,7 +308,7 @@ window.SKILLS={
      "Ahmed"
     ],
     "a": 0,
-    "why": "الجملة التانية: Mein Vater heißt Karim."
+    "why": "الجملة الثانية: Mein Vater heißt Karim."
    },
    {
     "q": "Was ist die Mutter von Beruf?",
@@ -346,20 +346,20 @@ window.SKILLS={
     "Ich habe einen Bruder und eine Schwester."
    ],
    "ar": [
-    "دي عيلتي.",
+    "هذه عائلتي.",
     "أبويا اسمه كريم.",
     "أمي مدرّسة.",
-    "عندي أخ وأخت."
+    "لدي أخ وأخت."
    ]
   },
   "sp": [
    {
     "de": "Haben Sie Geschwister? – Ja, ich habe einen Bruder.",
-    "ar": "عندك أخوات؟ – أيوه، عندي أخ."
+    "ar": "هل لديك إخوة؟ – نعم، لدي أخ."
    },
    {
     "de": "Das ist meine Mutter. Sie ist Ärztin.",
-    "ar": "دي أمي. هي دكتورة."
+    "ar": "هذه أمي. هي طبيبة."
    },
    {
     "de": "Hast du Geschwister? – Ja, einen Bruder.",
@@ -367,7 +367,7 @@ window.SKILLS={
    },
    {
     "de": "Wie alt ist deine Schwester?",
-    "ar": "أختك عندها كام سنة؟"
+    "ar": "كم عمر أختك؟"
    },
    {
     "de": "Haben Sie Geschwister?",
@@ -387,7 +387,7 @@ window.SKILLS={
    ],
    "ar": [
     "عيلتي كبيرة.",
-    "عندي أخ وأخت.",
+    "لدي أخ وأخت.",
     "أمي دكتورة."
    ]
   }
@@ -439,7 +439,7 @@ window.SKILLS={
      "Ja"
     ],
     "a": 0,
-    "why": "الجملة التانية: Es ist alt، يعني مش جديد."
+    "why": "الجملة الثانية: Es ist alt، أي ليس جديدًا."
    },
    {
     "q": "Ist die Lampe neu?",
@@ -478,7 +478,7 @@ window.SKILLS={
    ],
    "ar": [
     "كنبتي قديمة.",
-    "هي رمادي وكبيرة.",
+    "هي رمادية وكبيرة.",
     "لمبتي جديدة.",
     "هي حلوة جداً."
    ]
@@ -486,7 +486,7 @@ window.SKILLS={
   "sp": [
    {
     "de": "Wie viel kostet das Sofa? – Dreißig Euro.",
-    "ar": "الكنبة بكام؟ – ٣٠ يورو."
+    "ar": "كم سعر الأريكة؟ – ٣٠ يورو."
    },
    {
     "de": "Ich suche einen Tisch. – Der Tisch ist hier.",
@@ -494,7 +494,7 @@ window.SKILLS={
    },
    {
     "de": "Wie viel kostet das Sofa?",
-    "ar": "الكنبة بكام؟"
+    "ar": "كم سعر الأريكة؟"
    },
    {
     "de": "Ich nehme den Tisch, danke.",
@@ -506,7 +506,7 @@ window.SKILLS={
    },
    {
     "de": "Haben Sie auch einen Schrank?",
-    "ar": "عندك دولاب كمان؟"
+    "ar": "هل لديك خزانة أيضًا؟"
    }
   ],
   "w2": {
@@ -517,7 +517,7 @@ window.SKILLS={
     "Die Lampe ist billig."
    ],
    "ar": [
-    "الكنبة بتاعتي جديدة.",
+    "أريكـتي جديدة.",
     "الطاولة كبيرة.",
     "اللمبة رخيصة."
    ]
@@ -608,8 +608,8 @@ window.SKILLS={
     "Ich brauche ein Heft."
    ],
    "ar": [
-    "عندي كتاب.",
-    "عندي قلم.",
+    "لدي كتاب.",
+    "لدي قلم.",
     "معنديش شنطة.",
     "محتاج كراسة."
    ]
@@ -625,11 +625,11 @@ window.SKILLS={
    },
    {
     "de": "Haben Sie das in Blau?",
-    "ar": "عندك ده باللون الأزرق؟"
+    "ar": "هل عندك هذا باللون الأزرق؟"
    },
    {
     "de": "Wie viel kostet diese Packung?",
-    "ar": "الباكو ده بكام؟"
+    "ar": "كم سعر هذه العبوة؟"
    },
    {
     "de": "Haben Sie einen Stift?",
@@ -637,7 +637,7 @@ window.SKILLS={
    },
    {
     "de": "Wie viel kostet das?",
-    "ar": "ده بكام؟"
+    "ar": "كم سعره؟"
    }
   ],
   "w2": {
@@ -739,7 +739,7 @@ window.SKILLS={
     "Ich suche auch das Kabel."
    ],
    "ar": [
-    "عندي مشكلة.",
+    "لدي مشكلة.",
     "الكمبيوتر قديم.",
     "محتاج لاب توب.",
     "وبدور على الكابل."
@@ -748,7 +748,7 @@ window.SKILLS={
   "sp": [
    {
     "de": "Guten Tag. Ich habe ein Problem.",
-    "ar": "تحية النهار. عندي مشكلة."
+    "ar": "تحية طيبة. عندي مشكلة."
    },
    {
     "de": "Ich brauche einen Laptop und ein Kabel.",
@@ -756,30 +756,30 @@ window.SKILLS={
    },
    {
     "de": "Der Drucker funktioniert nicht.",
-    "ar": "الطابعة مش شغالة."
+    "ar": "الطابعة لا تعمل."
    },
    {
     "de": "Wie ist das Passwort?",
-    "ar": "الباسورد إيه؟"
+    "ar": "ما كلمة السر؟"
    },
    {
     "de": "Ich habe ein Problem mit dem Computer.",
-    "ar": "عندي مشكلة في الكمبيوتر."
+    "ar": "لدي مشكلة في الحاسوب."
    },
    {
     "de": "Wie ist das Passwort?",
-    "ar": "الباسورد إيه؟"
+    "ar": "ما كلمة السر؟"
    }
   ],
   "w2": {
-   "task": "اكتب 3 جمل عن مشكلة في الكمبيوتر.",
+   "task": "اكتب 3 جمل عن مشكلة في الحاسوب.",
    "de": [
     "Mein Computer ist alt.",
     "Ich brauche ein neues Gerät.",
     "Ich suche das Passwort."
    ],
    "ar": [
-    "الكمبيوتر بتاعي قديم.",
+    "حاسوبي قديم.",
     "محتاج جهاز جديد.",
     "بدور على الباسورد."
    ]
@@ -821,7 +821,7 @@ window.SKILLS={
      "Fußball spielen"
     ],
     "a": 0,
-    "why": "السطر التاسع: Nein, ich möchte Fußball spielen — يعني مش عايز Konzert."
+    "why": "السطر التاسع: Nein, ich möchte Fußball spielen — أي لا أريد Konzert."
    }
   ],
   "rq": [
@@ -870,7 +870,7 @@ window.SKILLS={
     "Ich möchte auch ein Konzert sehen."
    ],
    "ar": [
-    "عندي هواية.",
+    "لدي هواية.",
     "بحب ألعب كورة.",
     "الويك إند أقدر أروح السينما.",
     "عايز كمان أشوف حفلة."
@@ -879,7 +879,7 @@ window.SKILLS={
   "sp": [
    {
     "de": "Was machst du am Wochenende? – Ich gehe ins Kino.",
-    "ar": "بتعمل إيه الويك إند؟ – بروح السينما."
+    "ar": "ماذا تفعل في عطلة نهاية الأسبوع؟ – أذهب إلى السينما."
    },
    {
     "de": "Kannst du am Samstag kommen? – Ja, ich kann.",
@@ -887,7 +887,7 @@ window.SKILLS={
    },
    {
     "de": "Was machst du in deiner Freizeit?",
-    "ar": "بتعمل إيه في وقت فراغك؟"
+    "ar": "ماذا تفعل في وقت فراغك؟"
    },
    {
     "de": "Gehen wir ins Kino? – Ja, gern.",
@@ -895,7 +895,7 @@ window.SKILLS={
    },
    {
     "de": "Was machst du am Wochenende?",
-    "ar": "بتعمل إيه في الويك إند؟"
+    "ar": "ماذا تفعل في عطلة نهاية الأسبوع؟"
    },
    {
     "de": "Gehen wir ins Kino?",
@@ -972,7 +972,7 @@ window.SKILLS={
      "Um acht Uhr"
     ],
     "a": 0,
-    "why": "الجملة التانية: Er ist um zehn Uhr."
+    "why": "الجملة الثانية: Er ist um zehn Uhr."
    },
    {
     "q": "Wann hat er keine Zeit?",
@@ -1030,7 +1030,7 @@ window.SKILLS={
    },
    {
     "de": "Bis Dienstag!",
-    "ar": "لحد التلات!"
+    "ar": "حتى الثلاثاء!"
    }
   ],
   "w2": {
@@ -1074,7 +1074,7 @@ window.SKILLS={
      "Kaffee"
     ],
     "a": 0,
-    "why": "السطر التاني: Ich trinke Tee."
+    "why": "السطر الثاني: Ich trinke Tee."
    },
    {
     "q": "Was isst er gern?",
@@ -1094,7 +1094,7 @@ window.SKILLS={
      "Milch"
     ],
     "a": 0,
-    "why": "الجملة التانية: Er möchte einen Kaffee."
+    "why": "الجملة الثانية: Er möchte einen Kaffee."
    },
    {
     "q": "Was isst er?",
@@ -1133,8 +1133,8 @@ window.SKILLS={
    ],
    "ar": [
     "بحب آكل عيش وجبنة.",
-    "مش بشرب قهوة، بشرب شاي.",
-    "الكيك مش غالي.",
+    "لا أشرب القهوة، بل الشاي.",
+    "الكيك ليس غاليًا.",
     "عايز الحساب من فضلك."
    ]
   },
@@ -1149,7 +1149,7 @@ window.SKILLS={
    },
    {
     "de": "Was möchtest du trinken?",
-    "ar": "عايز تشرب إيه؟"
+    "ar": "ماذا تريد أن تشرب؟"
    },
    {
     "de": "Ich habe Hunger. Und du?",
@@ -1205,7 +1205,7 @@ window.SKILLS={
      "Von Gleis zwei"
     ],
     "a": 0,
-    "why": "السطر التاني: von Gleis drei."
+    "why": "السطر الثاني: von Gleis drei."
    },
    {
     "q": "Wie viel kostet die Fahrkarte?",
@@ -1264,7 +1264,7 @@ window.SKILLS={
    ],
    "ar": [
     "بروح برلين بالقطر.",
-    "القطر بيمشي الساعة ٩.",
+    "القطار ينطلق الساعة ٩.",
     "بغيّر في كولونيا.",
     "محتاج تذكرة."
    ]
@@ -1276,7 +1276,7 @@ window.SKILLS={
    },
    {
     "de": "Wo steige ich um? – In Köln.",
-    "ar": "أغيّر فين؟ – في كولونيا."
+    "ar": "أين أغيّر؟ – في كولونيا."
    },
    {
     "de": "Wann fährt der Zug?",

@@ -9,7 +9,7 @@ window.DRILL={
  {q:"Ich bin ___.",o:["ein Lehrer","Lehrer","eine Lehrer"],a:1,why:"مع المهن بنقول Ich bin Lehrer من غير أداة."},
  {q:"Er ___ bei einer Firma.",o:["arbeitet","arbeite","arbeiten"],a:0,why:"مع er النهاية -t: arbeitet."}],
 3:[
- {q:"Das ist ___ Schwester.",o:["mein","meine","meiner"],a:1,why:"Schwester مؤنث، فبنزود e: meine."},
+ {q:"Das ist ___ Schwester.",o:["mein","meine","meiner"],a:1,why:"Schwester مؤنث، فنزيد e: meine."},
  {q:"___ du Deutsch? (sprechen)",o:["Sprichst","Sprich","Sprechst"],a:0,why:"sprechen بيغيّر الحرف مع du: du sprichst."},
  {q:"Ist das dein Bruder? – Ja, das ist ___ Bruder.",o:["mein","meine","meinen"],a:0,why:"Bruder مذكر في Nominativ: mein Bruder."}],
 4:[
@@ -23,15 +23,15 @@ window.DRILL={
 6:[
  {q:"Ich brauche ___ Laptop.",o:["ein","einen","eine"],a:1,why:"Laptop مذكر بعد brauchen (Akkusativ)، فـeinen."},
  {q:"die Tasche → Plural?",o:["die Taschen","die Tasche","die Täscher"],a:0,why:"نهاية جمع المؤنث -n: Taschen."},
- {q:"Er hat zwei ___. (Handy)",o:["Handy","Handys","Handies"],a:1,why:"الكلمات الأجنبية بتاخد -s في الجمع: Handys."}],
+ {q:"Er hat zwei ___. (Handy)",o:["Handy","Handys","Handies"],a:1,why:"الكلمات الأجنبية تأخذ -s في الجمع: Handys."}],
 7:[
- {q:"Ich ___ heute ins Kino gehen.",o:["kann","kannst","können"],a:0,why:"مع ich: kann، والفعل التاني gehen بيروح الآخر."},
+ {q:"Ich ___ heute ins Kino gehen.",o:["kann","kannst","können"],a:0,why:"مع ich: kann، والفعل الثاني gehen يذهب إلى الآخر."},
  {q:"___ du am Samstag kommen?",o:["Kannst","Kann","Könnt"],a:0,why:"مع du: kannst."},
  {q:"Er ___ heute nicht kommen.",o:["kann","kannst","kannt"],a:0,why:"können مع er من غير -t: er kann."}],
 8:[
  {q:"Der Termin ist ___ Montag.",o:["am","um","in"],a:0,why:"الأيام بـam: am Montag."},
  {q:"Der Termin ist ___ zehn Uhr.",o:["am","um","im"],a:1,why:"الساعة بـum: um zehn Uhr."},
- {q:"___ Samstag habe ich Zeit.",o:["Am","Um","Im"],a:0,why:"لو بدأنا بالزمن، الفعل بييجي بعده: Am Samstag habe ich Zeit."}],
+ {q:"___ Samstag habe ich Zeit.",o:["Am","Um","Im"],a:0,why:"إن بدأنا بالزمن، يأتي الفعل بعده: Am Samstag habe ich Zeit."}],
 9:[
  {q:"Ich trinke ___ (قهوة بلبن).",o:["Milchkaffee","Kaffemilch","Milchskaffee"],a:0,why:"الاسم الأخير هو الأساس: die Milch + der Kaffee → der Milchkaffee."},
  {q:"Der Kuchen ist ___ teuer.",o:["kein","nicht","keine"],a:1,why:"nicht بتنفي الصفة teuer، وkein بتنفي الاسم."},
