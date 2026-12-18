@@ -242,8 +242,8 @@ jobs:
           printf '%s  %s\n' 'b657203d95980b7e9abc2b5422645a628a86b6c17d300d3f648cc1acbceb4ba8' public/wordaudit.js | sha256sum --check -
           printf '%s  %s\n' 'ea499e5c6277ca6368214ad89223b188e948ba59eaba03771c2f4191ec97e696' public/verbaudit.js | sha256sum --check -
           printf '%s  %s\n' 'be77652b97df7920fcc4d8e948d9b2b11a7ea3f843e9d05387d4083fb109071a' public/adjektiv-deklination-patch.js | sha256sum --check -
-          printf '%s  %s\n' '9c34fefe70f30c2a669498136f1d0a98403d7073cb580b1406079e5aec165f91' public/sw.js | sha256sum --check -
-          grep -q "const CACHE='wzd-sections-20261218-2105'" public/sw.js
+          printf '%s  %s\n' 'b06b6c2ec1f33e29ac1a1ccc75d8b9789a188cd1aba94ed81df68158ae31aba0' public/sw.js | sha256sum --check -
+          grep -q "const CACHE='wzd-sections-20261218-2126'" public/sw.js
           grep -Fq "const REVALIDATE=new Set(['','index.html','new.js','new.css']);" public/sw.js
           grep -q 'mp4|webm|m4v' public/sw.js
           ! grep -Eq 'grammar-01\.mp4|grammar-01-part2\.mp4|grammar-02\.mp4' public/sw.js
