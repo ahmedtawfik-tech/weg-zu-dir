@@ -86,6 +86,12 @@ jobs:
           unzip -oq wzd-audio-bank-8cf30ef4.zip -d public/audio
           expected_audio=$((expected_audio + 59))
           expected_total=$((expected_total + 59))
+          printf '%s  %s\n' 'fc6d811c7263a6716193346dec2277436e130a39b6aa2a71c6345f1feb269571' wzd-audio-horen-3d87c0df.zip | sha256sum --check -
+          test "$(unzip -Z1 wzd-audio-horen-3d87c0df.zip | grep -Ec '^horen/[^/]+\.mp3$')" -eq 266
+          if unzip -Z1 wzd-audio-horen-3d87c0df.zip | grep -qvE '^horen/($|[^/]+\.mp3$)'; then echo 'Unexpected Hören audio path'; exit 1; fi
+          unzip -oq wzd-audio-horen-3d87c0df.zip -d public
+          expected_audio=$((expected_audio + 266))
+          expected_total=$((expected_total + 266))
           printf '%s  %s\n' 'f6ff53dac8d5f35237004ddad5c35ddae7ca06db2d0fc1fbcf9d7c69c1e2e794' section-assets.zip | sha256sum --check -
           mkdir -p /tmp/section-assets
           unzip -q section-assets.zip -d /tmp/section-assets
