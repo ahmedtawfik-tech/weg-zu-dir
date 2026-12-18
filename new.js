@@ -102,7 +102,7 @@ function words(n){
 function mastered(n){return words(n).filter(function(w){return S.w[w.i]&&S.w[w.i].ok>=2}).length}
 function sayFile(f,el){
   var a=new Audio(f);
-  a.onerror=function(){if(el)el.textContent='الصوت لسه بيتسجل — اقرأ النص دلوقتي'};
+  a.onerror=function(){if(el)el.textContent='الصوت قيد التسجيل — اقرأ النص الآن'};
   try{a.play()}catch(e){}
 }
 function say(w){var pend=w.i>=9000;sayFile('audio/'+(w.f||'w'+w.i)+'.mp3',pend?document.getElementById('wnote'):null)}
@@ -110,13 +110,13 @@ var _wa=null;
 function playEx(n,i,el){
   if(_wa){try{_wa.pause()}catch(e){}}
   var a=new Audio('ex/ex-'+n+'-'+('0'+(i+1)).slice(-2)+'.mp3');_wa=a;
-  a.onerror=function(){if(el)el.textContent='الصوت لسه'};
+  a.onerror=function(){if(el)el.textContent='الصوت لم يُسجَّل بعد'};
   try{a.play()}catch(e){}
 }
 function playWord(w,el){
   if(_wa){try{_wa.pause();_wa.currentTime=0}catch(e){}}
   var a=new Audio('audio/'+(w.f||'w'+w.i)+'.mp3');_wa=a;
-  a.onerror=function(){if(el)el.textContent='الصوت لسه بيتسجل'};
+  a.onerror=function(){if(el)el.textContent='الصوت قيد التسجيل'};
   try{a.play()}catch(e){}
   return a;
 }
@@ -157,21 +157,21 @@ function home(){
     var pc=Math.round(tk/Math.max(1,need)*100);
     var tgt=(ls.filter(function(x){return !(S.done&&S.done[x])})[0])||ls[0]||0;
     var lb=ls.length?('الدرس '+B(ls[0])+(ls[1]?' + '+B(ls[1]):'')):d.ls;
-    h+='<div class=card><div class=dim>خطوتك الجاية · يوم '+B(d.n)+' · '+d.wd+' '+B(d.date)+' ديسمبر</div>';
+    h+='<div class=card><div class=dim>خطوتك التالية · يوم '+B(d.n)+' · '+d.wd+' '+B(d.date)+' ديسمبر</div>';
     h+='<h2 style="margin-top:2px">'+d.title+'</h2>';
-    h+='<div class=dim style="margin-top:4px">النهاردة: '+lb+'</div>';
+    h+='<div class=dim style="margin-top:4px">اليوم: '+lb+'</div>';
     h+='<div class=bar style="margin:10px 0 6px"><i style="width:'+pc+'%"></i></div>';
-    h+='<p class=dim style="margin:0">'+B(tk)+' من '+B(need)+' كلمة النهاردة'+(st.done?' · ✓ اليوم اتسجل خلص':'')+'</p>';
+    h+='<p class=dim style="margin:0">'+B(tk)+' من '+B(need)+' كلمة اليوم'+(st.done?' · ✓ تم تسجيل اليوم':'')+'</p>';
     if(tgt){h+='<p class=dim style="margin:4px 0 0;font-size:.78rem">الدرس '+B(tgt)+': '+B(mastered(tgt))+' من '+B(words(tgt).length)+' كلمة متقنة</p>'}
-    h+='<button class=main id=go style="margin-top:10px">'+(ls.length?(st.done?'راجع درس اليوم':((tk>0||pLessonsDone(d))?'كمّل درس اليوم':'ابدأ درس اليوم')):'افتح الخطة')+'</button></div>';
+    h+='<button class=main id=go style="margin-top:10px">'+(ls.length?(st.done?'راجع درس اليوم':((tk>0||pLessonsDone(d))?'أكمل درس اليوم':'ابدأ درس اليوم')):'افتح الخطة')+'</button></div>';
   }else{
     var n=+(S.myLesson||1),tot=words(n).length,pc2=Math.round(mastered(n)/Math.max(1,tot)*100);
-    h+='<div class=card><div class=dim>خطوتك الجاية</div><h2>الدرس '+n+': '+INFO[n].t+'</h2>';
+    h+='<div class=card><div class=dim>خطوتك التالية</div><h2>الدرس '+n+': '+INFO[n].t+'</h2>';
     h+='<div class=bar><i style="width:'+pc2+'%"></i></div>';
     h+='<p class=dim>'+B(mastered(n))+' من '+B(tot)+' كلمة متقنة</p>';
     h+='<button class=main id=go>ابدأ الدرس</button></div>';
   }
-  h+='<div class=card><b>مواد الدراسة</b><p class=dim>ملفات PDF للمراجعة، الخطة، والكلمات.</p><button id=home-materials>افتح مواد الدراسة</button></div>';
+  h+='<div class=card><b>مواد الدراسة</b><p class=dim>ملفات PDF للمراجعة والخطة والكلمات.</p><button id=home-materials>افتح مواد الدراسة</button></div>';
   V.innerHTML=h;
   document.getElementById('go').onclick=function(){
     var dd=homeDay();
@@ -182,7 +182,7 @@ function home(){
 }
 
 /* ---------- steps ---------- */
-var STEPS=[['rev','مراجعة كلمات الدرس اللي فات',20],['g','القاعدة وتمارينها',45],['w','كلمات جديدة',40],['br','راحة',30],['nicos','Nicos Weg',55],['spk','كلام بصوت عالي',30],['wri','كتابة',20]];
+var STEPS=[['rev','مراجعة كلمات الدرس السابق',20],['g','القاعدة وتمارينها',45],['w','كلمات جديدة',40],['br','راحة',30],['nicos','Nicos Weg',55],['spk','التحدث بصوت مرتفع',30],['wri','كتابة',20]];
 function stepsFor(n){return STEPS}
 function stepDone(n,k){return !!(S.dn&&S.dn[n]&&S.dn[n][k])}
 function bar(n,i){
@@ -191,7 +191,7 @@ function bar(n,i){
   var cur=st[i];
   return '<div class=step>'+dots+'</div><div class=dim>الجزء '+B(i+1)+' من '+B(st.length)+' · '+cur[1]+' · '+B(cur[2])+' دقيقة</div>';
 }
-function nav(n,i){var st=stepsFor(n);return '<div class="grid" style="margin-top:12px"><button id=pv>السابق</button><button class=main id=nx>التالي</button></div><button id=dn class=main style="width:100%;margin-top:10px;background:#22c55e33;border-color:#22c55e">✓ خلصت — '+B(st[i][2])+' دقيقة</button>'}
+function nav(n,i){var st=stepsFor(n);return '<div class="grid" style="margin-top:12px"><button id=pv>السابق</button><button class=main id=nx>التالي</button></div><button id=dn class=main style="width:100%;margin-top:10px;background:#22c55e33;border-color:#22c55e">✓ أنهيت — '+B(st[i][2])+' دقيقة</button>'}
 
 /* ---------- verbs ---------- */
 var PR=['ich','du','er/sie/es','wir','ihr','sie/Sie'],KS=['ich','du','er','wir','ihr','sie'];
@@ -207,11 +207,11 @@ function fallbackVerb(inf){
 }
 function vnotes(v){
   var out=[],ci=v.pres.ich||'',cd=v.pres.du||'',ce=v.pres.er||'';
-  if(v.refl)out.push('فعل منعكس: بييجي معه sich (sich anmelden).');
-  if(v.pref)out.push('فعل منفصل: المقطع «'+v.pref+'» بيروح آخر الجملة.');
+  if(v.refl)out.push('فعل منعكس: يأتي معه sich (sich anmelden).');
+  if(v.pref)out.push('فعل منفصل: المقطع «'+v.pref+'» يذهب إلى آخر الجملة.');
   var a=(ci.match(/[aeiouäöü]+/)||[''])[0],b=(cd.match(/[aeiouäöü]+/)||[''])[0];
   if(a&&b&&a!==b)out.push('تغيير حرف العلة مع du و er/sie/es: '+ci+' → '+cd+' / '+ce+'.');
-  if(v.gen)out.push('التصريف متولّد بالقاعدة (فعل منتظم)، مش من جدول الأفعال الشاذة.');
+  if(v.gen)out.push('التصريف مُشتق من القاعدة (فعل منتظم)، وليس من جدول الأفعال الشاذة.');
   out.push('نهايات المضارع: ich -e، du -st، er/sie/es -t، wir -en، ihr -t، sie/Sie -en.');
   out.push('الماضي التام بـ'+(v.aux==='sein'?'sein':'haben')+': '+(v.perf.ich||'habe')+' '+v.pp+'.');
   return out;
@@ -253,7 +253,7 @@ function ar3(Ls,k){
 /* ---------- solve & explain block ---------- */
 function qaBlock(items,title,pfx){
   pfx=pfx||'sq';
-  var h='<div class=card><b>'+(title||'حل و شرح')+'</b><div class=dim>جاوب، وبعدها شوف الإجابة والسبب.</div></div>';
+  var h='<div class=card><b>'+(title||'الحل والشرح')+'</b><div class=dim>أجب، ثم اطّلع على الإجابة والسبب.</div></div>';
   items.forEach(function(it,i){
     h+='<div class=card><div class=de style="margin:4px 0">'+(i+1)+'. '+deC(it.q)+'</div>';
     it.o.forEach(function(o,k){h+='<button class="opt de" data-sq="'+i+'" data-sqp="'+pfx+'" data-k="'+k+'">'+deC(o)+'</button>'});
@@ -270,7 +270,7 @@ function wireQA(items,pfx){
       Array.prototype.forEach.call(V.querySelectorAll('[data-sq="'+i+'"][data-sqp="'+pfx+'"]'),function(x){x.classList.remove('ok','no')});
       var _ok=+b.dataset.k===it.a;b.classList.add(_ok?'ok':'no');b.dataset.fxdone='1';UX.fx(_ok?'ok':'no');
       var box=document.getElementById('sqr'+pfx+i);
-      if(box){box.style.display='block';box.classList.add('reveal');box.innerHTML='<b style="color:#7ee2a8">الإجابة: '+deC(it.o[it.a])+'</b><div style="margin-top:4px">ليه: '+it.why+'</div>'}
+      if(box){box.style.display='block';box.classList.add('reveal');box.innerHTML='<b style="color:#7ee2a8">الإجابة: '+deC(it.o[it.a])+'</b><div style="margin-top:4px">السبب: '+it.why+'</div>'}
     };
   });
 }
@@ -299,7 +299,7 @@ function wordItems(n){
     }
     if(o[pos]!==w.w)continue;
     done[w.i]=1;
-    items.push({q:sent,o:o,a:pos,why:w.w+' معناها «'+w.ar+'»، فالمكان الفاضي بياخدها هي.'});
+    items.push({q:sent,o:o,a:pos,why:w.w+' معناها «'+w.ar+'»، فيأخذها المكان الفارغ.'});
   }
   var ns=ws.filter(function(x){return !x.p&&x.pl&&x.pl!=='-'&&x.pl!==x.w});
   for(var m=0;m<ns.length&&items.length<6;m++){
@@ -312,7 +312,7 @@ function wordItems(n){
            if(dd2<others2.length)o2.push('die '+others2[dd2++].pl);else o2.push('die '+x.pl);}
     }
     if(o2[pos2]!=='die '+x.pl)continue;
-    items.push({q:'إيه جمع «'+head(x)+'»؟',o:o2,a:pos2,why:'جمع '+head(x)+' هو die '+x.pl+'.'});
+    items.push({q:'ما جمع «'+head(x)+'»؟',o:o2,a:pos2,why:'جمع '+head(x)+' هو die '+x.pl+'.'});
   }
   return items;
 }
@@ -354,13 +354,13 @@ function wordItemsOf(n,list){
   var ns=ws.filter(function(x){return !x.p&&x.pl&&x.pl!=='-'&&x.pl!==x.w});
   if(ns.length&&items.length<2){
     var x=ns[0];
-    items.push({q:'إيه جمع «'+head(x)+'»؟',o:['die '+x.pl,head(x),'die '+x.w],a:0,why:'جمع '+head(x)+' هو die '+x.pl+'.'});
+    items.push({q:'ما جمع «'+head(x)+'»؟',o:['die '+x.pl,head(x),'die '+x.w],a:0,why:'جمع '+head(x)+' هو die '+x.pl+'.'});
   }
   return items;
 }
 function exBlock(n){
   var a=(window.EX||{})[n];if(!a||!a.length)return '';
-  var h='<div class=card><b>أمثلة بصوت</b><div class=dim style="margin-bottom:6px">دوس ▶ تسمع المثال، و↻ تسمعه تاني.</div>';
+  var h='<div class=card><b>أمثلة مسموعة</b><div class=dim style="margin-bottom:6px">اضغط ▶ لسماع المثال، و↻ لإعادة سماعه.</div>';
   a.forEach(function(e,i){
     h+='<div class=wrow><div class=wtx><div class=de>'+deC(e.de)+'</div><div class=dim>'+e.ar+'</div></div>';
     h+='<div class=wbt><button class=mini data-ex="'+i+'">▶</button><button class=mini data-exr="'+i+'">↻</button></div></div>';
@@ -374,11 +374,11 @@ function viewWords(n){
   h+='<small>'+(w.p?'':'الجمع: '+(w.pl==='-'?deC(w.w):deC('die '+w.pl)))+'</small>';
   h+='<small>'+w.ar+'</small><small class=de>'+deC(w.ex)+'</small></button>';
   h+=vtab(w);
-  h+='<div class="grid" style="margin-bottom:12px"><button class=main id=wp>▶ اسمع الكلمة</button><button id=wr>↻ كرر</button></div>';
+  h+='<div class="grid" style="margin-bottom:12px"><button class=main id=wp>▶ استمع إلى الكلمة</button><button id=wr>↻ إعادة</button></div>';
   h+='<div class=dim id=wnote>'+B(idx+1)+' من '+B(ws.length)+'</div>';
-  h+='<div class="grid"><button id=again>لسه محتاج مراجعة</button><button id=know>حفظتها</button></div>';
+  h+='<div class="grid"><button id=again>ما زلت بحاجة إلى مراجعة</button><button id=know>حفظتُها</button></div>';
   var subs=subTopics(n);
-  h+='<div class=card style="margin-top:12px"><b>كلمات الدرس — '+B(subs.length)+' مواضيع</b><div class=dim style="margin-bottom:6px">دوس ▶ تسمع، و↻ تسمعها تاني.</div>';
+  h+='<div class=card style="margin-top:12px"><b>كلمات الدرس — '+B(subs.length)+' مواضيع</b><div class=dim style="margin-bottom:6px">اضغط ▶ للاستماع، و↻ لإعادة الاستماع.</div>';
   subs.forEach(function(sb){
     h+='<div class=dim style="margin:12px 0 4px;color:#d9b46a">'+sb.t+' · '+sb.gp+'</div>';
     sb.ws.forEach(function(x){
@@ -399,12 +399,12 @@ function revItems(n){
   return wordItems(prev).slice(0,3);
 }
 function viewRev(n){
-  var prev=n-1,h='<h2>مراجعة كلمات الدرس اللي فات</h2>';
+  var prev=n-1,h='<h2>مراجعة كلمات الدرس السابق</h2>';
   if(prev<1||!L[prev]){
-    return h+'<div class=card>دي أول خطوة في التطبيق، مفيش درس قبلها. راجع كلمات الدرس ده بسرعة وبعدها كمّل.</div>';
+    return h+'<div class=card>هذه أول خطوة في التطبيق، ولا يوجد درس قبلها. راجع كلمات هذا الدرس بسرعة ثم أكمل.</div>';
   }
   var ws=words(prev).slice(0,12);
-  h+='<div class=card><b>كلمات الدرس '+B(prev)+': '+INFO[prev].t+'</b><div class=dim style="margin-bottom:6px">دوس ▶ تسمع، و↻ تسمعها تاني.</div>';
+  h+='<div class=card><b>كلمات الدرس '+B(prev)+': '+INFO[prev].t+'</b><div class=dim style="margin-bottom:6px">اضغط ▶ للاستماع، و↻ لإعادة الاستماع.</div>';
   ws.forEach(function(x,j){
     h+='<div class=wrow><div class=wtx><span class=de>'+head(x)+'</span><div class=dim>'+x.ar+'</div></div>';
     h+='<div class=wbt><button class=mini data-rv="'+j+'">▶</button><button class=mini data-rvr="'+j+'">↻</button></div></div>';
@@ -415,23 +415,23 @@ function viewRev(n){
   return h;
 }
 function viewBreak(){
-  return '<h2>راحة</h2><div class=card><p>نص ساعة راحة، مش محسوبة في المذاكرة. قوم اتمشى، اشرب حاجة، وبعدها كمّل.</p><div class=dim>لما ترجع دوس «خلصت الخطوة».</div></div>';
+  return '<h2>راحة</h2><div class=card><p>نصف ساعة راحة، لا تُحتسب في المذاكرة. قم للمشي، واشرب شيئًا، ثم أكمل.</p><div class=dim>عند العودة اضغط «أنهيت الخطوة».</div></div>';
 }
 function viewNicos(n){
   var f=SER[n],h='<h2>Nicos Weg</h2>';
   if(f){
     h+='<div class=card><div class=dim>الفيلم '+B(f.film)+' — <span class=de>'+f.title+'</span></div>';
     f.lines.forEach(function(l,li){
-      h+='<div style="margin:10px 0"><div class=de>'+l.de+'</div><div class=dim>'+l.ar+'</div><button data-l='+li+' class=mini>▶ اسمع</button></div>';
+      h+='<div style="margin:10px 0"><div class=de>'+l.de+'</div><div class=dim>'+l.ar+'</div><button data-l='+li+' class=mini>▶ استمع</button></div>';
     });
-    h+='<a href="'+f.url+'" target=_blank rel=noopener><button class=main style="width:100%;margin-top:8px">اتفرج على الفيلم على DW</button></a>';
+    h+='<a href="'+f.url+'" target=_blank rel=noopener><button class=main style="width:100%;margin-top:8px">شاهد الفيلم على DW</button></a>';
     h+='<div class=dim style="margin-top:6px">learngerman.dw.com</div></div>';
   }else{
-    h+='<div class=card><div class=dim>الدرس ده ملوش فيلم Nicos Weg مخصوص.</div><p>افتح كورس Nicos Weg وامشي على الوحدة اللي في مستواك، واسمع 10 دقايق على الأقل.</p>';
+    h+='<div class=card><div class=dim>هذا الدرس ليس له فيلم Nicos Weg مخصص.</div><p>افتح دورة Nicos Weg وتابع الوحدة المناسبة لمستواك، واستمع 10 دقائق على الأقل.</p>';
     h+='<a href="https://learngerman.dw.com/de/nicos-weg-a2/s-95857263" target=_blank rel=noopener><button class=main style="width:100%;margin-top:8px">افتح Nicos Weg على DW</button></a>';
     h+='<div class=dim style="margin-top:6px">learngerman.dw.com</div></div>';
   }
-  h+='<div class=card><b>الاستماع — تمارين على الحوار</b><div class=dim>اسمع السطور وجاوب على الأسئلة.</div></div>'+viewListen(n);
+  h+='<div class=card><b>الاستماع — تمارين على الحوار</b><div class=dim>استمع إلى الأسطر وأجب عن الأسئلة.</div></div>'+viewListen(n);
   return h;
 }
 function viewSit(n){
@@ -439,24 +439,24 @@ function viewSit(n){
   h+='<div class=card><p>'+s.d+'</p></div>';
   h+='<div class=card><div class=dim style="margin-bottom:8px">جمل الموقف</div>';
   s.keys.forEach(function(k,ki){
-    h+='<div style="margin:10px 0"><div class=de>'+k.de+'</div><div class=dim>'+k.ar+'</div><button data-k='+ki+' class=mini>▶ اسمع</button></div>';
+    h+='<div style="margin:10px 0"><div class=de>'+k.de+'</div><div class=dim>'+k.ar+'</div><button data-k='+ki+' class=mini>▶ استمع</button></div>';
   });
-  h+='</div><button class=main id=gols style="width:100%">اسمع الموقف كامل</button>';
+  h+='</div><button class=main id=gols style="width:100%">استمع إلى الموقف كاملًا</button>';
   return h;
 }
 function viewListen(n){
   var c=L[n],Ls=lines(n),ls3=(window.LS3||[])[n-1],pend=ls3&&ls3.na;
-  if(!Ls.length)return '<div class=card>الاستماع لسه بيتكتب.</div>';
+  if(!Ls.length)return '<div class=card>الاستماع قيد الإعداد.</div>';
   var k=(+(S._li||0))%Ls.length,ln=Ls[k],opts=ln.ar?ar3(Ls,k):null;
   var h='<h2>استماع: '+c.sit.t+'</h2>';
-  if(pend)h+='<div class=card><b>الصوت بيتسجل دلوقتي.</b><div class=dim>اقرأ الجمل تحت، والصوت هيوصل قريب.</div></div>';
-  h+='<div class=card style="text-align:center"><button class=main id=pl style="max-width:200px">▶ اسمع</button>';
+  if(pend)h+='<div class=card><b>الصوت قيد التسجيل الآن.</b><div class=dim>اقرأ الجمل أدناه، والصوت سيتوفر قريبًا.</div></div>';
+  h+='<div class=card style="text-align:center"><button class=main id=pl style="max-width:200px">▶ استمع</button>';
   h+='<div class=dim style="margin-top:8px">سطر '+B(k+1)+' من '+B(Ls.length)+'</div>';
   h+='<div id=tx class="de dim" style="margin-top:10px">';
-  h+=pend?'<div class=de>'+ln.de+'</div>':'<button id=sh>اظهر النص</button>';
-  h+='</div><div class="grid" style="margin-top:10px"><button id=lp>كرر السطر</button><button id=ns>السطر اللي بعده</button></div></div>';
+  h+=pend?'<div class=de>'+ln.de+'</div>':'<button id=sh>أظهر النص</button>';
+  h+='</div><div class="grid" style="margin-top:10px"><button id=lp>أعد السطر</button><button id=ns>السطر التالي</button></div></div>';
   if(opts){
-    h+='<div class=card><b>إيه معنى الجملة؟</b>';
+    h+='<div class=card><b>ما معنى الجملة؟</b>';
     opts.o.forEach(function(o,j){h+='<button class=opt data-k='+j+'>'+o+'</button>'});
     h+='</div>';
   }else if(ls3){
@@ -469,20 +469,24 @@ function viewListen(n){
   return h;
 }
 function vidId(n){return ('0'+n).slice(-2)}
+function videoParts(n){
+  var id=vidId(n);
+  return Number(n)===1?['video/grammar-01.mp4','video/grammar-01-part2.mp4']:['video/grammar-'+id+'.mp4'];
+}
 function videoBlock(n){
   return '<div class="card vid" id="vidbox" data-n="'+n+'" hidden></div>';
 }
 function wireVideo(n){
   var box=document.getElementById('vidbox');
   if(!box)return;
-  var id=vidId(n),src='video/grammar-'+id+'.mp4',poster='video/grammar-'+id+'.jpg';
+  var parts=videoParts(n),idx=0,src=parts[0],poster='video/grammar-'+vidId(n)+'.jpg';
   var drop=function(){try{if(box.parentNode)box.parentNode.removeChild(box)}catch(e){}};
   try{
-    fetch(src,{method:'HEAD'}).then(function(r){
-      if(!r||!r.ok){drop();return}
+    Promise.all(parts.map(function(part){return fetch(part,{method:'HEAD'})})).then(function(rs){
+      if(rs.some(function(r){return !r||!r.ok})){drop();return}
       box.hidden=false;
-      box.innerHTML='<div class=ph><b>شرح القاعدة بالفيديو</b><span class=dim id=viddur></span></div>'+
-        '<div class=vidframe><div class=vidsk id=vidsk></div>'+
+      box.innerHTML='<div class=ph><b>شرح القاعدة بالفيديو</b><span class=dim id=vidpart>'+(parts.length>1?'الجزء 1 من '+parts.length:'')+'</span><span class=dim id=viddur></span></div>'+
+        '<div class=vidframe><div class=vidsk id=vidsk></div>'+ 
         '<video id=vidp controls playsinline preload=metadata poster="'+poster+'" src="'+src+'"></video></div>';
       var v=document.getElementById('vidp'),sk=document.getElementById('vidsk');
       var clear=function(){if(sk&&sk.parentNode)sk.parentNode.removeChild(sk)};
@@ -491,6 +495,15 @@ function wireVideo(n){
           clear();
           var d=document.getElementById('viddur');
           if(d&&v.duration&&isFinite(v.duration))d.textContent=Math.floor(v.duration/60)+':'+('0'+Math.floor(v.duration%60)).slice(-2);
+        });
+        v.addEventListener('ended',function(){
+          if(idx<parts.length-1){
+            idx++;
+            v.src=parts[idx];
+            v.load();
+            var p=document.getElementById('vidpart');
+            if(p)p.textContent='الجزء '+(idx+1)+' من '+parts.length;
+          }
         });
         v.addEventListener('error',drop);
       }
@@ -514,10 +527,10 @@ function viewGrammar(n){
   g.ex.forEach(function(e){
     h+='<div class=card><div class=de>'+deC(e[0])+'</div><div class=dim>'+e[1]+'</div></div>';
   });
-  h+='<div class=card><b>خد بالك</b><p class=dim>'+g.warn+'</p></div>';
+  h+='<div class=card><b>تنبيه</b><p class=dim>'+g.warn+'</p></div>';
   var dr=(window.DRILL||{})[n];
   if(dr){
-    h+='<div class=card><b>حل و شرح</b><div class=dim>جاوب، وبعدها شوف الإجابة والسبب.</div></div>';
+    h+='<div class=card><b>الحل والشرح</b><div class=dim>أجب، ثم اطّلع على الإجابة والسبب.</div></div>';
     dr.forEach(function(it,i){
       h+='<div class=card><div class=de style="margin:4px 0">'+(i+1)+'. '+deC(it.q)+'</div>';
       it.o.forEach(function(o,k){h+='<button class="opt de" data-d="'+i+'" data-k="'+k+'">'+deC(o)+'</button>'});
@@ -530,11 +543,11 @@ function viewGrammar(n){
   }
   var subs=subTopics(n);
   if(subs.length>1){
-    h+='<div class=card><b>المواضيع والقاعدة في كل موضوع</b><div class=dim>كل موضوع معاه جزئه من القاعدة وتمارينه.</div></div>';
+    h+='<div class=card><b>المواضيع والقاعدة في كل موضوع</b><div class=dim>كل موضوع معه الجزء الخاص به من القاعدة وتمارينه.</div></div>';
     subs.forEach(function(sb,si){
       h+='<div class=card><b style="color:#d9b46a">'+sb.t+'</b><div class=dim style="margin:4px 0">'+sb.gp+'</div>';
       h+='<div class=de>'+sb.ws.slice(0,3).map(function(w){return head(w)}).join(' · ')+'</div></div>';
-      if(sb.items.length)h+=qaBlock(sb.items,'حل و شرح — '+sb.t,'s'+si);
+      if(sb.items.length)h+=qaBlock(sb.items,'الحل والشرح — '+sb.t,'s'+si);
     });
   }
   h+='<div class=dim style="margin-top:8px">المرجع: '+g.ref+'</div>';
@@ -542,9 +555,9 @@ function viewGrammar(n){
 }
 function viewRead(n){
   var r=(window.READ||{})[n];
-  if(!r)return '<div class=card>لسه بيتكتب.</div>';
+  if(!r)return '<div class=card>قيد الإعداد.</div>';
   var h='<h2>Lesen</h2><div class=card><div class=de style="line-height:2">'+r.t.join('<br>')+'</div>';
-  h+='<button id=trb style="margin-top:10px">اظهر الترجمة</button>';
+  h+='<button id=trb style="margin-top:10px">أظهر الترجمة</button>';
   h+='<div id=trx class=dim style="margin-top:8px;display:none">'+r.ar.join('<br>')+'</div></div>';
   var skr=(window.SKILLS||{})[n];
   if(skr&&skr.rq){
@@ -562,13 +575,13 @@ function viewWrite(n){
   var h='<div class=card><h2>Schreiben</h2><p>'+L[n].w+'</p><textarea style="width:100%;min-height:90px;background:#000;color:var(--ink);border-radius:12px;padding:8px"></textarea>';
   var sk=(window.SKILLS||{})[n];
   if(sk&&sk.wm){
-    h+='<button id=wmbtn style="margin-top:10px">شوف نموذج إجابة</button>';
+    h+='<button id=wmbtn style="margin-top:10px">اطّلع على نموذج الإجابة</button>';
     h+='<div id=wmx class=dim style="display:none;margin-top:8px"><div class=de style="line-height:2">'+sk.wm.de.join('<br>')+'</div><div style="margin-top:6px">'+sk.wm.ar.join('<br>')+'</div></div>';
   }
   if(sk&&sk.w2){
     h+='</div><div class=card><h2>Schreiben 2</h2><p>'+sk.w2.task+'</p>';
     h+='<textarea style="width:100%;min-height:90px;background:#000;color:var(--ink);border-radius:12px;padding:8px"></textarea>';
-    h+='<button id=wm2btn style="margin-top:10px">شوف نموذج إجابة</button>';
+    h+='<button id=wm2btn style="margin-top:10px">اطّلع على نموذج الإجابة</button>';
     h+='<div id=wm2x class=dim style="display:none;margin-top:8px"><div class=de style="line-height:2">'+sk.w2.de.join('<br>')+'</div><div style="margin-top:6px">'+sk.w2.ar.join('<br>')+'</div></div>';
   }
   return h+'</div>';
@@ -577,7 +590,7 @@ function viewSpeak(n){
   var h='<div class=card><h2>Sprechen</h2><p>'+L[n].s+'</p></div>';
   var sk=(window.SKILLS||{})[n];
   if(sk&&sk.sp){
-    h+='<div class=card><b>مواقف تتكلم فيها</b>';
+    h+='<div class=card><b>مواقف تتحدث فيها</b>';
     sk.sp.forEach(function(p,i){
       h+='<div style="margin:10px 0"><div class=de>'+p.de+'</div><div class=dim>'+p.ar+'</div></div>';
     });
@@ -591,9 +604,9 @@ function viewSeries(n){
   var h='<h2>المسلسل</h2><div class=card>';
   h+='<div class=dim>الفيلم '+B(f.film)+' — <span class=de>'+f.title+'</span></div>';
   f.lines.forEach(function(l,li){
-    h+='<div style="margin:10px 0"><div class=de>'+l.de+'</div><div class=dim>'+l.ar+'</div><button data-l='+li+' class=mini>▶ اسمع</button></div>';
+    h+='<div style="margin:10px 0"><div class=de>'+l.de+'</div><div class=dim>'+l.ar+'</div><button data-l='+li+' class=mini>▶ استمع</button></div>';
   });
-  h+='<a href="'+f.url+'" target=_blank rel=noopener><button class=main style="width:100%;margin-top:8px">اتفرج على الفيلم على DW</button></a>';
+  h+='<a href="'+f.url+'" target=_blank rel=noopener><button class=main style="width:100%;margin-top:8px">شاهد الفيلم على DW</button></a>';
   h+='<div class=dim style="margin-top:6px">learngerman.dw.com</div></div>';
   return h;
 }
@@ -684,7 +697,7 @@ function wireGrammar(n){
         var box=document.getElementById('dy'+i);
         if(box){
           box.style.display='block';box.classList.add('reveal');
-          box.innerHTML='<b style="color:#7ee2a8">الإجابة: '+it.o[it.a]+'</b><div style="margin-top:4px">ليه: '+it.why+'</div>';
+          box.innerHTML='<b style="color:#7ee2a8">الإجابة: '+it.o[it.a]+'</b><div style="margin-top:4px">السبب: '+it.why+'</div>';
         }
       };
     });
@@ -721,7 +734,7 @@ function wireSeries(n){
 
 /* ---------- lesson ---------- */
 function lesson(n,i){
-  if(!L[n]){V.innerHTML='<div class=card>الدرس '+B(n)+' لسه بيتبني.</div>';return}
+  if(!L[n]){V.innerHTML='<div class=card>الدرس '+B(n)+' قيد الإعداد.</div>';return}
   var st=stepsFor(n);
   if(i>=st.length)i=st.length-1;
   var step=st[i][0],h=bar(n,i);
@@ -753,26 +766,26 @@ function done(n){
   var LI=window.LIEBE||[],it=LI[n-1];
   S.done=S.done||{};S.done[n]=1;save();
   var _adv=(typeof pAdvance==='function')?pAdvance(n):-1;
-  var h='<h2>خلّصت الدرس '+B(n)+' ✓</h2>';
-  if(_adv>0){h+='<div class=card style="border-color:#22c55e"><div class=dim>الخطة</div><p style="margin:4px 0 0">يوم '+B(_adv)+' اتسجل خلص — كمّل اليوم اللي بعده من «الخطة».</p></div>'}
+  var h='<h2>أنهيت الدرس '+B(n)+' ✓</h2>';
+  if(_adv>0){h+='<div class=card style="border-color:#22c55e"><div class=dim>الخطة</div><p style="margin:4px 0 0">يوم '+B(_adv)+' تم تسجيله — أكمل اليوم التالي من «الخطة».</p></div>'}
   if(it){
-    h+='<div class=card style="border-color:var(--die)"><div class=dim>رسالة لرحاب — ابعتها لها</div>';
+    h+='<div class=card style="border-color:var(--die)"><div class=dim>رسالة إلى رحاب — أرسلها إليها</div>';
     h+='<h2 class=de>'+it.de+'</h2><p>'+it.ar+'</p></div>';
   }
-  h+='<button class=main id=hm>كمّل</button>';
+  h+='<button class=main id=hm>أكمل</button>';
   V.innerHTML=h;
   document.getElementById('hm').onclick=home;
 }
 function oral(){
   var O=window.ORAL||[],h='<h2>الموندليش — امتحان A1 الشفهي</h2>';
-  h+='<div class=card><b>دي نماذج إجابات أمثلة، بدّل التفاصيل بتفاصيلك أنت.</b></div>';
-  h+='<div class=card><div class=dim>الأسئلة اللي بتتسأل في الامتحان، وكل سؤال معاه نموذج إجابة بالألماني ومعناه بالعربي. دوس «شوف نموذج الإجابة» بعد ما تجاوب لوحدك.</div>';
-  h+='<div class=dim style="margin-top:8px;color:#d9b46a">الإجابات دي أمثلة عامة مش بياناتك — استبدل الاسم والسن والسكن والشغل ببياناتك الحقيقية.</div></div>';
+  h+='<div class=card><b>هذه نماذج إجابات، استبدل التفاصيل بتفاصيلك.</b></div>';
+  h+='<div class=card><div class=dim>الأسئلة التي تُطرح في الامتحان، ولكل سؤال نموذج إجابة بالألمانية ومعناه بالعربية. اضغط «اطّلع على نموذج الإجابة» بعد أن تجيب بنفسك.</div>';
+  h+='<div class=dim style="margin-top:8px;color:#d9b46a">هذه الإجابات أمثلة عامة وليست بياناتك — استبدل الاسم والعمر والسكن والعمل ببياناتك الحقيقية.</div></div>';
   O.forEach(function(g,gi){
     h+='<div class=card><b>'+g.t+'</b></div>';
     g.items.forEach(function(it,ii){
       h+='<div class=card><div class=de>'+it.q+'</div><div class=dim>'+it.arq+'</div>';
-      h+='<button id=or'+gi+'_'+ii+' style="margin-top:8px">شوف نموذج الإجابة</button>';
+      h+='<button id=or'+gi+'_'+ii+' style="margin-top:8px">اطّلع على نموذج الإجابة</button>';
       h+='<div id=ox'+gi+'_'+ii+' class=dim style="display:none;margin-top:8px"><div class=de style="color:#7ee2a8">'+it.a+'</div><div style="margin-top:4px">'+it.ara+'</div></div></div>';
     });
   });
@@ -789,8 +802,8 @@ function daily(){
   var total=0;keys.forEach(function(k){total+=D[k].items.length});
   var h='<h2>الجمل اليومية</h2>';
   h+=srcSwitch('own');
-  h+='<div class=card><div class=dim>جمل بالألماني زي ما الناس بتتكلم بيها فعلاً، ومعناها بالعربي. '+B(total)+' جملة في '+B(keys.length)+' مواقف.</div>';
-  h+='<input id=dq placeholder="دوّر بألماني أو عربي…" value="'+(S.dq||'').replace(/"/g,'&quot;')+'" style="width:100%;margin-top:8px;background:#000;color:var(--ink);border-radius:12px;padding:10px;border:1px solid #ffffff22">';
+  h+='<div class=card><div class=dim>جمل بالألمانية كما يتحدث بها الناس فعلًا، ومعناها بالعربية. '+B(total)+' جملة في '+B(keys.length)+' مواقف.</div>';
+  h+='<input id=dq placeholder="ابحث بالألمانية أو العربية…" value="'+(S.dq||'').replace(/"/g,'&quot;')+'" style="width:100%;margin-top:8px;background:#000;color:var(--ink);border-radius:12px;padding:10px;border:1px solid #ffffff22">';
   h+='<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px">';
   h+='<button class="mini" data-ds="all" style="'+(pick==='all'?'background:var(--sun);color:#000':'')+'">الكل</button>';
   keys.forEach(function(k){h+='<button class="mini" data-ds="'+k+'" style="'+(pick===k?'background:var(--sun);color:#000':'')+'">'+D[k].t+'</button>'});
@@ -807,7 +820,7 @@ function daily(){
   list.slice(0,400).forEach(function(x){
     h+='<div class=card style="padding:10px 12px"><div class=de>'+x.de+'</div><div class=dim>'+x.ar+'</div><div class=dim style="font-size:.72rem;color:#d9b46a">'+x.t+'</div></div>';
   });
-  if(list.length>400)h+='<div class=dim>بيتعرض أول 400 — دوّر أو اختار موقف تشوف الباقي.</div>';
+  if(list.length>400)h+='<div class=dim>يُعرض أول 400 — ابحث أو اختر موقفًا لعرض الباقي.</div>';
   V.innerHTML=h;
   var inp=document.getElementById('dq');
   if(inp){inp.oninput=function(){S.dq=inp.value;save();clearTimeout(window._dt);window._dt=setTimeout(function(){daily();var i2=document.getElementById('dq');if(i2){i2.focus();i2.setSelectionRange(i2.value.length,i2.value.length)}},350)}}
@@ -830,8 +843,8 @@ function wireSrc(){
 function dailyAlltag(){
   var A=window.ALLTAG||{g:[],it:[]},q=(S.dq||'').trim().toLowerCase(),pick=S.dg||'all';
   var h='<h2>الجمل اليومية</h2>'+srcSwitch('alltag');
-  h+='<div class=card><div class=dim>الألف جملة اللي كتبتها، بنفس ترقيمك ومواقفك. '+B(A.it.length)+' جملة في '+B(A.g.length)+' موقف.</div>';
-  h+='<input id=dq placeholder="دوّر بألماني أو عربي…" value="'+(S.dq||'').replace(/"/g,'&quot;')+'" style="width:100%;margin-top:8px;background:#000;color:var(--ink);border-radius:12px;padding:10px;border:1px solid #ffffff22">';
+  h+='<div class=card><div class=dim>الألف جملة التي كتبتها، بنفس ترقيمك ومواقفك. '+B(A.it.length)+' جملة في '+B(A.g.length)+' موقف.</div>';
+  h+='<input id=dq placeholder="ابحث بالألمانية أو العربية…" value="'+(S.dq||'').replace(/"/g,'&quot;')+'" style="width:100%;margin-top:8px;background:#000;color:var(--ink);border-radius:12px;padding:10px;border:1px solid #ffffff22">';
   h+='<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px;align-items:center">';
   h+='<button class="mini" data-dg="all" style="white-space:nowrap;flex:0 0 auto;padding:7px 10px;font-size:.78rem;'+(pick==='all'?'background:var(--sun);color:#000':'')+'">الكل</button>';
   A.g.forEach(function(t,i){h+='<button class="mini" data-dg="'+i+'" style="white-space:nowrap;flex:0 0 auto;padding:7px 10px;font-size:.78rem;'+(String(pick)===String(i)?'background:var(--sun);color:#000':'')+'">'+t+'</button>'});
@@ -876,8 +889,8 @@ function dailyAlltag(){
 }
 function lsList(){
   var A=window.LSWORDS||[],q=(S.lq||'').trim().toLowerCase();
-  var h='<h2>كلمات القاموس</h2><p class=dim>كلمات من قاموس Grundwortschatz (A1-A2) مش موجودة عندك في التطبيق. المعنى والأمثلة بالعربي من عندنا.</p>';
-  h+='<input id=lq placeholder="دوّر بألماني أو عربي…" value="'+(S.lq||'').replace(/"/g,'&quot;')+'" style="width:100%;margin:8px 0;background:#000;color:var(--ink);border-radius:12px;padding:10px;border:1px solid #ffffff22">';
+  var h='<h2>كلمات القاموس</h2><p class=dim>كلمات من قاموس Grundwortschatz (A1-A2) غير موجودة في التطبيق. المعنى والأمثلة بالعربية من إعدادنا.</p>';
+  h+='<input id=lq placeholder="ابحث بالألمانية أو العربية…" value="'+(S.lq||'').replace(/"/g,'&quot;')+'" style="width:100%;margin:8px 0;background:#000;color:var(--ink);border-radius:12px;padding:10px;border:1px solid #ffffff22">';
   var list=A.filter(function(x){ if(!q)return true; var g=ART[x.a]+' '+x.w; return g.toLowerCase().indexOf(q)>=0||x.w.toLowerCase().indexOf(q)>=0||x.ar.indexOf(S.lq||'')>=0; });
   h+='<div class=dim style="margin:6px 0">'+B(list.length)+' كلمة</div>';
   list.forEach(function(x){
@@ -885,7 +898,7 @@ function lsList(){
     h+='<div class=dim>'+x.ar+'</div>';
     h+='<div class=de style="font-size:.86rem;margin-top:6px">'+x.ex+'</div><div class=dim style="font-size:.8rem">'+x.exar+'</div></div>';
   });
-  h+='<button class=main id=lsback style="width:100%;margin-top:10px">رجوع للدروس</button>';
+  h+='<button class=main id=lsback style="width:100%;margin-top:10px">رجوع إلى الدروس</button>';
   V.innerHTML=h;
   var inp=document.getElementById('lq');
   if(inp)inp.oninput=function(){S.lq=inp.value;save();clearTimeout(window._lt);window._lt=setTimeout(function(){lsList();var i2=document.getElementById('lq');if(i2){i2.focus();i2.setSelectionRange(i2.value.length,i2.value.length)}},350)};
@@ -904,7 +917,7 @@ function list(){
   Object.keys(INFO).forEach(function(n){
     var info=INFO[n],built=!!L[n];
     if(info.lvl!==lastLvl){lastLvl=info.lvl;h+='<div class=dim style="margin:14px 0 6px">'+info.lvl+'</div>'}
-    h+='<div class="card" data-n="'+n+'"'+(built?'':' style="opacity:.5"')+'><b>'+n+'</b> '+info.t+' <span class=dim>'+(built?'':' · لسه بيتكتب')+'</span></div>';
+    h+='<div class="card" data-n="'+n+'"'+(built?'':' style="opacity:.5"')+'><b>'+n+'</b> '+info.t+' <span class=dim>'+(built?'':' · قيد الإعداد')+'</span></div>';
   });
   V.innerHTML=h;
   var lsb=V.querySelector('[data-ls]');if(lsb)lsb.onclick=lsList;
@@ -919,17 +932,17 @@ function materials(){
     {id:'partizip',title:'الأفعال في الماضي',titleHtml:'الأفعال في الماضي',desc:'الأفعال الماضية في المستوى A1.<br><bdi dir=ltr>Partizip II + Perfekt · haben/sein</bdi>',file:'partizip-ii-a1.pdf'},
     {id:'words',title:'كلمات المستوى A1',titleHtml:'كلمات المستوى A1',desc:'قائمة كلمات <bdi dir=ltr>German A1</bdi> للمراجعة اليومية.',file:'german-a1-words.pdf'},
     {id:'words17',title:'كلمات A1 في 17 يومًا',titleHtml:'كلمات <bdi dir=ltr>A1</bdi> في 17 يومًا',desc:'قائمة كلمات موزعة على 17 يومًا، مع خانات للمراجعة.',file:'german-a1-words-17days.pdf'},
-    {id:'plan',title:'خطة A1 من 15 إلى 31 ديسمبر 2026',titleHtml:'خطة <bdi dir=ltr>A1</bdi> من 15 إلى 31 ديسمبر 2026',desc:'3.5 ساعات مذاكرة يوميًا، مع 30 دقيقة راحة.',file:'german-a1-plan-dec15-31.pdf'}
+    {id:'plan',title:'خطة A1 من 18 إلى 31 ديسمبر 2026',titleHtml:'خطة <bdi dir=ltr>A1</bdi> من 18 إلى 31 ديسمبر 2026',desc:'ثلاث ساعات ونصف مذاكرة يوميًا، مع 30 دقيقة راحة.',file:'german-a1-plan-dec15-31.pdf'}
   ];
   function showList(){
-    var h='<h2>مواد الدراسة</h2><p class=dim>ملفات PDF للمراجعة. اختار ملف لفتحه هنا.</p>';
+    var h='<h2>مواد الدراسة</h2><p class=dim>ملفات PDF للمراجعة. اختر ملفًا لفتحه هنا.</p>';
     docs.forEach(function(d){h+='<div class=card style="padding:12px;margin:7px 0"><h3 style="margin:0 0 6px">'+d.titleHtml+'</h3><p class=dim style="margin:0 0 9px">'+d.desc+'</p><button class=main data-doc="'+d.id+'">افتح PDF</button></div>'});
     V.innerHTML=h;
     Array.prototype.forEach.call(V.querySelectorAll('[data-doc]'),function(b){b.onclick=function(){openDoc(docs.filter(function(d){return d.id===b.dataset.doc})[0])}});
   }
   function openDoc(d){
     var url='study-materials/'+d.file;
-    V.innerHTML='<h2>'+d.titleHtml+'</h2><p class=dim>'+d.desc+'</p><div class=card style="padding:0;overflow:hidden"><iframe title="'+d.title+'" src="'+url+'" style="display:block;width:100%;height:68vh;min-height:420px;border:0;border-radius:12px;background:#fff"></iframe></div><div class=grid style="margin-top:10px"><a class=main href="'+url+'" target=_blank rel=noopener style="text-align:center;text-decoration:none">افتح في نافذة جديدة</a><a class=main href="'+url+'" download style="text-align:center;text-decoration:none">تنزيل PDF</a></div><button id=materials-back style="margin-top:10px;width:100%">رجوع لمواد الدراسة</button>';
+    V.innerHTML='<h2>'+d.titleHtml+'</h2><p class=dim>'+d.desc+'</p><div class=card style="padding:0;overflow:hidden"><iframe title="'+d.title+'" src="'+url+'" style="display:block;width:100%;height:68vh;min-height:420px;border:0;border-radius:12px;background:#fff"></iframe></div><div class=grid style="margin-top:10px"><a class=main href="'+url+'" target=_blank rel=noopener style="text-align:center;text-decoration:none">افتح في نافذة جديدة</a><a class=main href="'+url+'" download style="text-align:center;text-decoration:none">تنزيل PDF</a></div><button id=materials-back style="margin-top:10px;width:100%">رجوع إلى مواد الدراسة</button>';
     document.getElementById('materials-back').onclick=showList;
   }
   showList();
@@ -1014,10 +1027,10 @@ function resetProgress(){
 }
 
 function planPlay(f,el){
-  if(!f){if(el){var o=el.textContent;el.textContent='لسه';setTimeout(function(){el.textContent=o},1100)}return}
+  if(!f){if(el){var o=el.textContent;el.textContent='لم يُسجَّل بعد';setTimeout(function(){el.textContent=o},1100)}return}
   if(_wa){try{_wa.pause();_wa.currentTime=0}catch(e){}}
   var a=new Audio('audio/'+f+'.mp3');_wa=a;
-  a.onerror=function(){if(el)el.textContent='لسه'};
+  a.onerror=function(){if(el)el.textContent='لم يُسجَّل بعد'};
   try{a.play()}catch(e){}
 }
 function plan(){
@@ -1025,15 +1038,15 @@ function plan(){
   var P=window.PLAN,days=P.days,m=P.meta,dn=0;
   days.forEach(function(d){if(pst(d).done)dn++});
   var f=days[0].date,l=days[days.length-1].date;
-  var h='<h2>الخطة · <bdi dir=ltr>'+f+'–'+l+'</bdi> ديسمبر</h2><p class=dim>'+B(days.length)+' يوم · 3 ساعات ونص مذاكرة + نص ساعة راحة في اليوم · الهدف 90%</p>';
+  var h='<h2>الخطة · <bdi dir=ltr>'+f+'–'+l+'</bdi> ديسمبر</h2><p class=dim>'+B(days.length)+' يوم · ثلاث ساعات ونصف مذاكرة + نصف ساعة راحة يوميًا · الهدف 90%</p>';
   h+='<div class=card><div class=bar><i style="width:'+Math.round(dn/days.length*100)+'%"></i></div>';
   var _cnt={};days.forEach(function(d){_cnt[d.date]=(_cnt[d.date]||0)+1});
   var _distinct=Object.keys(_cnt).length,_dblDates=Object.keys(_cnt).filter(function(k){return _cnt[k]>1});
-  var _dblTxt=_dblDates.length?(1===_dblDates.length?('يوم واحد فيه جلستين: '+B(_dblDates[0])):(2===_dblDates.length?('يومين فيهم جلستين: '+B(_dblDates[0])+' و '+B(_dblDates[1])):(B(_dblDates.length)+' أيام فيهم جلستين: '+_dblDates.map(function(x){return B(x)}).join('، ')))):'';
-  h+='<p class=dim style="margin:8px 0 0">'+B(dn)+' من '+B(days.length)+' يوم خلصوا · '+B(days.length)+' جلسة في '+B(_distinct)+' يوم'+(_dblTxt?(' · '+_dblTxt):'')+'</p>';
-  h+='<div class=grid style="margin-top:10px"><button id=plk>اللينكات</button><button id=plt>طريقة اليوم</button></div>';
+  var _dblTxt=_dblDates.length?(1===_dblDates.length?('يوم واحد فيه جلستان: '+B(_dblDates[0])):(2===_dblDates.length?('يومان فيهما جلستان: '+B(_dblDates[0])+' و '+B(_dblDates[1])):(B(_dblDates.length)+' أيام فيها جلستان: '+_dblDates.map(function(x){return B(x)}).join('، ')))):'';
+  h+='<p class=dim style="margin:8px 0 0">'+B(dn)+' من '+B(days.length)+' يوم مكتمل · '+B(days.length)+' جلسة في '+B(_distinct)+' يوم'+(_dblTxt?(' · '+_dblTxt):'')+'</p>';
+  h+='<div class=grid style="margin-top:10px"><button id=plk>الروابط</button><button id=plt>طريقة اليوم</button></div>';
   var cd=pCurrentDay();
-  h+='<button class=main id=pgo style="width:100%;margin-top:10px">كمّل يوم '+B(cd)+' ›</button></div>';
+  h+='<button class=main id=pgo style="width:100%;margin-top:10px">أكمل اليوم '+B(cd)+' ›</button></div>';
   h+='<div class=dim style="margin:14px 0 6px">أيام الخطة</div>';
   days.forEach(function(d){
     var st=pst(d),ck=st.check||null,pc=ck&&ck.pct!=null?Math.max(0,Math.min(100,+ck.pct)):(st.done?100:0);
@@ -1041,17 +1054,17 @@ function plan(){
     h+='<div class=pdh><div class=pdn>'+d.n+'</div><div style="flex:1;min-width:0"><b>'+d.wd+' '+B(d.date)+' ديسمبر</b><div class=dim style="font-size:.8rem">'+d.title+'</div><div class=pdl>'+d.ls+'</div></div>';
     h+='<div class="pds'+(st.done?' on':'')+'">'+(st.done?'✓':'›')+'</div></div>';
     h+='<div class=pdb><div class=bar style="height:6px"><i style="width:'+pc+'%"></i></div>';
-    h+='<div class="dim" style="font-size:.75rem;margin-top:4px">'+(st.done?'خلص ✓':(ck&&ck.pct!=null?'اختبار '+B(ck.pct)+'٪ — لسه محتاج <bdi dir=ltr>80٪</bdi>':'لسه ما بدأتش'))+' — دوس تفتح الدرس</div></div>';
+    h+='<div class="dim" style="font-size:.75rem;margin-top:4px">'+(st.done?'مكتمل ✓':(ck&&ck.pct!=null?'اختبار '+B(ck.pct)+'٪ — تحتاج إلى <bdi dir=ltr>80٪</bdi>':'لم يبدأ بعد'))+' — اضغط لفتح الدرس</div></div>';
     h+='</div>';
   });
   h+='<div class=card style="border-color:#ff7aa8;margin-top:18px"><b>ابدأ من الأول</b>';
-  h+='<p class=dim style="margin:6px 0">ده بيمسح كل تقدمك: أيام الخطة، الخطوات اللي خلصتها في الدروس، الكلمات اللي علّمت عليها، وعدّاد الحفظ. مش بيرجع تاني، ومش بيلمس المحتوى ولا الأصوات ولا ملفات الـ PDF.</p>';
+  h+='<p class=dim style="margin:6px 0">هذا يمحو كل تقدمك: أيام الخطة، الخطوات التي أنهيتها في الدروس، الكلمات التي علّمت عليها، وعدّاد الحفظ. لا يمكن التراجع عنه، ولا يمس المحتوى ولا الأصوات ولا ملفات الـ PDF.</p>';
   h+='<button id=prst style="width:100%;border-color:#ff7aa8">امسح كل تقدمي</button></div>';
   V.innerHTML=h;
   Array.prototype.forEach.call(V.querySelectorAll('[data-day]'),function(c){c.onclick=function(){planDay(+c.dataset.day)}});
   var rb=document.getElementById('prst');
   if(rb)rb.onclick=function(){
-    if(rb.dataset.c!=='1'){rb.dataset.c='1';rb.textContent='متأكد؟ دوس تاني — مفيش رجوع';rb.style.background='#ff7aa833';return}
+    if(rb.dataset.c!=='1'){rb.dataset.c='1';rb.textContent='متأكد؟ اضغط مرة أخرى — لا يمكن التراجع';rb.style.background='#ff7aa833';return}
     resetProgress();plan();
   };
   document.getElementById('plk').onclick=planLinks;
@@ -1060,36 +1073,36 @@ function plan(){
 }
 function planTasks(){
   var P=window.PLAN,m=P.meta;
-  var h='<h2>طريقة اليوم</h2><p class=dim>3 ساعات ونص مذاكرة + نص ساعة راحة. نفس الترتيب كل يوم.</p><div class=card><table class=gt>';
+  var h='<h2>طريقة اليوم</h2><p class=dim>ثلاث ساعات ونصف مذاكرة + نصف ساعة راحة. نفس الترتيب كل يوم.</p><div class=card><table class=gt>';
   m.tasks.forEach(function(t){h+='<tr><td>'+t[0]+'</td><td class=dim style="white-space:nowrap">'+t[1]+'</td></tr>'});
   h+='</table></div>';
   h+='<div class=card style="border-color:var(--sun)"><div class=dim>مهم</div><p style="margin:4px 0 0">'+m.note+'</p></div>';
-  h+='<button class=main id=pback style="margin-top:10px">رجوع للخطة</button>';
+  h+='<button class=main id=pback style="margin-top:10px">رجوع إلى الخطة</button>';
   V.innerHTML=h;
   document.getElementById('pback').onclick=plan;
 }
 function planLinks(){
-  var h='<h2>اللينكات</h2><p class=dim>دوس على اللينك يفتح في نافذة جديدة.</p>';
+  var h='<h2>الروابط</h2><p class=dim>اضغط على الرابط ليفتح في نافذة جديدة.</p>';
   window.PLAN.meta.links.forEach(function(l){
     h+='<a class="card plink" href="'+l[1]+'" target=_blank rel=noopener><b>'+l[0]+'</b><div class="dim de" style="font-size:.75rem;overflow-wrap:anywhere">'+l[1]+'</div></a>';
   });
-  h+='<button class=main id=pback style="margin-top:10px">رجوع للخطة</button>';
+  h+='<button class=main id=pback style="margin-top:10px">رجوع إلى الخطة</button>';
   V.innerHTML=h;
   document.getElementById('pback').onclick=plan;
 }
 function planDay(n){
   var d=window.PLAN.days[n-1],st=pst(d),ls=pLessons(d);
   var h='<h2>يوم '+B(d.n)+' · '+d.wd+' '+B(d.date)+' ديسمبر</h2>';
-  h+='<div class=card><div class=dim>درس النهاردة</div><div style="margin-top:2px">'+d.title+'</div>';
-  if(ls.length)h+='<div class=pdl style="margin-top:8px">النهاردة: '+d.ls+'</div>';
-  h+='<div class=dim style="margin-top:6px">كلمات النهاردة: '+d.wl+'</div></div>';
+  h+='<div class=card><div class=dim>درس اليوم</div><div style="margin-top:2px">'+d.title+'</div>';
+  if(ls.length)h+='<div class=pdl style="margin-top:8px">اليوم: '+d.ls+'</div>';
+  h+='<div class=dim style="margin-top:6px">كلمات اليوم: '+d.wl+'</div></div>';
   var ck=st.check||null,done=!!st.done;
   h+='<div class=card>';
-  if(done)h+='<div class=dim style="color:#22c55e">✓ اليوم ده اتسجل خلص'+(ck&&ck.pct!=null?' · اختبار '+B(ck.pct)+'٪':'')+'</div>';
-  else if(ck&&ck.pct!=null)h+='<div class=dim>آخر محاولة في الاختبار: '+B(ck.pct)+'٪ — لازم <bdi dir=ltr>80٪</bdi> عشان اليوم يتحسب خلص.</div>';
-  else h+='<div class=dim>لسه ما بدأتش. الكلمات والقواعد والاستماع والاختبار كلهم في درس واحد.</div>';
-  h+='<button class=main id=pstart style="width:100%;margin-top:10px">'+(done?'راجع درس النهاردة':(ck?'كمّل درس النهاردة':'ابدأ درس النهاردة'))+'</button></div>';
-  h+='<div class=grid><button id=pback2>رجوع للخطة</button><button id=pnext>اليوم اللي بعده</button></div>';
+  if(done)h+='<div class=dim style="color:#22c55e">✓ تم تسجيل هذا اليوم'+(ck&&ck.pct!=null?' · اختبار '+B(ck.pct)+'٪':'')+'</div>';
+  else if(ck&&ck.pct!=null)h+='<div class=dim>آخر محاولة في الاختبار: '+B(ck.pct)+'٪ — يلزم <bdi dir=ltr>80٪</bdi> ليُحتسب اليوم مكتملًا.</div>';
+  else h+='<div class=dim>لم يبدأ بعد. الكلمات والقواعد والاستماع والاختبار كلها في درس واحد.</div>';
+  h+='<button class=main id=pstart style="width:100%;margin-top:10px">'+(done?'راجع درس اليوم':(ck?'أكمل درس اليوم':'ابدأ درس اليوم'))+'</button></div>';
+  h+='<div class=grid><button id=pback2>رجوع إلى الخطة</button><button id=pnext>اليوم التالي</button></div>';
   V.innerHTML=h;
   try{window.scrollTo(0,0);V.scrollTop=0}catch(e){}
   document.getElementById('pstart').onclick=function(){openDay(d.n)};
