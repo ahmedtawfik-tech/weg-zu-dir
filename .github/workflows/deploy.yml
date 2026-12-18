@@ -46,7 +46,7 @@ jobs:
           cp wordaudit.js public/wordaudit.js
           cp verbaudit.js public/verbaudit.js
           cp adjektiv-deklination-patch.js public/adjektiv-deklination-patch.js
-          cp 'sw (3).js' public/sw.js
+          cp sw.js public/sw.js
           zip_hash=$(sha256sum a1-audio-overlay.zip | cut -d' ' -f1)
           case "$zip_hash" in
             83735f7c598d3a267c7491e9019d3bbcf98f26df9c1302d7c0a354e33ec860ae) expected_audio=2424; expected_total=3055 ;;
