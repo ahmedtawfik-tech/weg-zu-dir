@@ -1,0 +1,126 @@
+/* grammar-deep-12.js — الدرس ١٢: الماضي التام مع sein. بيتحمّل بعد grammar-deep.js. */
+window.GDEEP[12]={
+ de:'Perfekt mit sein · Partizip II der Bewegungsverben',
+ t:'الماضي التام مع sein',
+ ref:'محتوى من عندنا — الماضي التام مع sein، مستوى A1',
+ why:[
+  'في الدرس اللي فات اتعلمت إن الماضي التام بيتكوّن من فعل مساعد + Partizip II. الفعل المساعد كان haben. النهاردة الفعل المساعد التاني: sein. والسؤال اللي بيحدد: هل الجملة فيها حركة من مكان لمكان، أو تغيير في الحالة؟ لو أيوه، المساعد sein. لو لأ، haben.',
+  'القاعدة مش «كل فعل حركة» بالمعنى الواسع. المعيار: الفاعل نفسه بيتحرك من نقطة لنقطة (gehen، kommen، fahren، fliegen، reisen، laufen، schwimmen)، أو حالته بتتغير (aufstehen من نايم لقايم، einschlafen من صاحي لنائم، aufwachen، sterben، wachsen، werden). ولو الفعل بياخد مفعول مباشر، فده haben على طول — لأن الحركة بقت على حاجة تانية مش على الفاعل.',
+  'فيه تلات أفعال مش حركة ومش تغيير حالة وبرضه بياخدوا sein: sein نفسه (Ich bin gewesen — ودي نادرة، الألماني بيقول Ich war)، وbleiben (Ich bin geblieben)، وpassieren (Was ist passiert?). دول بيتحفظوا كاستثناءات، ومحدش بيسأل ليه.',
+  'الترتيب زي ما هو: المساعد في المكان التاني، والـPartizip آخر الجملة. Ich bin gestern nach Berlin gefahren. ولو فيه كلمة زمن، بتيجي جوه القوس: Ich bin gestern früh aufgestanden. الأفعال المنفصلة بترجع تتلزق في الـPartizip: aufstehen → aufgestanden، einschlafen → eingeschlafen.',
+  'اللي بيلخبط العربي: العربي بيقول «رحت» و«اشتغلت» بنفس الشكل، فمفيش حاجة في اللغة الأم بتقول له الفرق. عشان كده لازم يسأل نفسه سؤال واحد قبل ما يكتب: الفاعل اتحرك أو حالته اتغيرت؟ لو أيوه sein، ولو لأ haben. والغلط الشائع مش في اختيار الفعل، هو في نسيان المساعد أصلاً.'
+ ],
+ tables:[
+  {t:'sein ولا haben؟ المعيار في سؤال واحد',
+   note:'السؤال: الفاعل اتحرك من مكان لمكان، أو حالته اتغيرت؟ لو أيوه، sein. ولو الفعل بياخد مفعول مباشر، يبقى haben مهما كان.',
+   head:['النوع','أمثلة','المساعد'],
+   rows:[
+    ['حركة من مكان لمكان','gehen, kommen, fahren, fliegen, reisen, laufen','sein'],
+    ['تغيير حالة','aufstehen, einschlafen, aufwachen, sterben, werden, wachsen','sein'],
+    ['استثناءات محفوظة','sein, bleiben, passieren','sein'],
+    ['فعل بياخد مفعول مباشر','essen, trinken, lesen, kaufen, machen','haben'],
+    ['مفيش حركة ومفيش تغيير','arbeiten, wohnen, lernen, spielen, hören','haben']
+   ]},
+  {t:'sein في المضارع — الفعل المساعد',
+   note:'زي sein العادي بالظبط. هو اللي بيتصرف، والـPartizip بيفضل زي ما هو.',
+   head:['الفاعل','sein','الجملة'],
+   rows:[
+    ['ich','bin','Ich bin gefahren.'],
+    ['du','bist','Du bist gekommen.'],
+    ['er/sie/es','ist','Er ist aufgestanden.'],
+    ['wir','sind','Wir sind geblieben.'],
+    ['ihr','seid','Ihr seid gelaufen.'],
+    ['sie/Sie','sind','Sie sind gereist.']
+   ]},
+  {t:'الجملة كاملة: المساعد تاني، والـPartizip آخر',
+   note:'كل حاجة تانية بتدخل جوه القوس: الوقت، المكان، والنفي. الـPartizip مابيتحركش من الآخر.',
+   head:['الجملة','الترجمة','إيه اللي جوه القوس'],
+   rows:[
+    ['Ich bin gestern nach Berlin gefahren.','أنا رحت برلين إمبارح.','gestern nach Berlin'],
+    ['Ich bin um sechs aufgestanden.','أنا صحيت الساعة ٦.','um sechs'],
+    ['Er ist zu Hause geblieben.','هو قعد في البيت.','zu Hause'],
+    ['Wir sind nicht gekommen.','إحنا مجناش.','nicht'],
+    ['Was ist passiert?','حصل إيه؟','was']
+   ]}
+ ],
+ verbs:[
+  {t:'٢٠ فعل بياخد sein — بالـPartizip',
+   note:'العمود التاني هو اللي هتحتاجه في الكلام. لاحظ إن المنفصل بيرجع يتلزق: auf + gestanden.',
+   head:['المصدر','Partizip II','المعنى'],
+   rows:[
+    ['gehen','gegangen','يروح'],
+    ['kommen','gekommen','ييجي'],
+    ['fahren','gefahren','يسوق / يروح بمواصلة'],
+    ['fliegen','geflogen','يطير'],
+    ['reisen','gereist','يسافر'],
+    ['laufen','gelaufen','يجري / يمشي'],
+    ['schwimmen','geschwommen','يعوم'],
+    ['aufstehen','aufgestanden','يصحي من النوم'],
+    ['einschlafen','eingeschlafen','ينام'],
+    ['aufwachen','aufgewacht','يصحى'],
+    ['anfangen','angefangen','يبدأ'],
+    ['aufhören','aufgehört','يبطّل'],
+    ['mitkommen','mitgekommen','ييجي معاه'],
+    ['einsteigen','eingestiegen','يركب'],
+    ['aussteigen','ausgestiegen','ينزل'],
+    ['umziehen','umgezogen','ينقل سكنه'],
+    ['werden','geworden','يبقى'],
+    ['bleiben','geblieben','يفضل'],
+    ['passieren','passiert','يحصل'],
+    ['sterben','gestorben','يموت']
+   ]},
+  {t:'١٠ جمل جاهزة — اسمعها كوحدة واحدة',
+   note:'دي الجمل اللي هتستخدمها في الحكاية عن يومك. احفظها كوحدة، مش كلمة كلمة.',
+   head:['الجملة','الترجمة'],
+   rows:[
+    ['Ich bin heute früh aufgestanden.','أنا صحيت بدري النهاردة.'],
+    ['Ich bin zur Arbeit gefahren.','أنا رحت الشغل.'],
+    ['Ich bin zu spät gekommen.','أنا اتأخرت.'],
+    ['Wir sind nach Kairo geflogen.','إحنا طيرنا للقاهرة.'],
+    ['Er ist umgezogen.','هو نقل سكنه.'],
+    ['Sie ist eingeschlafen.','هي نامت.'],
+    ['Ich bin zu Hause geblieben.','أنا قعدت في البيت.'],
+    ['Was ist gestern passiert?','حصل إيه إمبارح؟'],
+    ['Der Bus ist nicht gekommen.','الأتوبيس مجاش.'],
+    ['Ich bin pünktlich angekommen.','أنا وصلت في الميعاد.']
+   ]}
+ ],
+ mistakes:[
+  {wrong:'Ich habe nach Berlin gefahren.',right:'Ich bin nach Berlin gefahren.',why:'فahren حركة من مكان لمكان، فالمساعد sein مش haben. الفعل نفسه صح، الغلط في المساعد.'},
+  {wrong:'Ich bin gearbeitet.',right:'Ich habe gearbeitet.',why:'arbeiten مفيش فيها حركة ولا تغيير حالة، فهي haben. كلمة «شغل» بتحسس إنها نشاط، بس المعيار مش النشاط.'},
+  {wrong:'Ich bin gefahren nach Berlin.',right:'Ich bin nach Berlin gefahren.',why:'الـPartizip آخر حاجة في الجملة دايماً. المكان بييجي قبله جوه القوس.'},
+  {wrong:'Ich aufgestanden um sechs.',right:'Ich bin um sechs aufgestanden.',why:'نسيان المساعد هو أشهر غلط، لأن العربي بيقول «صحيت» بكلمة واحدة. لازم sein مصرّف.'}
+ ],
+ ex:[
+  {pt:'sein ولا haben',type:'اختيار',q:'Ich ___ nach Berlin gefahren.',o:['bin','habe','ist'],a:0,why:'fahren حركة، فالمساعد sein، ومع ich = bin.'},
+  {pt:'sein ولا haben',type:'اختيار',q:'Ich ___ gestern gearbeitet.',o:['habe','bin','hat'],a:0,why:'arbeiten مفيش فيها حركة، فالمساعد haben.'},
+  {pt:'sein ولا haben',type:'اختيار',q:'Er ___ um sechs aufgestanden.',o:['ist','hat','sind'],a:0,why:'aufstehen تغيير حالة، والمساعد sein مع er = ist.'},
+  {pt:'sein ولا haben',type:'اختيار',q:'Wir ___ zu Hause geblieben.',o:['sind','haben','seid'],a:0,why:'bleiben استثناء بياخد sein، ومع wir = sind.'},
+  {pt:'sein ولا haben',type:'اختيار',q:'Sie ___ nach Kairo geflogen.',o:['sind','haben','ist'],a:0,why:'fliegen حركة، وsie = sind.'},
+  {pt:'sein ولا haben',type:'اختيار',q:'Du ___ zu spät gekommen.',o:['bist','hast','sind'],a:0,why:'kommen حركة، ومع du = bist.'},
+  {pt:'sein ولا haben',type:'اختيار',q:'Ihr ___ gestern gefahren.',o:['seid','habt','sind'],a:0,why:'fahren حركة، ومع ihr = seid.'},
+  {pt:'sein ولا haben',type:'اختيار',q:'Was ___ passiert?',o:['ist','hat','sind'],a:0,why:'passieren استثناء بياخد sein، والفاعل was = ist.'},
+  {pt:'sein ولا haben',type:'اختيار',q:'Ich ___ eingeschlafen.',o:['bin','habe','ist'],a:0,why:'einschlafen تغيير حالة (من صاحي لنائم)، فالمساعد sein.'},
+  {pt:'sein ولا haben',type:'اختيار',q:'Er ___ ein Buch gelesen.',o:['hat','ist','sind'],a:0,why:'lesen بياخد مفعول مباشر (ein Buch)، فالمساعد haben.'},
+  {pt:'Partizip II',type:'اختيار',q:'aufstehen → ___',o:['aufgestanden','gestanden auf','geaufstanden'],a:0,why:'الفعل المنفصل بيرجع يتلزق: auf + ge + standen.'},
+  {pt:'Partizip II',type:'اختيار',q:'einschlafen → ___',o:['eingeschlafen','geschlafen ein','geeinschlafen'],a:0,why:'ein + ge + schlafen = eingeschlafen.'},
+  {pt:'Partizip II',type:'اختيار',q:'gehen → ___',o:['gegangen','gegeht','gegehen'],a:0,why:'gehen شاذ: ge + gang + en.'},
+  {pt:'Partizip II',type:'اختيار',q:'fahren → ___',o:['gefahren','gefahrt','gefährt'],a:0,why:'fahren شاذ: ge + fahr + en.'},
+  {pt:'Partizip II',type:'اختيار',q:'bleiben → ___',o:['geblieben','gebleibt','gebliebenen'],a:0,why:'bleiben شاذ: ge + blieb + en.'},
+  {pt:'Partizip II',type:'اختيار',q:'ankommen → ___',o:['angekommen','geankommen','ankommt'],a:0,why:'an + ge + kommen.'},
+  {pt:'Partizip II',type:'اختيار',q:'umziehen → ___',o:['umgezogen','geumzogen','umzieht'],a:0,why:'um + ge + zogen.'},
+  {pt:'Partizip II',type:'اختيار',q:'passieren → ___',o:['passiert','gepasst','gepassiert'],a:0,why:'الأفعال اللي بتبدأ بـ-er أو ver أو be مابتاخدش ge-.'},
+  {pt:'ترتيب الجملة',type:'اختيار',q:'«أنا رحت برلين إمبارح.»',o:['Ich bin gestern nach Berlin gefahren.','Ich habe gestern nach Berlin gefahren.','Ich bin gestern nach Berlin gefahrt.'],a:0,why:'sein + gestern (جوه القوس) + Partizip في الآخر.'},
+  {pt:'ترتيب الجملة',type:'اختيار',q:'«هو صحى الساعة ستة.»',o:['Er ist um sechs aufgestanden.','Er hat um sechs aufgestanden.','Er ist aufgestanden um sechs.'],a:0,why:'aufstehen بياخد sein، والوقت جوه القوس، والـPartizip آخر الجملة.'},
+  {pt:'ترتيب الجملة',type:'اختيار',q:'«إحنا مجناش.»',o:['Wir sind nicht gekommen.','Wir haben nicht gekommen.','Wir nicht sind gekommen.'],a:0,why:'nicht جوه القوس، والـPartizip آخر حاجة.'},
+  {pt:'ترتيب الجملة',type:'اختيار',q:'«هي نامت بدري.»',o:['Sie ist früh eingeschlafen.','Sie hat früh eingeschlafen.','Sie ist eingeschlafen früh.'],a:0,why:'einschlafen = sein، والوقت جوه القوس.'},
+  {pt:'ترتيب الجملة',type:'اختيار',q:'«إنت اتأخرت.»',o:['Du bist zu spät gekommen.','Du hast zu spät gekommen.','Du bist gekommen zu spät.'],a:0,why:'kommen = sein مع du = bist.'},
+  {pt:'ترتيب الجملة',type:'اختيار',q:'«الأتوبيس مجاش.»',o:['Der Bus ist nicht gekommen.','Der Bus hat nicht gekommen.','Der Bus nicht gekommen.'],a:0,why:'kommen بياخد sein، وnicht قبل الـPartizip.'},
+  {pt:'ترتيب الجملة',type:'اختيار',q:'«هو قعد في البيت.»',o:['Er ist zu Hause geblieben.','Er hat zu Hause geblieben.','Er ist geblieben zu Hause.'],a:0,why:'bleiben استثناء بياخد sein.'},
+  {pt:'ترتيب الجملة',type:'اختيار',q:'«إحنا طيرنا للقاهرة.»',o:['Wir sind nach Kairo geflogen.','Wir haben nach Kairo geflogen.','Wir sind nach Kairo gefliegt.'],a:0,why:'fliegen = sein، والـPartizip geflogen.'},
+  {pt:'ترتيب الجملة',type:'اختيار',q:'«حصل إيه؟»',o:['Was ist passiert?','Was hat passiert?','Was passiert ist?'],a:0,why:'passieren = sein، والسؤال بيبدأ بأداة W.'},
+  {pt:'الفرق مع haben',type:'اختيار',q:'«أنا أكلت.» — الفعل essen',o:['Ich habe gegessen.','Ich bin gegessen.','Ich habe geessen.'],a:0,why:'essen بياخد مفعول مباشر، فالمساعد haben، والـPartizip gegessen.'},
+  {pt:'الفرق مع haben',type:'اختيار',q:'«هو اشتغل.» — الفعل arbeiten',o:['Er hat gearbeitet.','Er ist gearbeitet.','Er hat gearbeitet ist.'],a:0,why:'مفيش حركة ولا تغيير حالة، فالمساعد haben.'},
+  {pt:'الفرق مع haben',type:'اختيار',q:'«هي راحت الشغل.» — الفعل gehen',o:['Sie ist zur Arbeit gegangen.','Sie hat zur Arbeit gegangen.','Sie ist zur Arbeit gegeht.'],a:0,why:'gehen = sein، والـPartizip gegangen.'}
+ ]
+};
