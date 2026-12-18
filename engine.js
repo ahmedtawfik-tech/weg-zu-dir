@@ -275,6 +275,16 @@ function pool(){
   (A.it||[]).forEach(function(x){
     add(x.de,x.ar,null,'sentence',A_SET[x.n]?'audio/'+PAD(x.n)+'.mp3':null);
   });
+  /* جمل اليوم نفسه: حوار الدرس ونصه القصير، لا بنك جمل خارجي */
+  var SER=window.SERIES||{}, RD=window.READ||{};
+  (P.days||[]).forEach(function(d){
+    lessonsOfDay(d).forEach(function(L){
+      var se=SER[L];
+      if(se&&se.lines)se.lines.forEach(function(ln){add(ln.de,ln.ar,d.n,'daysent',ln.a?'nicos/'+ln.a+'.mp3':null)});
+      var rd=RD[L];
+      if(rd&&rd.t)rd.t.forEach(function(x,k){add(x,(rd.ar||[])[k],d.n,'daysent',null)});
+    });
+  });
   (window.WORDS||[]).forEach(function(x){
     add(headword(x),x.ar,null,'lesson',x.f?'audio/'+x.f+'.mp3':'audio/w'+x.i+'.mp3',x.ex,x.exar);
   });
@@ -336,7 +346,7 @@ function makeArticle(it){
   return cbase('article',it,{prompt:'___ '+rest,opts:['der','die','das'],answer:it.art,hint:it.ar});
 }
 function makeFill(it){
-  if(it.src==='sentence'){
+  if(isSent(it)){
     var t=words(it.de);
     if(t.length<4)return null;
     var idx=-1;
@@ -357,7 +367,7 @@ function makeFill(it){
   return null;
 }
 function makeScramble(it){
-  if(it.src!=='sentence')return null;
+  if(!isSent(it))return null;
   var t=words(it.de);
   if(t.length<4||t.length>9)return null;
   return cbase('scramble',it,{prompt:it.ar,tokens:shuffle(t.slice()),answer:it.de,hint:it.ar});
@@ -375,11 +385,12 @@ function make(kind,it,P){
   if(kind==='listen')return makeListen(it);
   return null;
 }
+function isSent(it){return it.src==='sentence'||it.src==='daysent'}
 function kindsFor(it){
   var k=['mc_de_ar','mc_ar_de'];
   if(it.audio)k.push('listen');
-  if(it.pos==='noun'&&it.art)k.push('article');
-  if(it.src==='sentence'){
+  if(it.pos==='noun'&&it.art&&/^(der|die|das)\s+\S+$/i.test(it.de))k.push('article');
+  if(isSent(it)){
     var n=words(it.de).length;
     if(n>=4&&n<=9)k.push('scramble');
     k.push('fill');
@@ -391,19 +402,21 @@ function kindsFor(it){
 function newSession(dayNum){
   var s=WZD_SRS.load(), P=pool(), t=Date.now();
   var day=dayNum||planDay();
-  var reviews=[], wordsDay=[], sents=[];
+  var reviews=[], wordsDay=[], sents=[], daySents=[];
   for(var i=0;i<P.length;i++){
     var it=P[i], r=s.items[it.id];
     if(r&&r.seen){if(r.due&&r.due<=t)reviews.push({it:it,due:r.due})}
     else if(it.src==='plan'&&it.day===day)wordsDay.push(it);
+    else if(it.src==='daysent'&&it.day===day)daySents.push(it);
     else if(it.src==='sentence')sents.push(it);
   }
   reviews.sort(function(a,b){return a.due-b.due});
-  shuffle(wordsDay);shuffle(sents);
+  shuffle(wordsDay);shuffle(sents);shuffle(daySents);
   var picked=[];
   picked=picked.concat(reviews.slice(0,12).map(function(x){return x.it}));
   picked=picked.concat(wordsDay.slice(0,12));
-  picked=picked.concat(sents.slice(0,8));
+  picked=picked.concat(daySents.slice(0,8));
+  if(picked.length<20)picked=picked.concat(sents.slice(0,20-picked.length));
   if(picked.length<12){
     picked=picked.concat(reviews.slice(12).map(function(x){return x.it}));
     picked=picked.concat(wordsDay.slice(12));
@@ -931,7 +944,22 @@ function navFooter(n,i,parts,extra){
 }
 
 /* ---------- 1. input ---------- */
-var LISTEN_HINT='استمع أولًا: شخصان يتعارفان. انتبه إلى من يتحدث، وإلى ما يقول كل واحد منهما عن نفسه.';
+var LISTEN_HINT='استمع أولًا: حواران قصيران للتعارف. انتبه إلى من يتحدث، وإلى ما يقول كل واحد عن نفسه، قبل أن تنزل إلى الأسئلة.';
+/* أسئلة فهم مبنية على الحوار المسموع نفسه، سطرًا بسطر — لا على نص آخر */
+var LQ={
+ 1:[
+  {q:'Wen begrüßt er mit «Guten Morgen»?',o:['Frau Lena','Herr Müller'],a:1,why:'السطر الأول: Guten Morgen, Herr Müller.'},
+  {q:'Wie fragt er Herrn Müller, wie es ihm geht?',o:['Wie heißt du?','Wie geht es Ihnen?'],a:1,why:'السطران الأول والثاني: wie geht es Ihnen؟'},
+  {q:'Wen begrüßt er mit «Hey»?',o:['Lena','Herr Müller'],a:0,why:'السطر الثالث: Hey, Lena!'},
+  {q:'Was ist schön?',o:['Das Buch','Die Tasche'],a:1,why:'السطر الرابع: Die Tasche ist schön!'}
+ ],
+ 2:[
+  {q:'Wie heißt der Junge?',o:['Yara','Nico'],a:1,why:'السطر الأول: Mein Name ist Nico.'},
+  {q:'Nach wem fragt er?',o:['nach Yara','nach Nico'],a:0,why:'السطر الثاني: Wer ist Yara؟'},
+  {q:'Was will er von dem anderen wissen?',o:['die Telefonnummer','die Adresse'],a:1,why:'السطر الثالث: Hast du die Adresse؟ Straße, Hausnummer؟'},
+  {q:'Was sagt er am Ende?',o:['Wir warten hier','Wir helfen dir'],a:1,why:'السطر الرابع: Komm, wir helfen dir!'}
+ ]
+};
 function blockDialogue(ls,pre){
   var h='';
   ls.forEach(function(L,li){
@@ -978,10 +1006,10 @@ function blockRead(ls){
 function blockHq(n,ls){
   var h='';
   ls.forEach(function(L){
-    var sk=(window.SKILLS||{})[L]||{};
-    if(!sk.hq||!sk.hq.length)return;
+    var qq=LQ[L]||(((window.SKILLS||{})[L]||{}).hq||[]);
+    if(!qq.length)return;
     h+='<div class="card"><div class="dim">الدرس '+L+' · أسئلة الفهم بعد الاستماع</div>';
-    sk.hq.forEach(function(x,k){h+=qBlock(x.q,x.o,x.a,x.why,'h'+L+'_'+k)});
+    qq.forEach(function(x,k){h+=qBlock(x.q,x.o,x.a,x.why,'h'+L+'_'+k)});
     h+='</div>';
   });
   return h;
