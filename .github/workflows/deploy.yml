@@ -68,6 +68,18 @@ jobs:
           printf '%s  %s\n' '83b68226e979faf13d14fa69f3b5bdecf8a14e8ec3f5df189b5094ff498258aa' public/audio/ui/complete.mp3 | sha256sum --check -
           expected_audio=$((expected_audio + 4))
           expected_total=$((expected_total + 4))
+          printf '%s  %s\n' '222ca7c5b8d9471992c1c12b9a7a358a64847d8b2e416623ea04fab61272b709' a1-audio-rest.zip | sha256sum --check -
+          test "$(unzip -Z1 a1-audio-rest.zip | wc -l)" -eq 304
+          if unzip -Z1 a1-audio-rest.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected A1 audio path'; exit 1; fi
+          unzip -oq a1-audio-rest.zip -d public/audio
+          expected_audio=$((expected_audio + 304))
+          expected_total=$((expected_total + 304))
+          printf '%s  %s\n' 'a95932bd41c7ca0377992d27e0f0971d952d7f046f8f112a4dbdac04a1ee16ba' wzd-audio-exam-a1.zip | sha256sum --check -
+          test "$(unzip -Z1 wzd-audio-exam-a1.zip | grep -Ec '^sprech/[^/]+\.mp3$')" -eq 156
+          if unzip -Z1 wzd-audio-exam-a1.zip | grep -qvE '^sprech/($|[^/]+\.mp3$)'; then echo 'Unexpected speaking-exam audio path'; exit 1; fi
+          unzip -oq wzd-audio-exam-a1.zip -d public/audio
+          expected_audio=$((expected_audio + 156))
+          expected_total=$((expected_total + 156))
           printf '%s  %s\n' 'f6ff53dac8d5f35237004ddad5c35ddae7ca06db2d0fc1fbcf9d7c69c1e2e794' section-assets.zip | sha256sum --check -
           mkdir -p /tmp/section-assets
           unzip -q section-assets.zip -d /tmp/section-assets
