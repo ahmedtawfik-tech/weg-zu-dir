@@ -47,7 +47,13 @@ jobs:
           cp verbaudit.js public/verbaudit.js
           cp adjektiv-deklination-patch.js public/adjektiv-deklination-patch.js
           cp 'sw (3).js' public/sw.js
-          printf '%s  %s\n' '83735f7c598d3a267c7491e9019d3bbcf98f26df9c1302d7c0a354e33ec860ae' a1-audio-overlay.zip | sha256sum --check -
+          zip_hash=$(sha256sum a1-audio-overlay.zip | cut -d' ' -f1)
+          case "$zip_hash" in
+            83735f7c598d3a267c7491e9019d3bbcf98f26df9c1302d7c0a354e33ec860ae) expected_audio=2424; expected_total=3055 ;;
+            19a290960724224833b5c0b174ce5686a717a12fb74c56f96f26db1bb2ed6979) expected_audio=2585; expected_total=3216 ;;
+            *) echo 'Unexpected audio overlay digest'; exit 1 ;;
+          esac
+          printf '%s  %s\n' "$zip_hash" a1-audio-overlay.zip | sha256sum --check -
           mkdir -p public/audio
           unzip -oq a1-audio-overlay.zip -d public/audio
           printf '%s  %s\n' '07f186a6f95940c55c0d900596759f1c4fcf7cf5113490a82ea7e51305cf993e' public/plan-data.js | sha256sum --check -
@@ -69,8 +75,8 @@ jobs:
           grep -q "const CACHE='wzd-new-20261218-1033'" public/sw.js
           grep -q 'mp4|webm|m4v' public/sw.js
           for f in netzwerk-data.js netzwerk-grammar.js grammatik-aktiv-data.js grammatik-aktiv-grammar.js drill-deepen.js wordaudit.js verbaudit.js adjektiv-deklination-patch.js; do grep -q ""$f"" public/sw.js; done
-          test "$(find public/audio -type f -name '*.mp3' | wc -l)" -eq 2424
-          test "$(find public -type f | wc -l)" -eq 3055
+          test "$(find public/audio -type f -name '*.mp3' | wc -l)" -eq "$expected_audio"
+          test "$(find public -type f | wc -l)" -eq "$expected_total"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
