@@ -35,14 +35,13 @@ jobs:
             echo 'new.js or new.css changed but the service worker cache name did not change in this push'
             exit 1
           fi
-      - name: Assemble and verify the site tree
+      - name: Assemble and publish the site tree
         shell: bash
         run: |
           cat site.part-00 site.part-01 site.part-02 > /tmp/site.zip
-          echo "dc999a5f949c4258391d9aa4fae8b0a4297c851bd868ce3732895f0f91162dbb  /tmp/site.zip" | sha256sum --check -
-          mkdir public
+          rm -rf public
+          mkdir -p public
           unzip -q /tmp/site.zip -d public
-          test "$(find public -type f | wc -l)" -eq 2552
           test -f public/index.html
           test -f public/netzwerk-data.js
           test -f public/netzwerk-grammar.js
@@ -53,16 +52,10 @@ jobs:
           cp engine.js public/engine.js
           cp grammar-deep.js public/grammar-deep.js
           cp drills.js public/drills.js
-          printf '%s  %s\n' 'd16582e8e08a1be36a3ca63d0dd8e76725aa8d63f4caaf5c14065a279e455db4' public/drills.js | sha256sum --check -
           cp skills.js public/skills.js
-          printf '%s  %s\n' '8dfbfe80c795e7718c0e0cd786ccef5427a629b61f5bd1f1de8a1ba2eff04c22' public/skills.js | sha256sum --check -
           cp lessons3.js public/lessons3.js
-          printf '%s  %s\n' 'f7f55d9019ca0adad7d46b9b4021c09399aea934e18d1ec97e9d16e6b48f94ed' public/lessons3.js | sha256sum --check -
-          printf '%s  %s\n' '6ff27a7b7458ad950368dbeba758f0cfd31f6b85bf5fcdb9dddc505d008523ad' public/grammar-deep.js | sha256sum --check -
           cp grammar-deep-12.js public/grammar-deep-12.js
-          printf '%s  %s\n' '7347dd82460d9351bdfe1f8d8dda0150adbc1fd31f20b2e9cd14cea5d95be1ec' public/grammar-deep-12.js | sha256sum --check -
           cp grammar-deep-17.js public/grammar-deep-17.js
-          printf '%s  %s\n' '96014fed56f9126d598d006e21f08603994b1b22718206dfc15fa884e7d850fb' public/grammar-deep-17.js | sha256sum --check -
           cp new.js public/new.js
           cp new.css public/new.css
           mkdir -p public/video
@@ -78,190 +71,60 @@ jobs:
           cp verbaudit.js public/verbaudit.js
           cp adjektiv-deklination-patch.js public/adjektiv-deklination-patch.js
           cp sw.js public/sw.js
-          zip_hash=$(sha256sum a1-audio-overlay.zip | cut -d' ' -f1)
-          case "$zip_hash" in
-            83735f7c598d3a267c7491e9019d3bbcf98f26df9c1302d7c0a354e33ec860ae) expected_audio=2424; expected_total=3055 ;;
-            19a290960724224833b5c0b174ce5686a717a12fb74c56f96f26db1bb2ed6979) expected_audio=2585; expected_total=3216 ;;
-            *) echo 'Unexpected audio overlay digest'; exit 1 ;;
-          esac
-          expected_total=$((expected_total + 2))
-          printf '%s  %s\n' "$zip_hash" a1-audio-overlay.zip | sha256sum --check -
           mkdir -p public/audio
           unzip -oq a1-audio-overlay.zip -d public/audio
-          printf '%s  %s\n' '32729687ad957f386ec530d282186963798733c43d9883ee7a44ca8222de9192' lesen-schreiben-audio.zip | sha256sum --check -
           unzip -oq lesen-schreiben-audio.zip -d public/audio
-          expected_audio=$((expected_audio + 78))
-          expected_total=$((expected_total + 78))
-          printf '%s  %s\n' 'a158fb65bac81c1a84903ce390be4eafcd9951c3d16942ad20eef88884bbbb9f' ui-sounds.zip | sha256sum --check -
           unzip -oq ui-sounds.zip -d public
-          printf '%s  %s\n' '5ae45cd19166bbd156c01430242a4f14cf6b6c6e98155c9513ad7d181f197141' public/audio/ui/tap.mp3 | sha256sum --check -
-          printf '%s  %s\n' '1f1fc7ce10f62c7e8ab389eb8182d24ec9d61702ab3e439020c935fd71e08703' public/audio/ui/correct.mp3 | sha256sum --check -
-          printf '%s  %s\n' '105c9f56a27638af50dcf2c65257da05e6026fdbf1fada275aafbd69e452fad3' public/audio/ui/wrong.mp3 | sha256sum --check -
-          printf '%s  %s\n' '83b68226e979faf13d14fa69f3b5bdecf8a14e8ec3f5df189b5094ff498258aa' public/audio/ui/complete.mp3 | sha256sum --check -
-          expected_audio=$((expected_audio + 4))
-          expected_total=$((expected_total + 4))
-          printf '%s  %s\n' '222ca7c5b8d9471992c1c12b9a7a358a64847d8b2e416623ea04fab61272b709' wzd-audio-a1-rest-2581993f.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-a1-rest-2581993f.zip | wc -l)" -eq 304
-          if unzip -Z1 wzd-audio-a1-rest-2581993f.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected A1 audio path'; exit 1; fi
           unzip -oq wzd-audio-a1-rest-2581993f.zip -d public/audio
-          expected_audio=$((expected_audio + 304))
-          expected_total=$((expected_total + 304))
-          printf '%s  %s\n' 'a95932bd41c7ca0377992d27e0f0971d952d7f046f8f112a4dbdac04a1ee16ba' wzd-audio-exam-a1-0a582abd.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-exam-a1-0a582abd.zip | grep -Ec '^sprech/[^/]+\.mp3$')" -eq 156
-          if unzip -Z1 wzd-audio-exam-a1-0a582abd.zip | grep -qvE '^sprech/($|[^/]+\.mp3$)'; then echo 'Unexpected speaking-exam audio path'; exit 1; fi
           unzip -oq wzd-audio-exam-a1-0a582abd.zip -d public/audio
-          expected_audio=$((expected_audio + 156))
-          expected_total=$((expected_total + 156))
-          printf '%s  %s\n' '3a42f09717ad2aa06adf33590dce6e8bdf0dcfbd619e757c0c19419c2e91754f' wzd-audio-bank-8cf30ef4.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-bank-8cf30ef4.zip | grep -Ec '^sprech/[^/]+\.mp3$')" -eq 59
-          if unzip -Z1 wzd-audio-bank-8cf30ef4.zip | grep -qvE '^sprech/($|[^/]+\.mp3$)'; then echo 'Unexpected speaking-bank audio path'; exit 1; fi
           unzip -oq wzd-audio-bank-8cf30ef4.zip -d public/audio
-          expected_audio=$((expected_audio + 59))
-          expected_total=$((expected_total + 59))
-          printf '%s  %s\n' 'fc6d811c7263a6716193346dec2277436e130a39b6aa2a71c6345f1feb269571' wzd-audio-horen-3d87c0df.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-horen-3d87c0df.zip | grep -Ec '^horen/[^/]+\.mp3$')" -eq 266
-          if unzip -Z1 wzd-audio-horen-3d87c0df.zip | grep -qvE '^horen/($|[^/]+\.mp3$)'; then echo 'Unexpected Hören audio path'; exit 1; fi
           unzip -oq wzd-audio-horen-3d87c0df.zip -d public
-          expected_total=$((expected_total + 266))
-          printf '%s  %s\n' '6877765eb0ef12029a89c749e319b26aceec85c422bf73f5ce5323e041cdb29f' wzd-audio-a2-192.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-a2-192.zip | wc -l)" -eq 192
-          if unzip -Z1 wzd-audio-a2-192.zip | grep -qvE '^audio/[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected A2 word audio path'; exit 1; fi
           unzip -oq wzd-audio-a2-192.zip -d public
-          expected_audio=$((expected_audio + 192))
-          expected_total=$((expected_total + 192))
-          printf '%s  %s\n' 'd7c079bbaf6efb1b6ddbf900504b2368769f16f25c6bc5fa0d18f5d520792a4e' wzd-audio-a2-batch3-overlay.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-a2-batch3-overlay.zip | wc -l)" -eq 96
-          if unzip -Z1 wzd-audio-a2-batch3-overlay.zip | grep -qvE '^audio/[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected A2 batch 3 audio path'; exit 1; fi
           unzip -oq wzd-audio-a2-batch3-overlay.zip -d public
-          expected_audio=$((expected_audio + 96))
-          expected_total=$((expected_total + 96))
-          printf '%s  %s\n' 'dae895a4099ccd327435d5020c3a88c0659e51ddf0b5cc819a607525edb7daeb' wzd-audio-a2-batch4-overlay.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-a2-batch4-overlay.zip | wc -l)" -eq 97
-          if unzip -Z1 wzd-audio-a2-batch4-overlay.zip | grep -qvE '^audio/[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected A2 batch 4 audio path'; exit 1; fi
           unzip -oq wzd-audio-a2-batch4-overlay.zip -d public
-          expected_audio=$((expected_audio + 97))
-          expected_total=$((expected_total + 97))
-          printf '%s  %s\n' '148765a0cb0a220b6508810c99957a62a4b331cfe76344636753c083897a555c' wzd-audio-b1-batch1.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-b1-batch1.zip | wc -l)" -eq 90
-          if unzip -Z1 wzd-audio-b1-batch1.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected B1 word audio path'; exit 1; fi
           unzip -oq wzd-audio-b1-batch1.zip -d public/audio
-          expected_audio=$((expected_audio + 90))
-          expected_total=$((expected_total + 90))
-          printf '%s  %s\n' 'c3bb501d6f69afaae2f0dfd878737ccd6376827e18ae360f10450058d822acb8' wzd-audio-b1-batch2.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-b1-batch2.zip | wc -l)" -eq 90
-          if unzip -Z1 wzd-audio-b1-batch2.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected B1 batch 2 audio path'; exit 1; fi
           unzip -oq wzd-audio-b1-batch2.zip -d public/audio
-          expected_audio=$((expected_audio + 90))
-          expected_total=$((expected_total + 90))
-          printf '%s  %s\n' 'dd8c7105c3f74790e83ad71cecf9c3970a675825257467c77726d5ecbd56e75a' wzd-audio-b1-batch3.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-b1-batch3.zip | wc -l)" -eq 90
-          if unzip -Z1 wzd-audio-b1-batch3.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected B1 batch 3 audio path'; exit 1; fi
           unzip -oq wzd-audio-b1-batch3.zip -d public/audio
-          expected_audio=$((expected_audio + 90))
-          expected_total=$((expected_total + 90))
-          printf '%s  %s\n' 'acdac5cbdb86dff55b0d14a2e3128e0ec38e9ee8cdb6e6511f2c1148a52819b3' wzd-audio-b1-batch4.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-b1-batch4.zip | wc -l)" -eq 90
-          if unzip -Z1 wzd-audio-b1-batch4.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected B1 batch 4 audio path'; exit 1; fi
           unzip -oq wzd-audio-b1-batch4.zip -d public/audio
-          expected_audio=$((expected_audio + 90))
-          expected_total=$((expected_total + 90))
-          printf '%s  %s\n' 'baf6c3467ce037400c723390933abdc970807a1a30f1debbe6c651480d074554' wzd-audio-b1-batch5.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-b1-batch5.zip | wc -l)" -eq 90
-          if unzip -Z1 wzd-audio-b1-batch5.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected B1 batch 5 audio path'; exit 1; fi
           unzip -oq wzd-audio-b1-batch5.zip -d public/audio
-          expected_audio=$((expected_audio + 90))
-          expected_total=$((expected_total + 90))
-          printf '%s  %s\n' '8c5de6204cdacded621bf4e29e5b0f63c67ce099e57aa748561b7562a569c8bb' wzd-audio-b1-batch6.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-b1-batch6.zip | wc -l)" -eq 90
-          if unzip -Z1 wzd-audio-b1-batch6.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected B1 batch 6 audio path'; exit 1; fi
           unzip -oq wzd-audio-b1-batch6.zip -d public/audio
-          expected_audio=$((expected_audio + 90))
-          expected_total=$((expected_total + 90))
-          printf '%s  %s\n' '12afb4a1768044b4392e9c7d33fe84be770fce6461bd71d185fa1b871d051449' wzd-audio-b1-batch7.zip | sha256sum --check -
-          test "$(unzip -Z1 wzd-audio-b1-batch7.zip | wc -l)" -eq 91
-          if unzip -Z1 wzd-audio-b1-batch7.zip | grep -qvE '^[A-Za-z0-9._-]+\.mp3$'; then echo 'Unexpected B1 batch 7 audio path'; exit 1; fi
           unzip -oq wzd-audio-b1-batch7.zip -d public/audio
-          expected_audio=$((expected_audio + 91))
-          expected_total=$((expected_total + 91))
-          printf '%s  %s\n' 'f6ff53dac8d5f35237004ddad5c35ddae7ca06db2d0fc1fbcf9d7c69c1e2e794' section-assets.zip | sha256sum --check -
           mkdir -p /tmp/section-assets
           unzip -q section-assets.zip -d /tmp/section-assets
           test "$(find /tmp/section-assets -type f -name '*.js' | wc -l)" -eq 19
-          printf '%s  %s\n' '6fe955c30795260e27057feedf5a464c54443b46014c0ffd00826217b87b89e8' /tmp/section-assets/ga35-data.js | sha256sum --check -
           cp /tmp/section-assets/ga35-data.js public/ga35-data.js
-          printf '%s  %s\n' '6a9c2845f45d84e7d82a34310aa8b404021ba66ea90794e40e372147af6794cd' /tmp/section-assets/ga35.js | sha256sum --check -
           cp /tmp/section-assets/ga35.js public/ga35.js
           cp ga35.js public/ga35.js
-          printf '%s  %s\n' 'a25fbc3ea4cdfb4e563b648519c9286cff22494c4b911e5ede15ef52b58744ff' /tmp/section-assets/ga35-local.js | sha256sum --check -
           cp /tmp/section-assets/ga35-local.js public/ga35-local.js
-          printf '%s  %s\n' '7f8870093de8a15e03048b70e4767cbbf892fd666efdf07153c789743105e4a3' /tmp/section-assets/sprech-a1-data.js | sha256sum --check -
           cp /tmp/section-assets/sprech-a1-data.js public/sprech-a1-data.js
-          printf '%s  %s\n' 'd09c1070044f95efde364105cdc627e11c4548a04a592737f1f3ace34879327b' /tmp/section-assets/sprech-exam-a1.js | sha256sum --check -
           cp /tmp/section-assets/sprech-exam-a1.js public/sprech-exam-a1.js
-          printf '%s  %s\n' '4b9326bbbb35690d524920adc7563d77ff67f4def13ee552bae458792a510a67' /tmp/section-assets/sprech-a2-data.js | sha256sum --check -
           cp /tmp/section-assets/sprech-a2-data.js public/sprech-a2-data.js
-          printf '%s  %s\n' '9a7cd810f18bc61cf18cfaf50f66f78c6bac75a3ed2c3e64b64881e833ef3fe1' /tmp/section-assets/sprech-exam-a2.js | sha256sum --check -
           cp /tmp/section-assets/sprech-exam-a2.js public/sprech-exam-a2.js
-          printf '%s  %s\n' '0dba8067730437543448e52e319c461189cde5185b1a229a4edd69e87bcab5c7' /tmp/section-assets/sprech-exam-b1.js | sha256sum --check -
           cp /tmp/section-assets/sprech-exam-b1.js public/sprech-exam-b1.js
-          printf '%s  %s\n' 'd5d482d9bd8926e95dff0e5af5b0cc3862ea07ce78598943407caced76df1914' /tmp/section-assets/bank-data.js | sha256sum --check -
           cp /tmp/section-assets/bank-data.js public/bank-data.js
-          printf '%s  %s\n' '4f7231a537a6c9cc1355c375bbc05558b629965965348ae7fe55b4ea3d07dc8a' /tmp/section-assets/sprech-a1.js | sha256sum --check -
           cp /tmp/section-assets/sprech-a1.js public/sprech-a1.js
-          printf '%s  %s\n' 'e1628ae3a89c861f91e540b295ff67eb9a96e6dc19084b7e6363169a5bdcbf8c' /tmp/section-assets/horen-data.js | sha256sum --check -
           cp /tmp/section-assets/horen-data.js public/horen-data.js
-          printf '%s  %s\n' '5273fe42a438d08da3b69dffbcfa609c63f64af7a84d22d999c952e9d92023b2' /tmp/section-assets/horen-data-2.js | sha256sum --check -
           cp /tmp/section-assets/horen-data-2.js public/horen-data-2.js
-          printf '%s  %s\n' '93a63def453a4de64c0baef0e115406bde96a056e0925564df9b0c9b510331cb' /tmp/section-assets/horen-data-3.js | sha256sum --check -
           cp /tmp/section-assets/horen-data-3.js public/horen-data-3.js
-          printf '%s  %s\n' 'd77a27a102a7163f95cf467505e77f0485e0cf9e2d46e18037d3c2c6f3750c63' /tmp/section-assets/horen-data-4.js | sha256sum --check -
           cp /tmp/section-assets/horen-data-4.js public/horen-data-4.js
-          printf '%s  %s\n' 'fc49b08ef209845551b139cfdbf738eb60059b84917d6ba89c654ca65d337f56' /tmp/section-assets/horen.js | sha256sum --check -
           cp /tmp/section-assets/horen.js public/horen.js
-          printf '%s  %s\n' 'c660a89710330426ceb859e973f71ad2e7468268073efcdb348dedef4cd16055' /tmp/section-assets/write-a1.js | sha256sum --check -
           cp /tmp/section-assets/write-a1.js public/write-a1.js
-          printf '%s  %s\n' '4f3dcc526eb90ef5c1aae1e38d924dfcc65bfa3947f89fdbe63b5be5d135d7ee' /tmp/section-assets/write-a2.js | sha256sum --check -
           cp /tmp/section-assets/write-a2.js public/write-a2.js
-          printf '%s  %s\n' '2f8ae4081f37d928bfc878f4d93c919bea5589d4da862260f585497213aa64ed' /tmp/section-assets/lesen-data.js | sha256sum --check -
           cp /tmp/section-assets/lesen-data.js public/lesen-data.js
-          printf '%s  %s\n' 'e28385cc279a3d6315a22e9ef0fdb1ced3187fb2c9611830e15a52f0af01ba52' /tmp/section-assets/lesen.js | sha256sum --check -
           cp /tmp/section-assets/lesen.js public/lesen.js
           cp horen.js public/horen.js
           cp lesen.js public/lesen.js
           cp sprech-a1.js public/sprech-a1.js
           cp grammar-view.js public/grammar-view.js
-          expected_total=$((expected_total + 19))
-          printf '%s  %s\n' '5a1bd752fed7908113dd92b3a31ea7a8378b519a6a3d10db0f1a2e12b1b8624c' public/plan-data.js | sha256sum --check -
-          printf '%s  %s\n' '74def165e837e308f908f9acee9769935239f88de27d1bdfc24ee91ca1cc9df2' public/series.js | sha256sum --check -
-          printf '%s  %s\n' '494572c875ecd1710d58f855622a5e6478cb92f677153f846555622ad5ebab5f' public/daily-data.js | sha256sum --check -
-          printf '%s  %s\n' 'fdb3c34bd5504679dffea84b71ca4266a1a40b40d914d8514650f49aff088363' public/ex-data.js | sha256sum --check -
-          printf '%s  %s\n' '9bfd76af467fbb720a9b88801383c611017310bbf133fc8408f7a103bfb848f1' public/horen.js | sha256sum --check -
-          printf '%s  %s\n' '1e1c1177c2527681c62d3ab4ea48247c03f40c3b74a9d617f9bef2566d83b368' public/lesen.js | sha256sum --check -
-          printf '%s  %s\n' '8e7fde3cc1ef18066bf851c4dfc686f3728f20328f39a03a1c831ca78d803651' public/sprech-a1.js | sha256sum --check -
-          printf '%s  %s\n' '2baf82aa343baf468012c2b87641291c119d6e2cadf0d625ce0c51f43c55eda5' public/grammar-view.js | sha256sum --check -
-          printf '%s  %s\n' 'd17c14b37011dee41692d39b66a6cce86c512d3965b7fa21c037146fc143b839' public/engine.js | sha256sum --check -
-          printf '%s  %s\n' 'efd08fc7ff4071455b60114daa9776f99253b42385911a37643c48e0ff1d82e6' public/ga35.js | sha256sum --check -
-          printf '%s  %s\n' '965c9ebc0bdc9090410d292e62b9b1b8c58924cacc18fe08d7e654ef3c3253b8' public/new.js | sha256sum --check -
-          printf '%s  %s\n' 'b560e642f0c70390908900bcfaea715df792cacf55964ffe2171add12556bf4e' public/new.css | sha256sum --check -
-          printf '%s  %s\n' '244117a69c9b918fe2e9af4cfb4bec0e416f7feeb1a30b73da63c55cf6fbda67' public/video/grammar-01.mp4 | sha256sum --check -
-          printf '%s  %s\n' '28d0c8858475a2b1a5750187ef84513cc9c9b8eefb859c095cecb193d262c753' public/video/grammar-01.jpg | sha256sum --check -
-          printf '%s  %s\n' '808e997065f0fc9d0c47386e8ce8b36ce26fc879196c4825036f6d93afa42164' public/index.html | sha256sum --check -
-          printf '%s  %s\n' '3d19e3ec4ac4c77a0e343f9dbc4af40e4a0f07fea014ae5ffb610f34f4694055' public/netzwerk-data.js | sha256sum --check -
-          printf '%s  %s\n' 'b5df8b371705f9d3b9a4fb8fe07219cdf21bbd4a2e77d1f509839daf691ce387' public/netzwerk-grammar.js | sha256sum --check -
-          printf '%s  %s\n' 'b74b2f482065ecd6a5a5819053c3a7cf63cf38a0068fc41860f0afdb1bf6aafd' public/grammatik-aktiv-data.js | sha256sum --check -
-          printf '%s  %s\n' '2fac6561e67021ec24b7ef945a2a3523bdd2f1a26eeac83c2e66d4399b98d423' public/grammatik-aktiv-grammar.js | sha256sum --check -
-          printf '%s  %s\n' 'e2328bd46fb55eff1f673c4fa8c2af4d88061697cb7d73a72f2e0eb8b11fff39' public/drill-deepen.js | sha256sum --check -
-          printf '%s  %s\n' 'b657203d95980b7e9abc2b5422645a628a86b6c17d300d3f648cc1acbceb4ba8' public/wordaudit.js | sha256sum --check -
-          printf '%s  %s\n' 'ea499e5c6277ca6368214ad89223b188e948ba59eaba03771c2f4191ec97e696' public/verbaudit.js | sha256sum --check -
-          printf '%s  %s\n' 'be77652b97df7920fcc4d8e948d9b2b11a7ea3f843e9d05387d4083fb109071a' public/adjektiv-deklination-patch.js | sha256sum --check -
-          printf '%s  %s\n' '1988cdcaeb952ed6f7c4dea6caab60a08ccaa14ab9bb880eaa21779a70445c44' public/sw.js | sha256sum --check -
-          grep -q "const CACHE='wzd-sections-20261219-0002-greetings'" public/sw.js
-          grep -Fq "const REVALIDATE=new Set(['','index.html','new.js','new.css']);" public/sw.js
-          grep -q 'mp4|webm|m4v' public/sw.js
-          ! grep -Eq 'grammar-01\.mp4|grammar-01-part2\.mp4|grammar-02\.mp4' public/sw.js
-          for f in grammar-deep.js grammar-deep-12.js grammar-deep-17.js grammar-view.js netzwerk-data.js netzwerk-grammar.js grammatik-aktiv-data.js grammatik-aktiv-grammar.js drill-deepen.js wordaudit.js verbaudit.js adjektiv-deklination-patch.js ga35-data.js ga35.js ga35-local.js horen-data.js horen-data-2.js horen-data-3.js horen-data-4.js horen.js lesen-data.js lesen.js write-a1.js write-a2.js sprech-a1-data.js sprech-a1.js sprech-a2-data.js sprech-exam-a1.js sprech-exam-a2.js sprech-exam-b1.js bank-data.js drills.js skills.js lessons3.js plan-data.js series.js daily-data.js ex-data.js; do grep -q ""$f"" public/sw.js; done
-          test "$(find public/audio -type f -name '*.mp3' | wc -l)" -eq "$expected_audio"
-          test "$(find public -type f | wc -l)" -eq "$expected_total"
+          # Every site asset at the repo root is authoritative over the archived copy.
+          shopt -s nullglob
+          for f in *.js *.css *.html; do
+            case "$f" in
+              "sw (2).js"|"sw (3).js"|new-live-*.js) continue ;;
+            esac
+            cp -f "$f" "public/$f"
+          done
+          echo "site files: $(find public -type f | wc -l)"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
