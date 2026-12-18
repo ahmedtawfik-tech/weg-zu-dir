@@ -58,9 +58,9 @@ jobs:
           printf '%s  %s\n' '30ec84c3b89c18117e5b0c0a0b9e6fa0fc538e524c30ddcd4814f11fb3ac3435' public/lessons3.js | sha256sum --check -
           printf '%s  %s\n' 'd0ea4adcd3f55b07b8878ef9ff87d88b57a0e06efb76166eea47368c3b812af7' public/grammar-deep.js | sha256sum --check -
           cp grammar-deep-12.js public/grammar-deep-12.js
-          printf '%s  %s\n' '6e858fbe319b05432df09912ee8c33ba3a18819a3852d865a2de4f6ca3adf937' public/grammar-deep-12.js | sha256sum --check -
+          printf '%s  %s\n' '7347dd82460d9351bdfe1f8d8dda0150adbc1fd31f20b2e9cd14cea5d95be1ec' public/grammar-deep-12.js | sha256sum --check -
           cp grammar-deep-17.js public/grammar-deep-17.js
-          printf '%s  %s\n' 'fee42217c5e0b5034e4dda498e5d80b2033fa3ab5dfce74d25011ab0651ef870' public/grammar-deep-17.js | sha256sum --check -
+          printf '%s  %s\n' '96014fed56f9126d598d006e21f08603994b1b22718206dfc15fa884e7d850fb' public/grammar-deep-17.js | sha256sum --check -
           cp new.js public/new.js
           cp new.css public/new.css
           mkdir -p public/video
@@ -229,7 +229,7 @@ jobs:
           cp sprech-a1.js public/sprech-a1.js
           cp grammar-view.js public/grammar-view.js
           expected_total=$((expected_total + 19))
-          printf '%s  %s\n' '11ca7deba2435c84928ccf478e08d59deb613ec28185dcfd801abe41ad018c58' public/plan-data.js | sha256sum --check -
+          printf '%s  %s\n' '5a1bd752fed7908113dd92b3a31ea7a8378b519a6a3d10db0f1a2e12b1b8624c' public/plan-data.js | sha256sum --check -
           printf '%s  %s\n' '74def165e837e308f908f9acee9769935239f88de27d1bdfc24ee91ca1cc9df2' public/series.js | sha256sum --check -
           printf '%s  %s\n' '9bfd76af467fbb720a9b88801383c611017310bbf133fc8408f7a103bfb848f1' public/horen.js | sha256sum --check -
           printf '%s  %s\n' '1e1c1177c2527681c62d3ab4ea48247c03f40c3b74a9d617f9bef2566d83b368' public/lesen.js | sha256sum --check -
