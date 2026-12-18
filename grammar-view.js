@@ -106,13 +106,13 @@
     for(var i=0;i<d.why.length;i++) h += '<p style="margin:9px 0 0">'+esc(d.why[i])+'</p>';
     h += '</div>';
 
-    h += '<div class="gv-sec">الجداول كاملة<small>كل ضمير، وكل شكل، ولا يوجد «إلى آخره»</small></div>';
+    h += '<div class="gv-sec">الجداول كاملة<small>كل ضمير، وكل شكل، ولا «إلى آخره»</small></div>';
     for(var t=0;t<d.tables.length;t++) h += tableCard(d.tables[t]);
 
-    h += '<div class="gv-sec">أفعال على كل نمط<small>عشرين فعل على الأقل لكل نمط، والمعنى بالعربية</small></div>';
+    h += '<div class="gv-sec">أفعال على كل نمط<small>عشرون فعلًا على الأقل لكل نمط، والمعنى بالعربية</small></div>';
     for(var v=0;v<d.verbs.length;v++) h += tableCard(d.verbs[v]);
 
-    h += '<div class="gv-sec">أخطاء العربي<small>الأخطاء التي تتكرر بسبب عادة العربية نفسها، والخطأ والصواب جنبًا إلى جنب</small></div>';
+    h += '<div class="gv-sec">أخطاء العربي<small>الأخطاء التي تتكرر بسبب عادة العربي نفسه، والخطأ والصواب جانب بعضهما</small></div>';
     h += '<div class="card">';
     for(var m=0;m<d.mistakes.length;m++){
       var x = d.mistakes[m];
@@ -128,7 +128,7 @@
       if(!map[pt]){ map[pt] = []; order.push(pt); }
       map[pt].push(e);
     }
-    h += '<div class="gv-sec">التمارين<small>'+B(d.ex.length)+' تمرين. أجب، ثم اطّلع على الإجابة والسبب.</small></div>';
+    h += '<div class="gv-sec">التمارين<small>'+B(d.ex.length)+' تمرين. أجب، ثم انظر الإجابة والسبب.</small></div>';
     for(var g=0;g<order.length;g++){
       var key = order[g], idxs = map[key];
       h += '<div class="card" style="padding:12px 16px"><div class="gv-t">'+esc(key)+'</div>'
