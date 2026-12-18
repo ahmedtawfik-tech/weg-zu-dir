@@ -31,10 +31,24 @@ jobs:
           test -f public/netzwerk-data.js
           test -f public/netzwerk-grammar.js
           cp plan-data.js public/plan-data.js
-          cp sw.js public/sw.js
+          cp engine.js public/engine.js
+          cp new.js public/new.js
+          cp new.css public/new.css
+          mkdir -p public/video
+          cp grammar-01.mp4 public/video/grammar-01.mp4
+          cp grammar-01.jpg public/video/grammar-01.jpg
+          cp 'sw (2).js' public/sw.js
           printf '%s  %s\n' '07f186a6f95940c55c0d900596759f1c4fcf7cf5113490a82ea7e51305cf993e' public/plan-data.js | sha256sum --check -
-          printf '%s  %s\n' '7469ebce3de51534286cff4a0d81099bca64158b3dad061e9bb4a1c4aec0a28c' public/sw.js | sha256sum --check -
-          grep -q "const CACHE='wzd-new-20261218-1018'" public/sw.js
+          printf '%s  %s\n' '8dca760100f3e13c9622d52a3da34491e311293a2aa507ebffed72e57a04ebc2' public/engine.js | sha256sum --check -
+          printf '%s  %s\n' '51e9a46cdb1e1c73312d23fabc0905235c2e6efe49eabc97cba9ba2f87e213c2' public/new.js | sha256sum --check -
+          printf '%s  %s\n' 'bab6408711ca9f471b1af414bd71217751975bd77a1323ed08e249ac1ff58521' public/new.css | sha256sum --check -
+          printf '%s  %s\n' '244117a69c9b918fe2e9af4cfb4bec0e416f7feeb1a30b73da63c55cf6fbda67' public/video/grammar-01.mp4 | sha256sum --check -
+          printf '%s  %s\n' '28d0c8858475a2b1a5750187ef84513cc9c9b8eefb859c095cecb193d262c753' public/video/grammar-01.jpg | sha256sum --check -
+          printf '%s  %s\n' '4dbf831fac479ebfc788e952c13f030b540be4118e34575b09ea42c34ac0c7a9' public/sw.js | sha256sum --check -
+          printf '%s  %s\n' '6e73af92cd9fe2923f78c9110cfd56e21cfc88c3b57eb74782dbc68572ce4d3f' public/index.html | sha256sum --check -
+          grep -q "const CACHE='wzd-new-20261218-1025'" public/sw.js
+          grep -q 'mp4|webm|m4v' public/sw.js
+          test "$(find public -type f | wc -l)" -eq 2554
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
