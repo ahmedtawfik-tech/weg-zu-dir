@@ -1067,6 +1067,44 @@ function wireVocab(n){
   });
 }
 
+function vidId(n){return ('0'+n).slice(-2)}
+function videoBlock(n){
+  return '<div class="card vid" id="vidbox" data-n="'+n+'" hidden></div>';
+}
+function wireVideo(n){
+  var box=document.getElementById('vidbox');
+  if(!box)return;
+  var id=vidId(n),src='video/grammar-'+id+'.mp4',poster='video/grammar-'+id+'.jpg';
+  var drop=function(){try{if(box.parentNode)box.parentNode.removeChild(box)}catch(e){}};
+  try{
+    fetch(src,{method:'HEAD'}).then(function(r){
+      if(!r||!r.ok){drop();return}
+      box.hidden=false;
+      box.innerHTML='<div class=ph><b>شرح القاعدة بالفيديو</b><span class=dim id=viddur></span></div>'+
+        '<div class=vidframe><div class=vidsk id=vidsk></div>'+
+        '<video id=vidp controls playsinline preload=metadata poster="'+poster+'" src="'+src+'"></video></div>';
+      var v=document.getElementById('vidp'),sk=document.getElementById('vidsk');
+      var clear=function(){if(sk&&sk.parentNode)sk.parentNode.removeChild(sk)};
+      if(v){
+        v.addEventListener('loadedmetadata',function(){
+          clear();
+          var d=document.getElementById('viddur');
+          if(d&&v.duration&&isFinite(v.duration))d.textContent=Math.floor(v.duration/60)+':'+('0'+Math.floor(v.duration%60)).slice(-2);
+        });
+        v.addEventListener('error',drop);
+      }
+      setTimeout(clear,4000);
+    }).catch(drop);
+  }catch(e){drop()}
+}
+
+/* CSS, already in new.css:
+.vid{padding:14px}
+.vidframe{position:relative;border-radius:14px;overflow:hidden;background:#000}
+.vidframe video{display:block;width:100%;height:auto;border-radius:14px}
+.vidsk{position:absolute;inset:0;border-radius:14px;background:linear-gradient(90deg,#ffffff0d,#ffffff1c,#ffffff0d);background-size:200% 100%;animation:sk 1.1s linear infinite}
+*/
+
 /* ---------- 4. grammar ---------- */
 function partGrammar(n,ls){
   var h='';
@@ -1074,7 +1112,7 @@ function partGrammar(n,ls){
     var g=((window.L3||{})[L]||{}).g;
     var deep=(window.GDEEP||{})[L];
     if(deep&&window.GRAMMAR_VIEW&&typeof window.GRAMMAR_VIEW.has==='function'&&window.GRAMMAR_VIEW.has(L)){
-      try{h+='<div class="card"><div class="dim">الدرس '+L+'</div>'+window.GRAMMAR_VIEW.render(L)+'</div>';return}catch(e){}
+      try{h+='<div class="card"><div class="dim">الدرس '+L+'</div>'+window.GRAMMAR_VIEW.render(L)+'</div>';h+=videoBlock(L);return}catch(e){}
     }
     h+='<div class="card"><div class="dim">الدرس '+L+'</div>';
     if(!g){h+='<div class="dim">مفيش قاعدة للدرس ده.</div></div>';return}
@@ -1097,8 +1135,29 @@ function partGrammar(n,ls){
     }
     if(g.ref)h+='<div class="dim" style="margin-top:8px">مرجع: '+esc(g.ref)+'</div>';
     h+='</div>';
+    h+=videoBlock(L);
   });
   return h;
+}
+
+
+function wireVideos(ls){
+  var boxes=[].slice.call(document.querySelectorAll('.vid[data-n]'));
+  if(!boxes.length)return;
+  var kept=[];
+  ls.forEach(function(L){
+    var target=null;
+    boxes.forEach(function(b){if(+b.getAttribute('data-n')===L)target=b});
+    if(!target||target.getAttribute('data-wired'))return;
+    boxes.forEach(function(b){b.id=(b===target)?'vidbox':'vidbox-other'});
+    try{wireVideo(L)}catch(e){}
+    target.setAttribute('data-wired','1');
+    kept.push(target);
+  });
+  boxes.forEach(function(b){
+    if(!b.getAttribute('data-wired')){if(b.parentNode)b.parentNode.removeChild(b)}
+    else b.id='vidbox-'+b.getAttribute('data-n');
+  });
 }
 
 /* ---------- 5. controlled practice ---------- */
@@ -1306,7 +1365,7 @@ function partRevMix(n){
 /* ---------- shell ---------- */
 var TEACH=[
   {id:'input',t:'الموضوع والاستماع',render:partInput,wire:wireInput},
-  {id:'grammar',t:'القاعدة',render:partGrammar,wire:function(){if(window.GRAMMAR_VIEW&&typeof window.GRAMMAR_VIEW.wire==='function'){try{window.GRAMMAR_VIEW.wire()}catch(e){}}}},
+  {id:'grammar',t:'القاعدة',render:partGrammar,wire:function(n,ls){if(window.GRAMMAR_VIEW&&typeof window.GRAMMAR_VIEW.wire==='function'){try{window.GRAMMAR_VIEW.wire()}catch(e){}}wireVideos(ls||[])}},
   {id:'practice',t:'تمارين',render:partPractice,wire:wirePractice},
   {id:'vocab',t:'كلمات اليوم',render:partVocab,wire:wireVocab},
   {id:'production',t:'الكتابة',render:partProduction,wire:wireProduction},
