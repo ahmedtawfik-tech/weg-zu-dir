@@ -56,6 +56,10 @@ jobs:
           printf '%s  %s\n' "$zip_hash" a1-audio-overlay.zip | sha256sum --check -
           mkdir -p public/audio
           unzip -oq a1-audio-overlay.zip -d public/audio
+          printf '%s  %s\n' '32729687ad957f386ec530d282186963798733c43d9883ee7a44ca8222de9192' lesen-schreiben-audio.zip | sha256sum --check -
+          unzip -oq lesen-schreiben-audio.zip -d public/audio
+          expected_audio=$((expected_audio + 78))
+          expected_total=$((expected_total + 78))
           printf '%s  %s\n' '07f186a6f95940c55c0d900596759f1c4fcf7cf5113490a82ea7e51305cf993e' public/plan-data.js | sha256sum --check -
           printf '%s  %s\n' '8dca760100f3e13c9622d52a3da34491e311293a2aa507ebffed72e57a04ebc2' public/engine.js | sha256sum --check -
           printf '%s  %s\n' '51e9a46cdb1e1c73312d23fabc0905235c2e6efe49eabc97cba9ba2f87e213c2' public/new.js | sha256sum --check -
