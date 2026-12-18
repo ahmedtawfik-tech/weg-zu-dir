@@ -363,7 +363,7 @@ window.SKILLS={
    },
    {
     "de": "Hast du Geschwister? – Ja, einen Bruder.",
-    "ar": "عندك إخوات؟ – أيوه، أخ."
+    "ar": "عندك إخوة؟ – نعم، أخ."
    },
    {
     "de": "Wie alt ist deine Schwester?",
@@ -371,7 +371,7 @@ window.SKILLS={
    },
    {
     "de": "Haben Sie Geschwister?",
-    "ar": "عندك إخوات؟"
+    "ar": "عندك إخوة؟"
    },
    {
     "de": "Mein Vater heißt Karim.",
@@ -386,7 +386,7 @@ window.SKILLS={
     "Meine Mutter ist Ärztin."
    ],
    "ar": [
-    "عيلتي كبيرة.",
+    "عائلتي كبيرة.",
     "لدي أخ وأخت.",
     "أمي دكتورة."
    ]
@@ -498,7 +498,7 @@ window.SKILLS={
    },
    {
     "de": "Ich nehme den Tisch, danke.",
-    "ar": "هاخد الطاولة، شكراً."
+    "ar": "سآخذ الطاولة، شكرًا."
    },
    {
     "de": "Ich suche ein Sofa.",
@@ -611,13 +611,13 @@ window.SKILLS={
     "لدي كتاب.",
     "لدي قلم.",
     "معنديش شنطة.",
-    "محتاج كراسة."
+    "أحتاج كراسة."
    ]
   },
   "sp": [
    {
     "de": "Haben Sie einen Stift? – Ja, hier ist ein Stift.",
-    "ar": "عندك قلم؟ – أيوه، القلم هنا."
+    "ar": "عندك قلم؟ – نعم، القلم هنا."
    },
    {
     "de": "Ich habe kein Heft.",
@@ -641,7 +641,7 @@ window.SKILLS={
    }
   ],
   "w2": {
-   "task": "اكتب 3 جمل عن حاجات بتشتريها.",
+   "task": "اكتب 3 جمل عن أشياء تشتريها.",
    "de": [
     "Ich kaufe einen Stift.",
     "Ich brauche ein Heft.",
@@ -649,7 +649,7 @@ window.SKILLS={
    ],
    "ar": [
     "هشتري قلم.",
-    "محتاج دفتر.",
+    "أحتاج دفترًا.",
     "الشنطة رخيصة."
    ]
   }
@@ -741,7 +741,7 @@ window.SKILLS={
    "ar": [
     "لدي مشكلة.",
     "الكمبيوتر قديم.",
-    "محتاج لاب توب.",
+    "أحتاج لاب توب.",
     "وبدور على الكابل."
    ]
   },
@@ -752,7 +752,7 @@ window.SKILLS={
    },
    {
     "de": "Ich brauche einen Laptop und ein Kabel.",
-    "ar": "محتاج لاب توب وكابل."
+    "ar": "أحتاج لاب توب وكابلًا."
    },
    {
     "de": "Der Drucker funktioniert nicht.",
@@ -780,7 +780,7 @@ window.SKILLS={
    ],
    "ar": [
     "حاسوبي قديم.",
-    "محتاج جهاز جديد.",
+    "أحتاج جهازًا جديدًا.",
     "بدور على الباسورد."
    ]
   }
@@ -871,9 +871,9 @@ window.SKILLS={
    ],
    "ar": [
     "لدي هواية.",
-    "بحب ألعب كورة.",
-    "الويك إند أقدر أروح السينما.",
-    "عايز كمان أشوف حفلة."
+    "أحب أن ألعب كرة.",
+    "في عطلة نهاية الأسبوع أستطيع أن أذهب إلى السينما.",
+    "أريد أيضًا أن أرى حفلة."
    ]
   },
   "sp": [
@@ -911,8 +911,8 @@ window.SKILLS={
    ],
    "ar": [
     "في وقت فراغي بلعب كورة.",
-    "السبت بروح السينما.",
-    "بحب أشوف أفلام."
+    "السبت أذهب إلى السينما.",
+    "أحب أن أشاهد أفلامًا."
    ]
   }
  },
@@ -1001,16 +1001,16 @@ window.SKILLS={
     "Der Termin ist am Dienstag um zehn Uhr."
    ],
    "ar": [
-    "عايز ميعاد.",
+    "أريد موعدًا.",
     "يوم الاثنين معنديش وقت.",
-    "الثلاثاء الساعة ١٠ كويس.",
+    "الثلاثاء الساعة ١٠ جيد.",
     "الميعاد الثلاثاء الساعة ١٠."
    ]
   },
   "sp": [
    {
     "de": "Ich möchte einen Termin. – Wann haben Sie Zeit?",
-    "ar": "عايز ميعاد. – عندك وقت إمتى؟"
+    "ar": "أريد موعدًا. – عندك وقت متى؟"
    },
    {
     "de": "Der Termin ist am Dienstag um zehn Uhr.",
@@ -1018,7 +1018,7 @@ window.SKILLS={
    },
    {
     "de": "Hast du am Montag Zeit?",
-    "ar": "عندك وقت يوم الاتنين؟"
+    "ar": "عندك وقت يوم الاثنين؟"
    },
    {
     "de": "Der Termin ist um drei Uhr.",
@@ -1026,7 +1026,7 @@ window.SKILLS={
    },
    {
     "de": "Ich möchte einen Termin.",
-    "ar": "عايز ميعاد."
+    "ar": "أريد موعدًا."
    },
    {
     "de": "Bis Dienstag!",
@@ -1034,14 +1034,14 @@ window.SKILLS={
    }
   ],
   "w2": {
-   "task": "اكتب 3 جمل تتفق على ميعاد.",
+   "task": "اكتب 3 جمل تتفق فيها على موعد.",
    "de": [
     "Hast du am Montag Zeit?",
     "Am Dienstag um zehn kann ich.",
     "Der Termin ist am Dienstag."
    ],
    "ar": [
-    "عندك وقت يوم الاتنين؟",
+    "عندك وقت يوم الاثنين؟",
     "التلات الساعة عشرة أقدر.",
     "الميعاد يوم التلات."
    ]
@@ -1132,20 +1132,20 @@ window.SKILLS={
     "Ich möchte bitte die Rechnung."
    ],
    "ar": [
-    "بحب آكل عيش وجبنة.",
+    "أحب أن آكل خبزًا وجبنًا.",
     "لا أشرب القهوة، بل الشاي.",
     "الكيك ليس غاليًا.",
-    "عايز الحساب من فضلك."
+    "أريد الحساب من فضلك."
    ]
   },
   "sp": [
    {
     "de": "Möchtest du einen Kaffee? – Nein danke, ich trinke Tee.",
-    "ar": "عايز قهوة؟ – لأ شكراً، بشرب شاي."
+    "ar": "تريد قهوة؟ – لا شكرًا، أشرب شايًا."
    },
    {
     "de": "Ich möchte bitte die Rechnung.",
-    "ar": "عايز الحساب من فضلك."
+    "ar": "أريد الحساب من فضلك."
    },
    {
     "de": "Was möchtest du trinken?",
@@ -1157,7 +1157,7 @@ window.SKILLS={
    },
    {
     "de": "Möchtest du einen Kaffee?",
-    "ar": "عايز قهوة؟"
+    "ar": "تريد قهوة؟"
    },
    {
     "de": "Ich lade dich ein.",
@@ -1173,7 +1173,7 @@ window.SKILLS={
    ],
    "ar": [
     "في الفطار بأكل عيش.",
-    "بشرب شاي.",
+    "أشرب شايًا.",
     "الجبنة طازة."
    ]
   }
@@ -1263,16 +1263,16 @@ window.SKILLS={
     "Ich brauche eine Fahrkarte."
    ],
    "ar": [
-    "بروح برلين بالقطر.",
+    "أذهب إلى برلين بالقطار.",
     "القطار ينطلق الساعة ٩.",
     "بغيّر في كولونيا.",
-    "محتاج تذكرة."
+    "أحتاج تذكرة."
    ]
   },
   "sp": [
    {
     "de": "Wann fährt der Zug nach Berlin?",
-    "ar": "القطر بيروح برلين إمتى؟"
+    "ar": "القطار يذهب إلى برلين متى؟"
    },
    {
     "de": "Wo steige ich um? – In Köln.",
@@ -1284,7 +1284,7 @@ window.SKILLS={
    },
    {
     "de": "Ich möchte eine Fahrkarte nach Berlin.",
-    "ar": "عايز تذكرة لبرلين."
+    "ar": "أريد تذكرة إلى برلين."
    },
    {
     "de": "Wann fährt der Zug nach Berlin?",
@@ -1303,7 +1303,7 @@ window.SKILLS={
     "Ich steige in Köln um."
    ],
    "ar": [
-    "أنا رايح برلين.",
+    "أنا ذاهب إلى برلين.",
     "القطر بيقوم تسعة.",
     "بغير في كولونيا."
    ]
@@ -1394,7 +1394,7 @@ window.SKILLS={
     "Am Abend habe ich gekocht."
    ],
    "ar": [
-    "نمت كتير.",
+    "نمت كثيرًا.",
     "بعدها فطرت.",
     "نضفت المطبخ.",
     "بالليل طبخت."
@@ -1403,7 +1403,7 @@ window.SKILLS={
   "sp": [
    {
     "de": "Was hast du heute gemacht? – Ich habe gearbeitet.",
-    "ar": "عملت إيه النهاردة؟ – اشتغلت."
+    "ar": "ماذا فعلت اليوم؟ – عملت."
    },
    {
     "de": "Ich habe die Küche geputzt und gekocht.",
@@ -1415,11 +1415,11 @@ window.SKILLS={
    },
    {
     "de": "Was hast du gestern gemacht?",
-    "ar": "عملت إيه امبارح؟"
+    "ar": "ماذا فعلت أمس؟"
    },
    {
     "de": "Was hast du heute gemacht?",
-    "ar": "عملت إيه النهاردة؟"
+    "ar": "ماذا فعلت اليوم؟"
    },
    {
     "de": "Ich habe die Küche geputzt.",
@@ -1427,15 +1427,15 @@ window.SKILLS={
    }
   ],
   "w2": {
-   "task": "اكتب 3 جمل عن يومك امبارح.",
+   "task": "اكتب 3 جمل عن يومك أمس.",
    "de": [
     "Gestern habe ich lange geschlafen.",
     "Dann habe ich gefrühstückt.",
     "Am Abend habe ich gekocht."
    ],
    "ar": [
-    "امبارح نمت كتير.",
-    "بعدين فطرت.",
+    "أمس نمت كثيرًا.",
+    "بعد ذلك تناولت الفطور.",
     "بالليل طبخت."
    ]
   }
@@ -1525,8 +1525,8 @@ window.SKILLS={
     "Das Fest ist schön gewesen."
    ],
    "ar": [
-    "السبت رحت فرح.",
-    "ناس كتير جت.",
+    "السبت ذهبت إلى حفل.",
+    "جاء أناس كثيرون.",
     "أكلنا كيك.",
     "الحفلة كانت حلوة."
    ]
@@ -1534,15 +1534,15 @@ window.SKILLS={
   "sp": [
    {
     "de": "Wo bist du gewesen? – Ich bin zu einer Hochzeit gefahren.",
-    "ar": "كنت فين؟ – رحت فرح."
+    "ar": "أين كنت؟ – ذهبت إلى حفل."
    },
    {
     "de": "Herzlichen Glückwunsch! – Vielen Dank!",
-    "ar": "ألف مبروك! – شكراً جزيلاً!"
+    "ar": "ألف مبروك! – شكرًا جزيلاً!"
    },
    {
     "de": "Was schenkst du ihr?",
-    "ar": "هتجيبلها إيه؟"
+    "ar": "ماذا ستجلب لها؟"
    },
    {
     "de": "Wann ist die Feier?",
@@ -1550,11 +1550,11 @@ window.SKILLS={
    },
    {
     "de": "Wo bist du gewesen?",
-    "ar": "كنت فين؟"
+    "ar": "أين كنت؟"
    },
    {
     "de": "Das Fest war sehr schön.",
-    "ar": "الفرح كان حلو جداً."
+    "ar": "الحفل كان جميلًا جدًا."
    }
   ],
   "w2": {
@@ -1565,9 +1565,9 @@ window.SKILLS={
     "Das Fest war sehr schön."
    ],
    "ar": [
-    "السبت كنت في فرح.",
+    "السبت كنت في حفل.",
     "إديت ورد.",
-    "الفرح كان حلو جداً."
+    "الحفل كان جميلًا جدًا."
    ]
   }
  },
@@ -1665,22 +1665,22 @@ window.SKILLS={
    ],
    "ar": [
     "امشي على طول من هنا.",
-    "وبعدين خد شمال عند الإشارة.",
+    "ثم خذ شمالًا عند الإشارة.",
     "الصيدلية على اليمين، جنب البنك."
    ]
   },
   "sp": [
    {
     "de": "Entschuldigung, wo ist der Bahnhof?",
-    "ar": "لو سمحت، فين محطة القطر؟"
+    "ar": "من فضلك، أين محطة القطار؟"
    },
    {
     "de": "Gehen Sie geradeaus, dann rechts. – Danke schön!",
-    "ar": "امشي على طول وبعدين خد يمين. – شكراً جزيلاً!"
+    "ar": "امشِ على طول ثم خذ يمينًا. – شكرًا جزيلاً!"
    },
    {
     "de": "Entschuldigung, wie komme ich zum Bahnhof?",
-    "ar": "لو سمحت، أوصل للمحطة إزاي؟"
+    "ar": "من فضلك، كيف أصل إلى المحطة؟"
    },
    {
     "de": "Gehen Sie geradeaus, dann rechts.",
@@ -1688,7 +1688,7 @@ window.SKILLS={
    },
    {
     "de": "Entschuldigung, wo ist der Supermarkt?",
-    "ar": "لو سمحت، السوبر ماركت فين؟"
+    "ar": "من فضلك، السوبر ماركت أين؟"
    },
    {
     "de": "Ist es weit?",
@@ -1703,7 +1703,7 @@ window.SKILLS={
     "Gehe ich geradeaus?"
    ],
    "ar": [
-    "لو سمحت، البنك فين؟",
+    "من فضلك، البنك أين؟",
     "هي بعيدة من هنا؟",
     "أمشي على طول؟"
    ]
@@ -1814,7 +1814,7 @@ window.SKILLS={
    },
    {
     "de": "Wie hoch ist die Miete? – Sie kostet 600 Euro.",
-    "ar": "الإيجار كام؟ – ستميت يورو."
+    "ar": "الإيجار كم؟ – ستمئة يورو."
    },
    {
     "de": "Ich suche eine Wohnung mit zwei Zimmern.",
@@ -1822,7 +1822,7 @@ window.SKILLS={
    },
    {
     "de": "Wie hoch sind die Nebenkosten?",
-    "ar": "مصاريف العمارة كام؟"
+    "ar": "مصاريف العمارة كم؟"
    },
    {
     "de": "Ich suche eine Wohnung.",
@@ -1841,8 +1841,8 @@ window.SKILLS={
     "Hat sie einen Balkon?"
    ],
    "ar": [
-    "الشقة فيها كام أوضة؟",
-    "الإيجار كام؟",
+    "الشقة فيها كم غرفة؟",
+    "الإيجار كم؟",
     "فيها بلكونة؟"
    ]
   }
@@ -1940,35 +1940,35 @@ window.SKILLS={
     "Ich warte hier neben der Toilette."
    ],
    "ar": [
-    "نهارك سعيد، محتاج استمارة تسجيل.",
-    "فين الشباك لو سمحت؟",
+    "نهارك سعيد، أحتاج استمارة تسجيل.",
+    "الشباك أين من فضلك؟",
     "هستنى هنا جنب الحمام."
    ]
   },
   "sp": [
    {
     "de": "Wo ist das Formular, bitte?",
-    "ar": "فين الاستمارة لو سمحت؟"
+    "ar": "الاستمارة أين من فضلك؟"
    },
    {
     "de": "Das Formular ist am Schalter drei. – Danke!",
-    "ar": "الاستمارة عند الشباك تلاتة. – شكراً!"
+    "ar": "الاستمارة عند الشباك تلاتة. – شكرًا!"
    },
    {
     "de": "Wo muss ich warten?",
-    "ar": "أستنى فين؟"
+    "ar": "أنتظر أين؟"
    },
    {
     "de": "Ich brauche einen Termin, bitte.",
-    "ar": "محتاج ميعاد لو سمحت."
+    "ar": "أحتاج موعدًا من فضلك."
    },
    {
     "de": "Ich brauche eine Auskunft.",
-    "ar": "محتاج معلومة."
+    "ar": "أحتاج معلومة."
    },
    {
     "de": "Wo ist der Schalter drei?",
-    "ar": "الشباك تلاتة فين؟"
+    "ar": "الشباك ثلاثة أين؟"
    }
   ],
   "w2": {
@@ -1979,8 +1979,8 @@ window.SKILLS={
     "Ich warte hier."
    ],
    "ar": [
-    "محتاج استمارة.",
-    "الشباك فين؟",
+    "أحتاج استمارة.",
+    "الشباك أين؟",
     "هستنى هنا."
    ]
   }
@@ -2078,46 +2078,46 @@ window.SKILLS={
     "Die Bescheinigung ist von meiner Firma."
    ],
    "ar": [
-    "عندي ميعاد يوم التلات الساعة تسعة.",
+    "عندي موعد يوم الثلاثاء الساعة التاسعة.",
     "أهو الباسبور والاستمارة.",
-    "الإفادة من الشركة بتاعتي."
+    "الإفادة من شركتي."
    ]
   },
   "sp": [
    {
     "de": "Guten Tag, ich habe einen Termin um neun Uhr.",
-    "ar": "نهارك سعيد، عندي ميعاد الساعة تسعة."
+    "ar": "نهارك سعيد، عندي موعد الساعة التاسعة."
    },
    {
     "de": "Haben Sie alle Unterlagen? – Ja, hier bitte.",
-    "ar": "معاك كل المستندات؟ – أيوه، اتفضل."
+    "ar": "معك كل المستندات؟ – نعم، تفضل."
    },
    {
     "de": "Ich habe einen Termin um neun Uhr.",
-    "ar": "عندي ميعاد الساعة تسعة."
+    "ar": "عندي موعد الساعة التاسعة."
    },
    {
     "de": "Welche Unterlagen brauche ich?",
-    "ar": "محتاج إيه مستندات؟"
+    "ar": "ما المستندات التي أحتاجها؟"
    },
    {
     "de": "Ich habe einen Termin.",
-    "ar": "عندي ميعاد."
+    "ar": "عندي موعد."
    },
    {
     "de": "Haben Sie alle Unterlagen?",
-    "ar": "معاك كل المستندات؟"
+    "ar": "معك كل المستندات؟"
    }
   ],
   "w2": {
-   "task": "اكتب 3 جمل عن ميعاد في المكتب.",
+   "task": "اكتب 3 جمل عن موعد في المكتب.",
    "de": [
     "Ich habe einen Termin um neun Uhr.",
     "Hier ist mein Pass.",
     "Die Bescheinigung ist von meiner Firma."
    ],
    "ar": [
-    "عندي ميعاد الساعة تسعة.",
+    "عندي موعد الساعة التاسعة.",
     "أهو الباسبور.",
     "الإفادة من شركتي."
    ]
@@ -2216,23 +2216,23 @@ window.SKILLS={
     "Vielleicht studiere ich später."
    ],
    "ar": [
-    "عايز أعمل تدريب مهني كمبرمج.",
+    "أريد أن أعمل تدريبًا مهنيًا كمبرمج.",
     "حلمي بيت في ألمانيا.",
-    "يمكن أدرس بعدين."
+    "ربما أدرس بعد ذلك."
    ]
   },
   "sp": [
    {
     "de": "Was willst du in der Zukunft machen?",
-    "ar": "ناوي تعمل إيه في المستقبل؟"
+    "ar": "ما تنوي أن تفعله في المستقبل؟"
    },
    {
     "de": "Ich will eine Ausbildung machen und in Deutschland arbeiten.",
-    "ar": "عايز أعمل تدريب مهني وأشتغل في ألمانيا."
+    "ar": "أريد أن أعمل تدريبًا مهنيًا وأعمل في ألمانيا."
    },
    {
     "de": "Was willst du in der Zukunft machen?",
-    "ar": "ناوي تعمل إيه في المستقبل؟"
+    "ar": "ما تنوي أن تفعله في المستقبل؟"
    },
    {
     "de": "Ich hoffe, dass ich in Deutschland arbeiten kann.",
@@ -2240,7 +2240,7 @@ window.SKILLS={
    },
    {
     "de": "Was willst du in der Zukunft machen?",
-    "ar": "ناوي تعمل إيه في المستقبل؟"
+    "ar": "ما تنوي أن تفعله في المستقبل؟"
    },
    {
     "de": "Ich hoffe, dass es klappt.",
@@ -2255,7 +2255,7 @@ window.SKILLS={
     "Nächstes Jahr fange ich an."
    ],
    "ar": [
-    "عايز أعمل تدريب مهني.",
+    "أريد أن أعمل تدريبًا مهنيًا.",
     "حلمي بيت.",
     "السنة الجاية هبدأ."
    ]
@@ -2354,47 +2354,47 @@ window.SKILLS={
     "Ich bleibe zwei Tage zu Hause."
    ],
    "ar": [
-    "أنا عيان. عندي سخونية وكحة.",
-    "باخد حباية تلات مرات في اليوم.",
+    "أنا مريض. عندي حرارة وكحة.",
+    "آخذ حبة ثلاث مرات في اليوم.",
     "هقعد في البيت يومين."
    ]
   },
   "sp": [
    {
     "de": "Ich habe Fieber und Husten.",
-    "ar": "عندي سخونية وكحة."
+    "ar": "عندي حرارة وكحة."
    },
    {
     "de": "Wie oft soll ich die Tabletten nehmen? – Dreimal am Tag.",
-    "ar": "آخد الحبوب كام مرة؟ – تلات مرات في اليوم."
+    "ar": "آخذ الحبوب كم مرة؟ – ثلاث مرات في اليوم."
    },
    {
     "de": "Ich fühle mich nicht gut.",
-    "ar": "حاسس إني مش كويس."
+    "ar": "أشعر أني لست بخير."
    },
    {
     "de": "Wie oft soll ich die Tabletten nehmen?",
-    "ar": "آخد الحبوب كام مرة؟"
+    "ar": "آخذ الحبوب كم مرة؟"
    },
    {
     "de": "Ich bin krank.",
-    "ar": "أنا عيان."
+    "ar": "أنا مريض."
    },
    {
     "de": "Was soll ich nehmen?",
-    "ar": "آخد إيه؟"
+    "ar": "آخذ ماذا؟"
    }
   ],
   "w2": {
-   "task": "اكتب 3 جمل تقول للدكتور إيه اللي عندك.",
+   "task": "اكتب 3 جمل تقول للطبيب ما عندك.",
    "de": [
     "Ich fühle mich nicht gut.",
     "Ich habe Fieber und Husten.",
     "Mein Kopf tut weh."
    ],
    "ar": [
-    "حاسس إني مش كويس.",
-    "عندي سخونية وكحة.",
+    "أشعر أني لست بخير.",
+    "عندي حرارة وكحة.",
     "دماغي بتوجعني."
    ]
   }
@@ -2492,23 +2492,23 @@ window.SKILLS={
     "Heute bin ich besser, ich bin nur müde."
    ],
    "ar": [
-    "امبارح كنت عيان.",
-    "كان عندي سخونية وصداع.",
-    "النهاردة أحسن، بس تعبان."
+    "أمس كنت مريضًا.",
+    "كانت عندي حرارة وصداع.",
+    "اليوم أفضل، لكن متعب."
    ]
   },
   "sp": [
    {
     "de": "Wo warst du gestern? – Ich war krank zu Hause.",
-    "ar": "كنت فين امبارح؟ – كنت عيان في البيت."
+    "ar": "أين كنت أمس؟ – كنت مريضًا في البيت."
    },
    {
     "de": "Hattest du Fieber? – Ja, ich hatte Fieber.",
-    "ar": "كان عندك سخونية؟ – أيوه، كان عندي سخونية."
+    "ar": "كانت عندك حرارة؟ – نعم، كانت عندي حرارة."
    },
    {
     "de": "Wie sieht er aus?",
-    "ar": "شكله عامل إزاي؟"
+    "ar": "كيف شكله؟"
    },
    {
     "de": "Sie ist freundlich und geduldig.",
@@ -2516,7 +2516,7 @@ window.SKILLS={
    },
    {
     "de": "Wie sieht er aus?",
-    "ar": "شكله عامل إزاي؟"
+    "ar": "كيف شكله؟"
    },
    {
     "de": "Er ist freundlich.",
@@ -2638,7 +2638,7 @@ window.SKILLS={
   "sp": [
    {
     "de": "Was mache ich heute? – Du spülst das Geschirr.",
-    "ar": "أعمل إيه النهاردة؟ – إنت تغسل المواعين."
+    "ar": "ماذا أفعل اليوم؟ – أنت تغسل الأطباق."
    },
    {
     "de": "Ich putze die Küche und du räumst das Zimmer auf.",
@@ -2646,7 +2646,7 @@ window.SKILLS={
    },
    {
     "de": "Wer putzt heute die Küche?",
-    "ar": "مين هينضف المطبخ النهاردة؟"
+    "ar": "من سينظف المطبخ اليوم؟"
    },
    {
     "de": "Ich wasche die Wäsche, du bügelst.",
@@ -2654,7 +2654,7 @@ window.SKILLS={
    },
    {
     "de": "Was mache ich heute?",
-    "ar": "أعمل إيه النهاردة؟"
+    "ar": "ماذا أفعل اليوم؟"
    },
    {
     "de": "Ich räume das Zimmer auf.",
@@ -2670,7 +2670,7 @@ window.SKILLS={
    ],
    "ar": [
     "أنا بنضف المطبخ.",
-    "إنت تغسل المواعين.",
+    "أنت تغسل الأطباق.",
     "أنا بغسل الهدوم."
    ]
   }
@@ -2788,7 +2788,7 @@ window.SKILLS={
    },
    {
     "de": "Was bedeutet dieses Schild?",
-    "ar": "اللافتة دي معناها إيه؟"
+    "ar": "هذه اللافتة معناها ماذا؟"
    }
   ],
   "w2": {
@@ -2910,11 +2910,11 @@ window.SKILLS={
    },
    {
     "de": "Die Jacke passt gut. Was kostet sie?",
-    "ar": "الجاكيت على مقاسي. بكام؟"
+    "ar": "الجاكيت على مقاسي. بكم؟"
    },
    {
     "de": "Darf ich das anprobieren?",
-    "ar": "ينفع أقيس ده؟"
+    "ar": "هل يمكن أن أقيس هذا؟"
    },
    {
     "de": "Haben Sie eine größere Größe?",
@@ -3028,27 +3028,27 @@ window.SKILLS={
     "Morgen ist es sonnig und wärmer."
    ],
    "ar": [
-    "النهاردة الجو برد وبتمطر.",
+    "اليوم الجو بارد وتمطر.",
     "الحرارة تمن درجات بس.",
-    "بكرة الجو مشمس وأدفى."
+    "غدًا الجو مشمس وأدفأ."
    ]
   },
   "sp": [
    {
     "de": "Wie ist das Wetter heute? – Es ist kalt und es regnet.",
-    "ar": "الجو عامل إيه النهاردة؟ – برد وبتمطر."
+    "ar": "الجو كيف اليوم؟ – بارد وتمطر."
    },
    {
     "de": "Wie viele Grad sind es? – Acht Grad.",
-    "ar": "الحرارة كام؟ – تمن درجات."
+    "ar": "الحرارة كم؟ – ثماني درجات."
    },
    {
     "de": "Wie wird das Wetter morgen?",
-    "ar": "الجو بكرة هيبقى إيه؟"
+    "ar": "الجو غدًا سيكون كيف؟"
    },
    {
     "de": "Es regnet. Nimm einen Schirm mit.",
-    "ar": "بتمطر. خد شمسية معاك."
+    "ar": "تمطر. خذ شمسية معك."
    }
   ],
   "w2": {
@@ -3060,8 +3060,8 @@ window.SKILLS={
    ],
    "ar": [
     "في الصيف الجو حر جداً.",
-    "في الشتا بتمطر كتير.",
-    "النهاردة تمن درجات."
+    "في الشتاء تمطر كثيرًا.",
+    "اليوم ثماني درجات."
    ]
   }
  },
@@ -3159,14 +3159,14 @@ window.SKILLS={
    ],
    "ar": [
     "عيد ميلادي يوم السبت.",
-    "نفسي أحتفل معاك.",
-    "هجيب تورتة."
+    "أريد أن أحتفل معك.",
+    "سأحضر تورتة."
    ]
   },
   "sp": [
    {
     "de": "Herzlichen Glückwunsch zum Geburtstag!",
-    "ar": "كل سنة وانت طيب!"
+    "ar": "كل سنة وأنت طيب!"
    },
    {
     "de": "Wann ist die Feier? – Am Samstag um sieben.",
@@ -3189,9 +3189,9 @@ window.SKILLS={
     "Ich bringe eine Torte mit."
    ],
    "ar": [
-    "كل سنة وانت طيب!",
+    "كل سنة وأنت طيب!",
     "كل التوفيق ليك!",
-    "هجيب تورتة."
+    "سأحضر تورتة."
    ]
   }
  },
@@ -3288,15 +3288,15 @@ window.SKILLS={
     "Gestern hatte ich eine Besprechung und ich habe das Protokoll geschrieben."
    ],
    "ar": [
-    "بشتغل في شركة.",
+    "أعمل في شركة.",
     "بستشير العملاء وبخطط مشاريع.",
-    "امبارح كان عندي اجتماع وكتبت المحضر."
+    "أمس كان عندي اجتماع وكتبت المحضر."
    ]
   },
   "sp": [
    {
     "de": "Was machst du in deiner Firma?",
-    "ar": "بتعمل إيه في شركتك؟"
+    "ar": "ماذا تفعل في شركتك؟"
    },
    {
     "de": "Ich berate Kunden und plane Projekte.",
@@ -3304,11 +3304,11 @@ window.SKILLS={
    },
    {
     "de": "Was machst du in deiner Firma?",
-    "ar": "بتعمل إيه في شركتك؟"
+    "ar": "ماذا تفعل في شركتك؟"
    },
    {
     "de": "Ich habe morgen eine Besprechung.",
-    "ar": "عندي اجتماع بكرة."
+    "ar": "عندي اجتماع غدًا."
    }
   ],
   "w2": {
@@ -3321,7 +3321,7 @@ window.SKILLS={
    "ar": [
     "بستشير العملاء.",
     "بخطط مشاريع.",
-    "امبارح كان عندي اجتماع."
+    "أمس كان عندي اجتماع."
    ]
   }
  },
@@ -3418,7 +3418,7 @@ window.SKILLS={
     "Wir machen eine lange Wanderung auf den Berg."
    ],
    "ar": [
-    "في الويك إند هنروح الغابة.",
+    "في عطلة نهاية الأسبوع سنذهب إلى الغابة.",
     "البحيرة كبيرة وحلوة.",
     "هنعمل مشوار طويل على الجبل."
    ]
@@ -3426,7 +3426,7 @@ window.SKILLS={
   "sp": [
    {
     "de": "Was machen wir am Wochenende?",
-    "ar": "هنعمل إيه في الويك إند؟"
+    "ar": "ماذا سنفعل في نهاية الأسبوع؟"
    },
    {
     "de": "Wir fahren in den Wald und wandern auf den Berg.",
@@ -3434,7 +3434,7 @@ window.SKILLS={
    },
    {
     "de": "Was machen wir am Wochenende?",
-    "ar": "هنعمل إيه في الويك إند؟"
+    "ar": "ماذا سنفعل في نهاية الأسبوع؟"
    },
    {
     "de": "Wir fahren an den See.",
@@ -3550,7 +3550,7 @@ window.SKILLS={
    "ar": [
     "أكلت شوربة مقبلات.",
     "وبعدين أكلت سمك وشربت مية.",
-    "الأكل كان حلو جداً ودفعنا مع بعض."
+    "الطعام كان جميلًا جدًا ودفعنا معًا."
    ]
   },
   "sp": [
@@ -3560,7 +3560,7 @@ window.SKILLS={
    },
    {
     "de": "Ich nehme die Suppe als Vorspeise und dann den Fisch.",
-    "ar": "هاخد الشوربة مقبلات وبعدها السمك."
+    "ar": "سآخذ الشوربة مقبلات وبعدها السمك."
    },
    {
     "de": "Die Speisekarte, bitte.",
@@ -3579,9 +3579,9 @@ window.SKILLS={
     "Wir möchten bitte bezahlen."
    ],
    "ar": [
-    "عايزين قائمة الطعام.",
-    "هاخد السمك.",
-    "عايزين نحاسب لو سمحت."
+    "نريد قائمة الطعام.",
+    "سآخذ السمك.",
+    "نريد أن نحاسب لو سمحت."
    ]
   }
  },
@@ -3678,19 +3678,19 @@ window.SKILLS={
     "Hier ist die Akte. Ich leite sie weiter."
    ],
    "ar": [
-    "ممكن تقولي الاجتماع بيبدأ إمتى؟",
-    "عايز أعرف مكتب اتنين فين.",
+    "هل يمكن أن تقول لي متى يبدأ الاجتماع؟",
+    "أريد أن أعرف أين مكتب اثنين.",
     "أهو الملف. هبعته للي بعده."
    ]
   },
   "sp": [
    {
     "de": "Könnten Sie mir sagen, wann die Besprechung beginnt?",
-    "ar": "ممكن تقولي الاجتماع بيبدأ إمتى؟"
+    "ar": "هل يمكن أن تقول لي متى يبدأ الاجتماع؟"
    },
    {
     "de": "Ich möchte wissen, wo das Büro zwei ist.",
-    "ar": "عايز أعرف مكتب اتنين فين."
+    "ar": "أريد أن أعرف أين مكتب اثنين."
    },
    {
     "de": "Könnten Sie mir bitte helfen?",
@@ -3709,8 +3709,8 @@ window.SKILLS={
     "Hier ist die Akte."
    ],
    "ar": [
-    "ممكن تقولي الاجتماع بيبدأ إمتى؟",
-    "عايز أعرف المكتب فين.",
+    "هل يمكن أن تقول لي متى يبدأ الاجتماع؟",
+    "أريد أن أعرف المكتب أين.",
     "أهو الملف."
    ]
   }
@@ -3938,39 +3938,39 @@ window.SKILLS={
     "Ich höre Musik, weil sie mich ruhig macht."
    ],
    "ar": [
-    "عيلتي بتسعدني.",
-    "مستني الويك إند بفارغ الصبر.",
-    "بسمع موسيقى لأنها بتريحني."
+    "عائلتي تسعدني.",
+    "أنتظر عطلة نهاية الأسبوع بفارغ الصبر.",
+    "أسمع موسيقى لأنها تريحني."
    ]
   },
   "sp": [
    {
     "de": "Was macht dich glücklich?",
-    "ar": "إيه اللي بيسعدك؟"
+    "ar": "ما الذي يسعدك؟"
    },
    {
     "de": "Meine Familie macht mich glücklich.",
-    "ar": "عيلتي بتسعدني."
+    "ar": "عائلتي تسعدني."
    },
    {
     "de": "Was macht dich glücklich?",
-    "ar": "إيه اللي بيسعدك؟"
+    "ar": "ما الذي يسعدك؟"
    },
    {
     "de": "Ich freue mich auf das Wochenende.",
-    "ar": "مستني الويك إند."
+    "ar": "أنتظر عطلة نهاية الأسبوع."
    }
   ],
   "w2": {
-   "task": "اكتب 3 جمل عن اللي بيسعدك.",
+   "task": "اكتب 3 جمل عن الذي يسعدك.",
    "de": [
     "Meine Familie macht mich glücklich.",
     "Ich freue mich auf das Wochenende.",
     "Musik macht mich ruhig."
    ],
    "ar": [
-    "عيلتي بتسعدني.",
-    "مستني الويك إند.",
+    "عائلتي تسعدني.",
+    "أنتظر عطلة نهاية الأسبوع.",
     "الموسيقى بتريحني."
    ]
   }
@@ -4069,14 +4069,14 @@ window.SKILLS={
    ],
    "ar": [
     "لغتي الأم عربي.",
-    "بتكلم إنجليزي كمان.",
+    "أتحدث الإنجليزية كذلك.",
     "بتعلم ألماني من سنة وبتمرن كل يوم."
    ]
   },
   "sp": [
    {
     "de": "Wie viele Sprachen sprichst du?",
-    "ar": "بتتكلم كام لغة؟"
+    "ar": "تتكلم كم لغة؟"
    },
    {
     "de": "Ich lerne Deutsch seit einem Jahr. Die Grammatik ist schwierig, aber ich übe jeden Tag.",
@@ -4084,7 +4084,7 @@ window.SKILLS={
    },
    {
     "de": "Wie lange lernst du Deutsch?",
-    "ar": "بتتعلم ألماني من إمتى؟"
+    "ar": "تتعلم الألمانية منذ متى؟"
    },
    {
     "de": "Ich übe jeden Tag.",
@@ -4199,22 +4199,22 @@ window.SKILLS={
    ],
    "ar": [
     "بقرأ مقال عن الانتخابات.",
-    "الجرنال اللي بقراه مشهور جداً.",
-    "أنا شايف إن الحكومة بتعمل كتير، بس مش كل حاجة حلوة."
+    "الجرنال الذي أقرأه مشهور جدًا.",
+    "أنا أرى أن الحكومة تفعل كثيرًا، لكن ليس كل شيء جيدًا."
    ]
   },
   "sp": [
    {
     "de": "Was ist deine Meinung zur Politik?",
-    "ar": "رأيك إيه في السياسة؟"
+    "ar": "ما رأيك في السياسة؟"
    },
    {
     "de": "Ich denke, die Regierung macht viel, aber nicht alles ist gut.",
-    "ar": "أنا شايف إن الحكومة بتعمل كتير، بس مش كل حاجة حلوة."
+    "ar": "أنا أرى أن الحكومة تفعل كثيرًا، لكن ليس كل شيء جيدًا."
    },
    {
     "de": "Was ist deine Meinung dazu?",
-    "ar": "رأيك إيه في ده؟"
+    "ar": "ما رأيك في هذا؟"
    },
    {
     "de": "Ich lese jeden Tag Nachrichten.",
@@ -4222,7 +4222,7 @@ window.SKILLS={
    }
   ],
   "w2": {
-   "task": "اكتب 3 جمل عن الإعلام اللي بتتابعه.",
+   "task": "اكتب 3 جمل عن الإعلام الذي تتابعه.",
    "de": [
     "Ich lese eine bekannte Zeitung.",
     "Ich sehe jeden Abend Nachrichten.",
@@ -4231,7 +4231,7 @@ window.SKILLS={
    "ar": [
     "بقرأ جرنال مشهور.",
     "بتفرج على الأخبار كل ليلة.",
-    "رأيي: مش كل حاجة حلوة."
+    "رأيي: ليس كل شيء جيدًا."
    ]
   }
  },
@@ -4349,15 +4349,15 @@ window.SKILLS={
    },
    {
     "de": "Wie lange ist die Garantie? – Zwei Jahre.",
-    "ar": "الضمان كام سنة؟ – سنتين."
+    "ar": "الضمان كم سنة؟ – سنتان."
    },
    {
     "de": "Kann ich das umtauschen?",
-    "ar": "ينفع أستبدل ده؟"
+    "ar": "هل يمكن أن أستبدل هذا؟"
    },
    {
     "de": "Wie lange ist die Garantie?",
-    "ar": "الضمان كام سنة؟"
+    "ar": "الضمان كم سنة؟"
    }
   ],
   "w2": {
@@ -4369,7 +4369,7 @@ window.SKILLS={
    ],
    "ar": [
     "عندي سؤال عن طلبي.",
-    "الطرد لسه مجاش.",
+    "الطرد لم يجئ بعد.",
     "ينفع أستبدل المنتج؟"
    ]
   }
