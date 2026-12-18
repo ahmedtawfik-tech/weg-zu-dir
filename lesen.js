@@ -257,6 +257,8 @@
         '<div class="lsw-model de" dir="ltr" style="text-align:start;margin-top:8px">'+esc(x.model)+'</div></div>';
       var b=document.getElementById('lsw-mplay');
       b.onclick=function(){
+        var sp=window.wzdSpeak;
+        if(sp){ sp('schreib/'+x.id+'-m.mp3', Array.isArray(x.model)?x.model.join(' '):x.model, function(){ b.style.display='none'; }); return; }
         var a=new Audio('schreib/'+x.id+'-m.mp3');
         a.onerror=function(){ b.style.display='none'; };
         try{ a.play(); }catch(e){ b.style.display='none'; }
@@ -282,11 +284,11 @@
     h+='<div class="card"><b>جمل جاهزة</b>';
     (m.phrases||[]).forEach(function(p,k){
       h+='<div style="margin:10px 0"><div class="de" dir="ltr" style="text-align:start">'+esc(p.de)+'</div><div class="dim">'+esc(p.ar)+'</div>'+
-         '<button class="mini" data-op="wrt-'+m.id+'-p'+(k+1)+'.mp3" style="margin-top:4px">▶ استمع</button></div>';
+         '<button class="mini" data-op="audio/wrt-'+m.id+'-p'+(k+1)+'.mp3" data-de="'+String(p.de).replace(/"/g,'&quot;')+'" style="margin-top:4px">▶ استمع</button></div>';
     });
     h+='</div>';
     h+='<div class="card"><b>نص نموذجي</b><div class="de" dir="ltr" style="text-align:start;line-height:2;margin:8px 0">'+(m.model.lines||[]).join('<br>')+'</div>'+
-       '<button class="mini" data-op="wrt-'+m.id+'-model.mp3">▶ استمع إلى النص كاملًا</button>';
+       '<button class="mini" data-op="audio/wrt-'+m.id+'-model.mp3" data-de="'+String((m.model&&m.model.lines||[]).join(' ')).replace(/"/g,'&quot;')+'">▶ استمع إلى النص كاملًا</button>';
     h+='<details style="margin-top:10px"><summary class="dim">الترجمة</summary><div class="dim" style="margin-top:6px">'+(m.model.ar||[]).join('<br>')+'</div></details></div>';
     h+='<div class="card"><b>مهمتك</b><p>'+iso(esc(m.task))+'</p><textarea id="lsw-ta2" dir="ltr" style="width:100%;min-height:110px;background:#000;color:var(--ink);border-radius:12px;padding:8px"></textarea><div id="lsw-copy2" style="margin-top:8px"></div></div>';
     if(m.tips && m.tips.length){
@@ -299,6 +301,7 @@
     document.getElementById('lsw-back5').onclick=schreibenList;
     Array.prototype.forEach.call(V().querySelectorAll('[data-op]'),function(b){
       b.onclick=function(){
+        var sp=window.wzdSpeak; if(sp){ sp(b.dataset.op, b.dataset.de, function(){ b.style.display='none'; }); return; }
         var a=new Audio(b.dataset.op);
         a.onerror=function(){ b.style.display='none'; };
         try{ a.play(); }catch(e){ b.style.display='none'; }

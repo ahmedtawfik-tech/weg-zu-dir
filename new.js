@@ -1,6 +1,17 @@
 (function(){
 var W=window.WORDS,L=window.L3,WL=window.WORD_LESSON,INFO=window.LESSON_INFO,SER=window.SERIES||{};
 var ART=['der','die','das'];
+/* ---------- audio file names for the two text-only lists ---------- */
+function audSlug(s){
+  return String(s==null?'':s).toLowerCase()
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+}
+function lsAud(x){return 'audio/ls-'+audSlug((ART[x.a]||'')+' '+x.w)+'.mp3'}
+var SND_ID={'ä':'ae','ö':'oe','ü':'ue','ß':'ss','ch':'ch','sch':'sch','w':'w','v':'v','z':'z','ei':'ei','ie':'ie'};
+function sndAud(s){return 'audio/snd-'+(SND_ID[s[0]]||audSlug(s[0]))+'.mp3'}
+/* plan labels: the two «امتحان كامل» days are review days, not exams */
+function LS(t){return String(t==null?'':t).replace(/امتحان كامل/g,'مراجعة شاملة')}
 var V=document.getElementById('view');
 /* ---------- UX: motion, feedback, sound (all optional, all user-gesture only) ---------- */
 var UX=(function(){
@@ -100,25 +111,50 @@ function words(n){
   return W.filter(function(w){return WL[w.i]===n});
 }
 function mastered(n){return words(n).filter(function(w){return S.w[w.i]&&S.w[w.i].ok>=2}).length}
-function sayFile(f,el){
-  var a=new Audio(f);
-  a.onerror=function(){if(el)el.textContent='الصوت قيد التسجيل — اقرأ النص الآن'};
-  try{a.play()}catch(e){}
+/* صوت واحد لكل الأزرار: mp3 → بدون البادئة → صوت المتصفح الألماني */
+function speakDe(de,onFail){
+  var t=String(de==null?'':de).trim();
+  if(!t||!('speechSynthesis' in window)){if(onFail)onFail();return}
+  var syn=window.speechSynthesis,tries=0;
+  function go(){
+    var vs=[],v=null,i;
+    try{vs=syn.getVoices()||[]}catch(e){}
+    for(i=0;i<vs.length;i++){if(/^de(-|_|$)/i.test(vs[i].lang||'')){v=vs[i];break}}
+    if(!v&&!vs.length&&tries++<2){setTimeout(go,350);return}
+    if(!v){if(onFail)onFail();return}
+    try{
+      var u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.voice=v;u.rate=.9;
+      syn.cancel();syn.speak(u);
+    }catch(e){if(onFail)onFail()}
+  }
+  go();
 }
-function say(w){var pend=w.i>=9000;sayFile('audio/'+(w.f||'w'+w.i)+'.mp3',pend?document.getElementById('wnote'):null)}
+function wzdSay(file,de,onFail){
+  if(typeof window.wzdSpeak==='function'){try{return window.wzdSpeak(file,de,onFail)}catch(e){}}
+  if(!file){speakDe(de,onFail);return null}
+  try{
+    var a=new Audio(file);
+    a.onerror=function(){speakDe(de,onFail)};
+    var p=a.play();
+    if(p&&p.catch)p.catch(function(){speakDe(de,onFail)});
+    return a;
+  }catch(e){speakDe(de,onFail);return null}
+}
+window.wzdSay=wzdSay;
+function sayFile(f,el,de){
+  wzdSay(f,de,function(){if(el)el.textContent='الصوت قيد التسجيل — اقرأ النص الآن'});
+}
+function say(w){var pend=w.i>=9000;sayFile('audio/'+(w.f||'w'+w.i)+'.mp3',pend?document.getElementById('wnote'):null,(w.d||w.w||''))}
 var _wa=null;
 function playEx(n,i,el){
   if(_wa){try{_wa.pause()}catch(e){}}
-  var a=new Audio('ex/ex-'+n+'-'+('0'+(i+1)).slice(-2)+'.mp3');_wa=a;
-  a.onerror=function(){if(el)el.textContent='الصوت لم يُسجَّل بعد'};
-  try{a.play()}catch(e){}
+  var _ex=(window.EX&&window.EX[n]&&window.EX[n][i])||{},_exde=_ex.de||'';
+  _wa=wzdSay('ex/ex-'+n+'-'+('0'+(i+1)).slice(-2)+'.mp3',_exde,function(){if(el)el.textContent='الصوت لم يُسجَّل بعد'});
 }
 function playWord(w,el){
   if(_wa){try{_wa.pause();_wa.currentTime=0}catch(e){}}
-  var a=new Audio('audio/'+(w.f||'w'+w.i)+'.mp3');_wa=a;
-  a.onerror=function(){if(el)el.textContent='الصوت قيد التسجيل'};
-  try{a.play()}catch(e){}
-  return a;
+  _wa=wzdSay('audio/'+(w.f||'w'+w.i)+'.mp3',(w.d||w.w||''),function(){if(el)el.textContent='الصوت قيد التسجيل'});
+  return _wa;
 }
 
 /* ---------- home ---------- */
@@ -156,7 +192,7 @@ function home(){
     var ls=pLessons(d),need=pneed(d),tk=Math.min(pticked(d),need),st=pst(d);
     var pc=Math.round(tk/Math.max(1,need)*100);
     var tgt=(ls.filter(function(x){return !(S.done&&S.done[x])})[0])||ls[0]||0;
-    var lb=ls.length?('الدرس '+B(ls[0])+(ls[1]?' + '+B(ls[1]):'')):d.ls;
+    var lb=ls.length?('الدرس '+B(ls[0])+(ls[1]?' + '+B(ls[1]):'')):LS(d.ls);
     h+='<div class=card><div class=dim>خطوتك التالية · يوم '+B(d.n)+' · '+d.wd+' '+B(d.date)+' ديسمبر</div>';
     h+='<h2 style="margin-top:2px">'+d.title+'</h2>';
     h+='<div class=dim style="margin-top:4px">اليوم: '+lb+'</div>';
@@ -865,12 +901,13 @@ function dailyAlltag(){
       if(window._sentenceAudioButton){window._sentenceAudioButton.textContent='▶';window._sentenceAudioButton.dataset.playing='0'}
       if(b.dataset.playing==='1')return;
       var n=('0000'+b.dataset.sentenceAudio).slice(-4);
-      var player=new Audio('audio/'+n+'.mp3');
-      window._sentenceAudio=player;window._sentenceAudioButton=b;
+      var row=b.closest('.card')||b.parentNode,_sde='';
+      try{var _se=row.querySelector('.de');_sde=_se?_se.textContent:''}catch(e){}
       b.dataset.playing='1';b.textContent='■';
       function reset(){b.dataset.playing='0';b.textContent='▶'}
-      player.onended=reset;player.onerror=reset;
-      try{var playing=player.play();if(playing&&playing.catch)playing.catch(reset)}catch(e){reset()}
+      var player=wzdSay('audio/'+n+'.mp3',_sde,reset);
+      window._sentenceAudio=player;window._sentenceAudioButton=b;
+      if(player){player.onended=reset}
     };
   });
 }
@@ -883,20 +920,24 @@ function lsList(){
   list.forEach(function(x){
     h+='<div class=card style="padding:10px 12px"><div class=de>'+artSpan(x.a)+x.w+(x.pl?' · '+deC('die '+x.pl):'')+'</div>';
     h+='<div class=dim>'+x.ar+'</div>';
-    h+='<div class=de style="font-size:.86rem;margin-top:6px">'+x.ex+'</div><div class=dim style="font-size:.8rem">'+x.exar+'</div></div>';
+    h+='<div class=de style="font-size:.86rem;margin-top:6px">'+x.ex+'</div><div class=dim style="font-size:.8rem">'+x.exar+'</div>';
+    h+='<div style="margin-top:8px"><button class="mini ls-aud" data-a="'+lsAud(x)+'" data-de="'+((ART[x.a]||'')+' '+x.w).replace(/"/g,'&quot;')+'">▶ استمع</button></div></div>';
   });
   h+='<button class=main id=lsback style="width:100%;margin-top:10px">رجوع إلى الدروس</button>';
   V.innerHTML=h;
   var inp=document.getElementById('lq');
   if(inp)inp.oninput=function(){S.lq=inp.value;save();clearTimeout(window._lt);window._lt=setTimeout(function(){lsList();var i2=document.getElementById('lq');if(i2){i2.focus();i2.setSelectionRange(i2.value.length,i2.value.length)}},350)};
   document.getElementById('lsback').onclick=list;
+  Array.prototype.forEach.call(V.querySelectorAll('.ls-aud'),function(b){b.onclick=function(){sayFile(b.dataset.a,b,b.dataset.de||'')}});
 }
 function sounds(){
-  var h='<h2>الأصوات</h2>';
+  var h='<h2>الأصوات</h2><p class=dim>اضغط ▶ لسماع الصوت في الكلمة المثال.</p>';
   window.SOUNDS.forEach(function(s){
-    h+='<div class=card><b class=de>'+s[0]+'</b> — <span class=de>'+s[1]+'</span><div class=dim>'+s[2]+'</div></div>';
+    h+='<div class=card><b class=de>'+s[0]+'</b> — <span class=de>'+s[1]+'</span><div class=dim>'+s[2]+'</div>'+
+       '<div style="margin-top:8px"><button class="mini snd-aud" data-a="'+sndAud(s)+'" data-de="'+String(s[1]).replace(/"/g,'&quot;')+'">▶ استمع</button></div></div>';
   });
   V.innerHTML=h;
+  Array.prototype.forEach.call(V.querySelectorAll('.snd-aud'),function(b){b.onclick=function(){sayFile(b.dataset.a,b,b.dataset.de||'')}});
 }
 function list(){
   var h='<h2>الدروس</h2>',lastLvl='';
@@ -1016,9 +1057,7 @@ function resetProgress(){
 function planPlay(f,el){
   if(!f){if(el){var o=el.textContent;el.textContent='لم يُسجَّل بعد';setTimeout(function(){el.textContent=o},1100)}return}
   if(_wa){try{_wa.pause();_wa.currentTime=0}catch(e){}}
-  var a=new Audio('audio/'+f+'.mp3');_wa=a;
-  a.onerror=function(){if(el)el.textContent='لم يُسجَّل بعد'};
-  try{a.play()}catch(e){}
+  _wa=wzdSay('audio/'+f+'.mp3','',function(){if(el)el.textContent='لم يُسجَّل بعد'});
 }
 function plan(){
   Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){if(b.dataset.t==='plan')b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
@@ -1038,7 +1077,7 @@ function plan(){
   days.forEach(function(d){
     var st=pst(d),ck=st.check||null,pc=ck&&ck.pct!=null?Math.max(0,Math.min(100,+ck.pct)):(st.done?100:0);
     h+='<div class="card pd" data-day="'+d.n+'" style="padding:14px">';
-    h+='<div class=pdh><div class=pdn>'+d.n+'</div><div style="flex:1;min-width:0"><b>'+d.wd+' '+B(d.date)+' ديسمبر</b><div class=dim style="font-size:.8rem">'+d.title+'</div><div class=pdl>'+d.ls+'</div></div>';
+    h+='<div class=pdh><div class=pdn>'+d.n+'</div><div style="flex:1;min-width:0"><b>'+d.wd+' '+B(d.date)+' ديسمبر</b><div class=dim style="font-size:.8rem">'+LS(d.title)+'</div><div class=pdl>'+LS(d.ls)+'</div></div>';
     h+='<div class="pds'+(st.done?' on':'')+'">'+(st.done?'✓':'›')+'</div></div>';
     h+='<div class=pdb><div class=bar style="height:6px"><i style="width:'+pc+'%"></i></div>';
     h+='<div class="dim" style="font-size:.75rem;margin-top:4px">'+(st.done?'مكتمل ✓':(ck&&ck.pct!=null?'اختبار '+B(ck.pct)+'٪ — تحتاج إلى <bdi dir=ltr>80٪</bdi>':'لم يبدأ بعد'))+' — اضغط لفتح الدرس</div></div>';
@@ -1081,7 +1120,7 @@ function planDay(n){
   var d=window.PLAN.days[n-1],st=pst(d),ls=pLessons(d);
   var h='<h2>يوم '+B(d.n)+' · '+d.wd+' '+B(d.date)+' ديسمبر</h2>';
   h+='<div class=card><div class=dim>درس اليوم</div><div style="margin-top:2px">'+d.title+'</div>';
-  if(ls.length)h+='<div class=pdl style="margin-top:8px">اليوم: '+d.ls+'</div>';
+  if(ls.length)h+='<div class=pdl style="margin-top:8px">اليوم: '+LS(d.ls)+'</div>';
   h+='<div class=dim style="margin-top:6px">كلمات اليوم: '+d.wl+'</div></div>';
   var ck=st.check||null,done=!!st.done;
   h+='<div class=card>';
@@ -1109,6 +1148,7 @@ if(P.get('ci'))S._ci=+P.get('ci');
 var sc=P.get('s');
 if(sc==='done')done(+P.get('n')||1);
 else if(sc==='lesson')lesson(+P.get('n')||1,+P.get('i')||0);
+else if(sc==='horen'||sc==='gram'){var _nb=document.querySelector('nav button[data-t="'+sc+'"]');if(_nb)_nb.click();}
 else if(T[sc])T[sc]();
 else home();
 })();

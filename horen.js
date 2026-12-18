@@ -92,7 +92,11 @@
     document.getElementById('hr-back').onclick=list;
     document.getElementById('hr-quiz').onclick=function(){ horenQuiz(x,0,0); };
 
-    function lineAudio(i){ return new Audio('horen/'+x.id+'-l'+(i+1)+'.mp3'); }
+    function lineAudio(i){
+      var a=new Audio('horen/'+x.id+'-l'+(i+1)+'.mp3');
+      a.onerror=function(){ if(window.wzdSay) window.wzdSay('', (x.lines[i]||{}).de, null); };
+      return a;
+    }
     function playAll(){
       var i=0; stopAll();
       function next(){
@@ -100,7 +104,7 @@
         var a=lineAudio(i), row=document.getElementById('hrl'+i);
         if(row) row.style.borderColor='#d9b46a';
         a.onended=function(){ if(row) row.style.borderColor=''; i++; setTimeout(next,320); };
-        a.onerror=function(){ if(row) row.style.borderColor=''; i++; setTimeout(next,120); };
+        a.onerror=function(){ if(window.wzdSay) window.wzdSay('', (x.lines[i]||{}).de, null); if(row) row.style.borderColor=''; i++; setTimeout(next,420); };
         try{ a.play(); }catch(e){ i++; setTimeout(next,120); }
       }
       stopAll=function(){ i=x.lines.length; };
@@ -109,8 +113,8 @@
     Array.prototype.forEach.call(V().querySelectorAll('[data-hp]'),function(b){
       b.onclick=function(){
         var a=lineAudio(+b.dataset.hp);
-        a.onerror=function(){ b.style.display='none'; };
-        try{ a.play(); }catch(e){ b.style.display='none'; }
+        a.onerror=function(){ if(window.wzdSay) window.wzdSay('', (x.lines[+b.dataset.hp]||{}).de, function(){ b.style.display='none'; }); };
+        try{ a.play(); }catch(e){ if(window.wzdSay) window.wzdSay('', (x.lines[+b.dataset.hp]||{}).de, null); }
       };
     });
     Array.prototype.forEach.call(V().querySelectorAll('[data-hm]'),function(b){
@@ -147,9 +151,8 @@
         btn.dataset.on='0'; btn.textContent='⏺ سجِّل';
         var url=URL.createObjectURL(new Blob(ch));
         out.innerHTML='<div class="spr-note">تسجيلك:</div><audio controls src="'+url+'" style="width:100%;margin-top:6px"></audio>';
-        var a=new Audio('horen/'+x.id+'-l'+(i+1)+'.mp3');
-        a.onerror=function(){};
-        try{ a.play(); }catch(e){}
+        if(window.wzdSay) window.wzdSay('horen/'+x.id+'-l'+(i+1)+'.mp3', (x.lines[i]||{}).de, null);
+        else{ var a=new Audio('horen/'+x.id+'-l'+(i+1)+'.mp3'); a.onerror=function(){}; try{ a.play(); }catch(e){} }
       };
       mr.start();
     }).catch(function(){ btn.style.display='none'; });
@@ -177,6 +180,7 @@
     V().innerHTML=h;
     document.getElementById('hq-exit').onclick=function(){ horenOpen(x.id); };
     var playQ=function(){
+      if(window.wzdSay){ window.wzdSay('horen/'+x.id+'-q'+(n+1)+'.mp3', q.q, function(){ var b=document.getElementById('hq-play'); if(b) b.style.display='none'; }); return; }
       var a=new Audio('horen/'+x.id+'-q'+(n+1)+'.mp3');
       a.onerror=function(){ var b=document.getElementById('hq-play'); if(b) b.style.display='none'; };
       try{ a.play(); }catch(e){ var b=document.getElementById('hq-play'); if(b) b.style.display='none'; }

@@ -135,7 +135,10 @@
     var l=byN(n); if(!l){ list(); return; }
     var h='<h2>'+iso(esc(l.t))+'</h2>';
     h+='<div class="card"><div class="dim">'+iso(esc(l.sub))+' · '+esc(l.lvl)+' · '+iso(esc(l.cat))+'</div>'+
-       '<div style="margin-top:8px">'+iso(esc(l.why))+'</div></div>';
+       '<div style="margin-top:8px">'+iso(esc(l.why))+'</div>';
+    var _gd=(window.GDEEP||{})[l.app];
+    if(_gd&&_gd.ref){ h+='<div class="dim" style="margin-top:8px;color:#d9b46a">المرجع: '+esc(_gd.ref)+'</div>'; }
+    h+='</div>';
     h+='<div class="card"><b>مثال</b><div class="g35-ex" dir="ltr" style="text-align:start;margin-top:6px">'+esc(l.de)+'</div>'+
        '<div class="dim" style="margin-top:4px">'+esc(l.ar)+'</div>'+
        '<div class="spr-row" style="margin-top:8px"><button class="mini" id="g35-play">▶ استمع إلى المثال</button></div></div>';
@@ -145,6 +148,7 @@
     document.getElementById('g35-back').onclick=list;
     var pb=document.getElementById('g35-play');
     pb.onclick=function(){
+      if(window.wzdSay){ window.wzdSay('ga35/'+l.n+'.mp3', l.de, function(){ pb.style.display='none'; }); return; }
       var a=new Audio('ga35/'+l.n+'.mp3');
       a.onerror=function(){ pb.style.display='none'; };
       try{ a.play(); }catch(e){ pb.style.display='none'; }
@@ -403,6 +407,7 @@
     });
     injectedFor=n;
     document.getElementById('g35-embed-play').onclick=function(){
+      if(window.wzdSay){ window.wzdSay('ga35/'+l.n+'.mp3', l.de, null); return; }
       var a=new Audio('ga35/'+l.n+'.mp3');
       a.onerror=function(){ this.style.display='none'; };
       try{ a.play(); }catch(e){}

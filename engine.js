@@ -1101,9 +1101,10 @@ function partVocab(n){
   h+='<div class="dim" style="margin-top:8px">اضغط ▶ لسماع الكلمة، وعلّم عليها عندما تشعر أنك حفظتها.</div></div>';
   h+='<div class="card" style="padding:10px 14px">';
   ws.forEach(function(w,i){
-    var on=!!st.t[i];
-    h+='<div class="lsn-w"><button class="lsn-play" data-a="audio/'+esc(w.f)+'.mp3">▶</button>'+
-       '<div style="flex:1;min-width:0"><div class="de">'+esc(w.d)+'</div><div class="dim">'+esc(w.a)+'</div></div>'+
+    var on=!!st.t[i], au='audio/'+esc(w.f)+'.mp3';
+    h+='<div class="lsn-w"><button class="lsn-play" data-a="'+au+'">▶</button>'+
+       '<button class="lsn-play lsn-rep" data-a="'+au+'" aria-label="إعادة الاستماع">↻</button>'+
+       '<div style="flex:1;min-width:0"><div class="de">'+art(w.d)+'</div><div class="dim">'+esc(w.a)+(w.pl?' · <span class="de">'+art(w.pl)+'</span>':'')+'</div></div>'+
        '<button class="lsn-tick'+(on?' on':'')+'" data-i="'+i+'">✓</button></div>';
   });
   h+='</div>';
@@ -1425,10 +1426,10 @@ function partRevMix(n){
 
 /* ---------- shell ---------- */
 var TEACH=[
+  {id:'vocab',t:'كلمات اليوم',render:partVocab,wire:wireVocab},
   {id:'input',t:'الموضوع والاستماع',render:partInput,wire:wireInput},
   {id:'grammar',t:'القاعدة',render:partGrammar,wire:function(n,ls){if(window.GRAMMAR_VIEW&&typeof window.GRAMMAR_VIEW.wire==='function'){try{window.GRAMMAR_VIEW.wire()}catch(e){}}wireVideos(ls||[])}},
   {id:'practice',t:'تمارين',render:partPractice,wire:wirePractice},
-  {id:'vocab',t:'كلمات اليوم',render:partVocab,wire:wireVocab},
   {id:'production',t:'الكتابة',render:partProduction,wire:wireProduction},
   {id:'sprechen',t:'الكلام',render:partSprechen,wire:wireSprechen},
   {id:'hoeren',t:'الاستماع (اختبار)',render:partHoren,wire:wireHoren},
@@ -1440,8 +1441,8 @@ var REVIEW=[
   {id:'check',t:'اختبار مختلط',render:partRevMix,wire:wireCheck}
 ];
 var TEACH1=[
-  {id:'input',t:'استماع أولًا',render:partListen,wire:wireInput},
   {id:'vocab',t:'كلمات الدرس',render:partVocab,wire:wireVocab},
+  {id:'input',t:'استماع أولًا',render:partListen,wire:wireInput},
   {id:'grammar',t:'القاعدة والفيديو',render:partGrammar,wire:function(n,ls){if(window.GRAMMAR_VIEW&&typeof window.GRAMMAR_VIEW.wire==='function'){try{window.GRAMMAR_VIEW.wire()}catch(e){}}wireVideos(ls||[])}},
   {id:'practice',t:'جمل من القاعدة',render:partPractice,wire:wirePractice},
   {id:'sprechen',t:'قلّها بصوت عالٍ',render:partSprechen,wire:wireSprechen},
@@ -1472,9 +1473,23 @@ function render(){
     if(i<parts.length-1){cur.i=i+1;render()}
     else{
       var st2=S().getDay(n);
-      v.innerHTML='<div class="card"><div class="dim">يوم '+n+'</div><h2>'+(st2.done?'انتهى اليوم ✓':'أنهيت أجزاء اليوم')+'</h2>'+
-        '<div class="dim" style="margin-top:6px">'+(st2.done?'الاختبار تجاوز 80٪، واليوم محتسب.':'الاختبار لم يتم بعد — تحتاج 80٪ ليُحتسب اليوم.')+'</div>'+
-        '<button class="main" id="lsn-done-home" style="margin-top:14px">الرئيسية</button></div>';
+      var _end='<div class="card"><div class="dim">يوم '+n+'</div><h2>'+(st2.done?'انتهى اليوم ✓':'أنهيت أجزاء اليوم')+'</h2>'+
+        '<div class="dim" style="margin-top:6px">'+(st2.done?'الاختبار تجاوز 80٪، واليوم محتسب.':'الاختبار لم يتم بعد — تحتاج 80٪ ليُحتسب اليوم.')+'</div></div>';
+      var _ser=window.SERIES||{},_sf=null;
+      lessonsFor(n).forEach(function(L){if(!_sf&&_ser[L])_sf=_ser[L]});
+      if(_sf){
+        _end+='<div class="card"><div class="dim">حلقة السلسلة</div><b class="de">'+esc(_sf.title||'Nicos Weg')+'</b>'+
+          '<div class="dim" style="margin-top:4px">شاهد الحلقة كاملة على DW، ثم استمع إلى أسطرها في أول الدرس.</div>'+
+          (_sf.url?'<a href="'+esc(_sf.url)+'" target=_blank rel=noopener><button class="main" style="width:100%;margin-top:8px">شاهد الحلقة على DW</button></a>':'')+
+          '<div class="dim" style="margin-top:6px">learngerman.dw.com</div></div>';
+      }
+      var _li=(window.LIEBE||[])[n-1];
+      if(_li){
+        _end+='<div class="card" style="border-color:var(--die)"><div class="dim">رسالة إلى رحاب — أرسلها إليها</div>'+
+          '<h2 class="de" style="margin:6px 0">'+esc(_li.de)+'</h2><p style="margin:0">'+esc(_li.ar)+'</p></div>';
+      }
+      _end+='<button class="main" id="lsn-done-home" style="margin-top:14px">الرئيسية</button>';
+      v.innerHTML=_end;
       document.getElementById('lsn-done-home').onclick=function(){
         var b=document.querySelector('nav button[data-t=home]');if(b)b.click();
       };

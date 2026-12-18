@@ -40,11 +40,51 @@
     document.head.appendChild(st);
   }
 
-  function playFile(path, btn){
-    var a=new Audio(path);
-    a.onerror=function(){ if(btn) btn.textContent='الصوت قيد التسجيل'; };
-    a.onended=function(){ if(btn) btn.dataset.p='0'; };
-    try{ a.play(); }catch(e){ if(btn) btn.textContent='الصوت قيد التسجيل'; }
+  /* wzdSpeak — one audio entry point for this section.
+     Plays the mp3; if it is missing, tries the same file without the leading
+     audio/ (older deploys put some clips one level shallower), and only then
+     speaks the German line with the browser voice. onFail keeps the old note. */
+  function wzdSpeak(file, de, onFail){
+    function speak(){
+      var ok=false;
+      try{
+        var ss=window.speechSynthesis;
+        if(ss&&typeof ss.speak==='function'&&de){
+          var vs=(ss.getVoices&&ss.getVoices())||[], v=null;
+          for(var i=0;i<vs.length;i++){ if(String(vs[i].lang||'').toLowerCase().indexOf('de')===0){ v=vs[i]; break; } }
+          if(v){
+            var u=new SpeechSynthesisUtterance(String(de));
+            u.voice=v; u.lang='de-DE'; u.rate=0.9;
+            try{ ss.cancel(); }catch(e){}
+            ss.speak(u); ok=true;
+          }
+        }
+      }catch(e){}
+      if(!ok&&typeof onFail==='function') onFail();
+      return ok;
+    }
+    if(!file){ speak(); return null; }
+    var a=null, retried=false;
+    function onErr(){
+      if(!retried&&String(file).indexOf('audio/')===0){
+        retried=true;
+        var b=null;
+        try{ b=new Audio(String(file).slice(6)); }catch(e){}
+        if(b){ b.onerror=function(){ speak(); }; try{ b.play(); return; }catch(e){} }
+      }
+      speak();
+    }
+    try{ a=new Audio(file); }catch(e){}
+    if(!a){ speak(); return null; }
+    a.onerror=onErr;
+    try{ a.play(); }catch(e){ onErr(); }
+    return a;
+  }
+  window.wzdSpeak=window.wzdSpeak||wzdSpeak;
+
+  function playFile(path, btn, de){
+    var a=wzdSpeak(path, de, function(){ if(btn) btn.textContent='الصوت قيد التسجيل'; });
+    if(a) a.onended=function(){ if(btn) btn.dataset.p='0'; };
   }
 
   function list(){
@@ -94,7 +134,7 @@
     if(i>=t.items.length){ finish(); return; }
     state.i=i;
     var it=t.items[i], n=i+1, total=t.items.length;
-    var qf='sprech/'+t.id+'-q'+n+'.mp3', af='sprech/'+t.id+'-a'+n+'.mp3';
+    var qf='audio/sprech/'+t.id+'-q'+n+'.mp3', af='audio/sprech/'+t.id+'-a'+n+'.mp3';
     var h='<h2>'+esc(t.t)+'</h2>';
     h+='<div class="card"><div class="spr-step">سؤال '+B(n)+' من '+B(total)+(it.theme?' · '+esc(it.theme):'')+'</div>';
     h+='<div class="spr-q" dir="ltr" style="text-align:start;margin-top:6px">'+esc(it.q)+'</div>';
@@ -115,7 +155,7 @@
     V().innerHTML=h;
 
     var hearBtn=document.getElementById('spr-hear');
-    if(hearBtn) hearBtn.onclick=function(){ playFile(qf,this); };
+    if(hearBtn) hearBtn.onclick=function(){ playFile(qf,this,it.q); };
     document.getElementById('spr-prev').onclick=function(){ step(i-1); };
     document.getElementById('spr-next').onclick=function(){ step(i+1); };
     document.getElementById('spr-show').onclick=function(){
@@ -127,7 +167,7 @@
         (it.hint?'<div class="spr-note">'+iso(esc(it.hint))+'</div>':'')+
         '<div class="spr-row"><button class="mini" id="spr-model-audio">▶ استمع إلى النموذج</button></div></div>';
       var b=document.getElementById('spr-model-audio');
-      b.onclick=function(){ playFile(af,b); };
+      b.onclick=function(){ playFile(af,b,it.a); };
     };
     wireRec();
   }
