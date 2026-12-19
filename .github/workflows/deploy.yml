@@ -133,12 +133,13 @@ jobs:
           echo "site files: $(find public -type f | wc -l)"
           for z in audio-part*.zip; do unzip -oq "$z" -d public; done
           unzip -oq exam-v1.zip -d public
-          unzip -oq wzd-new-overlay-e1fc84b0.zip -d public
+          unzip -oq wzd-new-overlay-d2db7572.zip -d public
           unzip -oq wzd-root-fusha-all-6fff5a68.zip -d public
           mkdir -p public/video && cp -r video/* public/video/ 2>/dev/null || true
           unzip -oq wzd-fix1-sweep-67bd660f.zip -d public && rm -f public/egyptian-gate.js
           unzip -oq wzd-batch3-b6d99f9a.zip -d public
           unzip -oq daily-fusha-fix-a6286cb1.zip -d public
+          unzip -oq wzd-root-fusha-all-a2cb0b30.zip -d public && rm -f public/egyptian-gate.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
