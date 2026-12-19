@@ -138,6 +138,7 @@ jobs:
           mkdir -p public/video && cp -r video/* public/video/ 2>/dev/null || true
           unzip -oq wzd-fix1-sweep-67bd660f.zip -d public && rm -f public/egyptian-gate.js
           unzip -oq wzd-batch3-b6d99f9a.zip -d public
+          unzip -oq daily-fusha-fix-a6286cb1.zip -d public
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
