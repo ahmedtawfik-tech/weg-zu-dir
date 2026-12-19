@@ -27,6 +27,7 @@ jobs:
           unzip -oq content-fusha.zip -d .
           unzip -oq content-fusha2.zip -d .
           unzip -oq content-fusha3.zip -d .
+          unzip -oq content-fusha4.zip -d .
 
       - name: Require service worker cache bump for app script changes
         if: github.event_name == 'push'
