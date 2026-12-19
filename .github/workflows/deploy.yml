@@ -133,7 +133,8 @@ jobs:
           echo "site files: $(find public -type f | wc -l)"
           for z in audio-part*.zip; do unzip -oq "$z" -d public; done
           unzip -oq exam-v1.zip -d public
-          unzip -oq wzd-new-overlay.zip -d public
+          unzip -oq wzd-new-overlay-7c44cbdf.zip -d public
+          unzip -oq wzd-root-fusha-a1-0bb9af31.zip -d public
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
