@@ -26,7 +26,6 @@ jobs:
         run: |
           unzip -oq content-fusha.zip -d .
           unzip -oq content-fusha2.zip -d .
-          for z in audio-part*.zip; do unzip -oq "$z" -d public; done
 
       - name: Require service worker cache bump for app script changes
         if: github.event_name == 'push'
@@ -130,6 +129,7 @@ jobs:
             cp -f "$f" "public/$f"
           done
           echo "site files: $(find public -type f | wc -l)"
+          for z in audio-part*.zip; do unzip -oq "$z" -d public; done
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
