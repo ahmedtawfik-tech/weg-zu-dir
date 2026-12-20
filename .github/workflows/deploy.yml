@@ -134,7 +134,7 @@ jobs:
           for z in audio-part*.zip; do unzip -oq "$z" -d public; done
           unzip -oq exam-v1.zip -d public
           rm -rf public/new
-          unzip -oq wzd-new-overlay-20261220-36.zip -d public
+          unzip -oq wzd-new-overlay-20261220-37-11a97732.zip -d public
           unzip -oq wzd-root-fusha-all-6fff5a68.zip -d public
           mkdir -p public/video && cp -r video/* public/video/ 2>/dev/null || true
           unzip -oq wzd-fix1-sweep-67bd660f.zip -d public && rm -f public/egyptian-gate.js
