@@ -134,7 +134,7 @@ jobs:
           for z in audio-part*.zip; do unzip -oq "$z" -d public; done
           unzip -oq exam-v1.zip -d public
           rm -rf public/new
-          unzip -oq wzd-new-overlay-20261221-43-app-c5833dba.zip -d public
+          unzip -oq wzd-new-overlay-20261221-44-app-27b56a70.zip -d public
           unzip -oq wzd-new-overlay-20261220-42-video1.zip -d public
           unzip -oq wzd-new-overlay-20261220-42-video2.zip -d public
           unzip -oq wzd-root-fusha-all-6fff5a68.zip -d public
